@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v1.1</title>
+  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v1.2</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0f14'/%3E%3Cpath d='M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z' fill='%231b222e' stroke='%23cfa654' stroke-width='4'/%3E%3Cpath d='M32 16 V48 M22 28 H42' stroke='%23f0cf85' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -279,6 +279,125 @@
       filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.95)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.92)) saturate(1.25);
     }
 
+    /* Stage transition & entrance animations */
+    @keyframes stageBgZoom {
+      0% { transform: scale(1.12); filter: brightness(1.35) contrast(1.1); }
+      100% { transform: scale(1); filter: brightness(0.9); }
+    }
+    .stage-bg-enter { animation: stageBgZoom 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes stageBannerFade {
+      0% { opacity: 0; }
+      14% { opacity: 1; }
+      74% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes stageBannerSlide {
+      0% { transform: translateX(-28px) scaleX(0.94); opacity: 0; }
+      20% { transform: translateX(0) scaleX(1); opacity: 1; }
+      85% { transform: translateX(0) scaleX(1); opacity: 1; }
+      100% { transform: translateX(18px) scaleX(0.98); opacity: 0; }
+    }
+    .stage-banner-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(12, 15, 20, 0.52) 0%, rgba(12, 15, 20, 0.12) 72%, transparent 100%);
+      animation: stageBannerFade 1.05s ease forwards;
+    }
+    .stage-banner-bar {
+      width: 100%;
+      padding: 8px 16px;
+      text-align: center;
+      border-top: 2px solid var(--gold-bright);
+      border-bottom: 2px solid var(--gold-bright);
+      background: linear-gradient(90deg, transparent 0%, rgba(12, 15, 20, 0.92) 18%, rgba(24, 30, 44, 0.96) 50%, rgba(12, 15, 20, 0.92) 82%, transparent 100%);
+      box-shadow: 0 0 26px rgba(240, 207, 133, 0.35);
+      animation: stageBannerSlide 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .stage-banner-bar.tone-boss {
+      border-color: #f87171;
+      background: linear-gradient(90deg, transparent 0%, rgba(45, 10, 14, 0.94) 18%, rgba(88, 18, 24, 0.96) 50%, rgba(45, 10, 14, 0.94) 82%, transparent 100%);
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.55);
+    }
+    .stage-banner-bar.tone-rare {
+      border-color: #fde047;
+      background: linear-gradient(90deg, transparent 0%, rgba(42, 28, 6, 0.94) 18%, rgba(78, 52, 10, 0.96) 50%, rgba(42, 28, 6, 0.94) 82%, transparent 100%);
+      box-shadow: 0 0 32px rgba(250, 204, 21, 0.55);
+    }
+    .stage-banner-bar.tone-campfire {
+      border-color: #fb923c;
+      box-shadow: 0 0 26px rgba(251, 146, 60, 0.45);
+    }
+
+    @keyframes enemyEnter {
+      0% { opacity: 0; transform: translate(48px, -16px) scale(0.8); filter: brightness(2.2); }
+      55% { opacity: 1; transform: translate(-4px, 2px) scale(1.05); filter: brightness(1.2); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); filter: none; }
+    }
+    .enemy-enter { animation: enemyEnter 0.52s cubic-bezier(0.16, 1, 0.3, 1) both, enemyBreathe 2.6s ease-in-out 0.55s infinite; }
+
+    @keyframes stepNodePop {
+      0% { transform: scale(0.7); box-shadow: 0 0 0 0 rgba(240, 207, 133, 0.95); }
+      55% { transform: scale(1.18); box-shadow: 0 0 14px 3px rgba(240, 207, 133, 0.7); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(240, 207, 133, 0); }
+    }
+    .step-node-pop { animation: stepNodePop 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Enemy death shatter / dissolve animation */
+    @keyframes enemyDie {
+      0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); filter: brightness(3.2) drop-shadow(0 0 18px #fff); }
+      18%  { opacity: 1; transform: translate(-10px, -2px) scale(1.07) rotate(-4deg); filter: brightness(2.4) sepia(1) hue-rotate(-50deg) saturate(5); }
+      36%  { opacity: 0.95; transform: translate(11px, 3px) scale(0.96) rotate(4deg); filter: brightness(2.2) contrast(1.6) drop-shadow(0 0 14px #ef4444); }
+      58%  { opacity: 0.65; transform: translate(-4px, -10px) scale(0.88) rotate(-3deg); filter: grayscale(0.85) brightness(1.4) blur(1px); }
+      100% { opacity: 0; transform: translate(0, -34px) scale(0.55) rotate(8deg); filter: grayscale(1) brightness(0.25) blur(4px); }
+    }
+    .enemy-die { animation: enemyDie 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+
+    @keyframes enemyShadowDie {
+      0% { opacity: 0.85; transform: scale(1); }
+      100% { opacity: 0.15; transform: scale(0.35); }
+    }
+    .enemy-shadow-die { animation: enemyShadowDie 0.82s ease-out forwards; }
+
+    @keyframes deathRingBurst {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.95); }
+    }
+    .death-ring {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      border: 3px solid #f0cf85;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.85), inset 0 0 16px rgba(240, 207, 133, 0.65);
+      pointer-events: none;
+      animation: deathRingBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes deathSparkFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); }
+    }
+    .death-spark {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff7d6 0%, #f59e0b 55%, #ef4444 100%);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.95);
+      pointer-events: none;
+      animation: deathSparkFly 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0e1218; }
     ::-webkit-scrollbar-thumb { background: #364154; border-radius: 3px; }
@@ -312,17 +431,20 @@
             </div>
           </div>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button id="hdr-audio-btn" onclick="SoundEngine.toggle()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#f0cf85] hover:border-[#f0cf85]" title="切換背景音樂與戰鬥音效">🔊</button>
-          <div id="hdr-town-actions" class="flex items-center gap-1 shrink-0">
-            <button id="hdr-stam-refill-btn" onclick="testRefillStamina()" class="hidden text-xs px-1.5 py-1 rounded bg-[#2a2315] border border-[#f0cf85] text-[#f0cf85] font-bold animate-pulse" title="試玩階段體力用盡可一鍵回復">⚡滿體</button>
-            <button id="hdr-idle-pill" onclick="openIdleCollectModal()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[rgba(207,166,84,0.5)] text-[#f0cf85] hover:bg-[#253042] flex items-center gap-1 font-mono" title="點擊收菜">
-              <span id="hdr-idle-text">⛏️ 04h</span>
-            </button>
+        <div class="flex flex-col items-end shrink-0 gap-0.5">
+          <div class="flex items-center gap-1">
+            <button id="hdr-audio-btn" onclick="SoundEngine.toggle()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#f0cf85] hover:border-[#f0cf85]" title="切換背景音樂與戰鬥音效">🔊</button>
+            <div id="hdr-town-actions" class="flex items-center gap-1 shrink-0">
+              <button id="hdr-stam-refill-btn" onclick="testRefillStamina()" class="hidden text-xs px-1.5 py-1 rounded bg-[#2a2315] border border-[#f0cf85] text-[#f0cf85] font-bold animate-pulse" title="試玩階段體力用盡可一鍵回復">⚡滿體</button>
+              <button id="hdr-idle-pill" onclick="openIdleCollectModal()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[rgba(207,166,84,0.5)] text-[#f0cf85] hover:bg-[#253042] flex items-center gap-1 font-mono" title="點擊收菜">
+                <span id="hdr-idle-text">⛏️ 04h</span>
+              </button>
+            </div>
+            <div id="hdr-dungeon-badge" class="hidden items-center gap-1 shrink-0">
+              <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 1/9</span>
+            </div>
           </div>
-          <div id="hdr-dungeon-badge" class="hidden items-center gap-1 shrink-0">
-            <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 1/9</span>
-          </div>
+          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v1.2</span>
         </div>
       </header>
 
@@ -1547,7 +1669,7 @@
           { id: "m4", name: "行軍口糧 ×3", seller: "修道院廚房", price: 65, type: "supply" }
         ],
         logs: [
-          "【新手村】歡迎來到《銀冬紀事》v1.1！你正處於 Lv.0 見習階段，請完成 5 項新手村教學升至 Lv.10 舉行授職儀式！"
+          "【新手村】歡迎來到《銀冬紀事》v1.2！你正處於 Lv.0 見習階段，請完成 5 項新手村教學升至 Lv.10 舉行授職儀式！"
         ]
       };
     }
@@ -2560,6 +2682,25 @@
       return arr;
     }
 
+    let _stageAnimSeq = 0;
+    let stageTransition = null;
+    function triggerStageTransition(title, subtitle, tone = "combat") {
+      stageTransition = { key: ++_stageAnimSeq, title, subtitle, tone, played: false };
+    }
+    function renderStageTransitionOverlay(tr) {
+      if (!tr) return "";
+      const toneCls = tr.tone === "boss" ? "tone-boss" : (tr.tone === "rare" ? "tone-rare" : (tr.tone === "campfire" ? "tone-campfire" : ""));
+      const titleColor = tr.tone === "boss" ? "text-[#fca5a5]" : (tr.tone === "rare" ? "text-[#fde047]" : "text-[#f0cf85]");
+      return `
+        <div class="stage-banner-overlay" data-anim-key="${tr.key}">
+          <div class="stage-banner-bar ${toneCls}">
+            <div class="text-sm sm:text-base font-black tracking-wider ${titleColor} drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">${tr.title}</div>
+            ${tr.subtitle ? `<div class="text-[11px] text-[#e7dfd0] mt-0.5 tracking-wide">${tr.subtitle}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
     function startDungeon(dungeonId, jumpToBoss = false) {
       const dg = DUNGEONS[dungeonId];
       if (!dg) return;
@@ -2650,6 +2791,7 @@
         d.campfire = true;
         const preBossHint = s === 8 ? "（前方傳來強大魔壓，建議先休整再迎戰首領！）" : "";
         addLog(`🔥 第 ${s} 步：發現【營火休整點】${preBossHint}，可吃口糧回血或見好就收帶走全部戰利品。`);
+        triggerStageTransition(`🔥 第 ${s} / 9 步・營火休整點`, s === 8 ? "首領戰前最後整備" : `${dg.name}・稍作休整或見好就收`, "campfire");
         return;
       }
       if (stepType === "event") {
@@ -2657,11 +2799,13 @@
         d.eventCursor = (d.eventCursor || 0) + 1;
         d.currentEvent = DUNGEON_EVENTS[evId];
         addLog(`❓ 第 ${s} 步：迷霧中觸發了未知事件！`);
+        triggerStageTransition(`📜 第 ${s} / 9 步・未知事件`, d.currentEvent ? d.currentEvent.title : dg.name, "event");
         return;
       }
       if (stepType === "chest") {
         d.lockedChest = true;
         addLog(`🔒 第 ${s} 步：陰影處發現一只【上鎖的鐵鑄密箱】！`);
+        triggerStageTransition(`🔒 第 ${s} / 9 步・上鎖密箱`, "陰影處閃爍著金屬微光…", "chest");
         return;
       }
       // Combat encounter (with LUK-boosted Rare Monster chance!)
@@ -2978,8 +3122,19 @@
               : `⚔️ 遭遇【${tpl.name}】！敵方意圖：${tpl.intents[0].icon} ${tpl.intents[0].name}`
         ],
         finished: false,
-        victory: false
+        victory: false,
+        deathAnimPending: false
       };
+      const stepPrefix = state.dungeon ? `第 ${state.dungeon.step} / ${state.dungeon.maxStep} 步・` : "";
+      const stageTitle = tpl.isBoss
+        ? `👑 ${stepPrefix}首領降臨！`
+        : tpl.isRare
+          ? `✨ ${stepPrefix}稀有怪警報！`
+          : isDummy
+            ? `🎯 演武場試煉開始`
+            : `⚔️ ${stepPrefix}遭遇敵人！`;
+      const stageTone = tpl.isBoss ? "boss" : (tpl.isRare ? "rare" : "combat");
+      triggerStageTransition(stageTitle, `${tpl.name}（HP ${tpl.maxHp}）`, stageTone);
       SoundEngine.syncSceneBGM();
       renderAll();
     }
@@ -3819,7 +3974,9 @@
         cb.finished = true;
         cb.victory = true;
         cb.busy = false; // ALWAYS clear busy so banner never freezes!
-        SoundEngine.playSFX("level_up");
+        cb.deathAnimPending = true;
+        SoundEngine.playSFX("heavy_hit");
+        setTimeout(() => SoundEngine.playSFX("level_up"), 320);
         if (cb.isDummy) {
           state.mp = dStats.maxMp;
           pushBattleLog("🎉 演武場木樁擊破！已驗證當前配點與技能樹爆發上限。");
@@ -4398,26 +4555,56 @@
       const cls = getClass();
       const cp = getCP();
       const dStats = getDerivedStats();
+      const isCombatStage = !!(state.mainTab === "town" && state.subView === "combat" && state.combat);
+      el.className = isCombatStage
+        ? "relative w-full h-[clamp(260px,41dvh,350px)] bg-[#0a0d12] border-b-2 border-[rgba(207,166,84,0.45)] overflow-hidden shrink-0 select-none"
+        : "relative w-full h-[215px] sm:h-[245px] bg-[#0a0d12] border-b-2 border-[rgba(207,166,84,0.45)] overflow-hidden shrink-0 select-none";
 
       // 1. COMBAT VIEW (Pokémon GB-style Diagonal Stage over Persistent Dungeon Backdrop)
-      if (state.mainTab === "town" && state.subView === "combat" && state.combat) {
+      if (isCombatStage) {
         const cb = state.combat;
         const en = cb.enemy;
         const intent = en.intents[en.intentIdx % en.intents.length];
         const enemyHpPct = Math.max(0, Math.round((en.hp / en.maxHp) * 100));
         const heroHpPct = Math.max(0, Math.round((state.hp / dStats.maxHp) * 100));
         const mechPill = getMechanicPillText(cb, en);
-        const spriteSize = en.isBoss ? "h-[158px] sm:h-[178px]" : "h-[126px] sm:h-[144px]";
-        const deadClass = cb.finished && cb.victory ? "opacity-35 grayscale" : ("enemy-idle" + (en.isRare ? " rare-glow" : ""));
+        const spriteSize = en.isBoss ? "h-[192px] sm:h-[224px]" : "h-[152px] sm:h-[182px]";
+        let activeTr = null;
+        if (stageTransition && !stageTransition.played && !cb.finished) {
+          stageTransition.played = true;
+          activeTr = stageTransition;
+        }
+        const playDeathNow = !!(cb.finished && cb.victory && cb.deathAnimPending);
+        if (playDeathNow) cb.deathAnimPending = false;
+        const isDead = !!(cb.finished && cb.victory);
+        const enemyAnimClass = playDeathNow
+          ? "enemy-die"
+          : isDead
+            ? "opacity-0 scale-50 pointer-events-none"
+            : ((activeTr ? "enemy-enter" : "enemy-idle") + (en.isRare ? " rare-glow" : ""));
+        const shadowAnimClass = playDeathNow ? "enemy-shadow-die" : (isDead ? "opacity-15 scale-50" : "");
+        const deathSparksHtml = playDeathNow ? `
+          <div class="death-ring"></div>
+          <div class="death-spark" style="--dx:-62px;--dy:-42px"></div>
+          <div class="death-spark" style="--dx:58px;--dy:-48px"></div>
+          <div class="death-spark" style="--dx:-70px;--dy:14px"></div>
+          <div class="death-spark" style="--dx:68px;--dy:18px"></div>
+          <div class="death-spark" style="--dx:-34px;--dy:-68px"></div>
+          <div class="death-spark" style="--dx:32px;--dy:-64px"></div>
+          <div class="death-spark" style="--dx:-42px;--dy:46px"></div>
+          <div class="death-spark" style="--dx:46px;--dy:42px"></div>
+          <div class="float-num text-[#fde047] text-lg sm:text-xl" style="left:50%;top:36%">💀 擊破！</div>
+        ` : "";
 
         el.innerHTML = `
-          <img src="${cb.bg}" class="w-full h-full object-cover object-center brightness-90" />
+          <img src="${cb.bg}" class="w-full h-full object-cover object-center brightness-90 ${activeTr ? 'stage-bg-enter' : ''}" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0c0f14]/90 via-transparent to-black/45 pointer-events-none"></div>
 
           <div id="fx-layer" class="absolute inset-0 pointer-events-none z-30 overflow-hidden"></div>
+          ${renderStageTransitionOverlay(activeTr)}
 
           <!-- TOP-LEFT: Pokémon Opponent Box -->
-          <div class="absolute top-2 left-2.5 z-20 w-[52%] max-w-[245px]">
+          <div class="absolute top-2 left-2.5 z-20 w-[54%] max-w-[255px]">
             <div class="bg-[#0e131b]/90 border ${en.isRare ? 'border-[#fbbf24] shadow-[0_0_16px_rgba(251,191,36,0.45)]' : 'border-[rgba(207,166,84,0.6)]'} rounded-lg px-2.5 py-1.5 shadow-lg">
               <div class="flex items-center justify-between text-xs font-bold gap-1">
                 <span class="${en.isRare ? 'text-[#fde047]' : 'text-[#fde8e8]'} truncate">${en.isBoss ? '👑 ' : ''}${en.name}</span>
@@ -4432,24 +4619,27 @@
                   ${Object.keys(en.debuffs).map(d => `<span class="text-[10px] px-1 rounded bg-[#1d2c24] border border-[#3fb97a]/60 text-[#86efac]">${d}</span>`).join("")}
                   ${en.enraged ? `<span class="text-[10px] px-1 rounded bg-[#4a1818] border border-[#e06363] text-[#fecaca]">狂怒</span>` : ""}
                 </div>
-                ${cb.finished && cb.victory ? '' : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#2b1416] border border-[#e06363]/70 text-[#fca5a5] font-bold shrink-0">意圖: ${intent.icon}${intent.name}</span>`}
+                ${isDead ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#14241c] border border-[#3fb97a]/70 text-[#86efac] font-bold shrink-0">💀 已擊破</span>` : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#2b1416] border border-[#e06363]/70 text-[#fca5a5] font-bold shrink-0">意圖: ${intent.icon}${intent.name}</span>`}
               </div>
             </div>
           </div>
 
           <!-- UPPER-RIGHT: Grounded Transparent Monster Sprite -->
-          <div class="absolute right-4 sm:right-6 bottom-[64px] sm:bottom-[72px] z-10 flex flex-col items-center justify-end pointer-events-none">
-            <img id="enemy-art" src="${en.art}" alt="${en.name}" class="${spriteSize} w-auto object-contain ${deadClass} drop-shadow-[0_8px_10px_rgba(0,0,0,0.92)] relative z-10 transition-all duration-300" />
-            <div class="w-28 sm:w-36 h-3.5 -mt-2.5 rounded-full bg-black/70 border border-[rgba(207,166,84,0.28)] blur-[1px]"></div>
+          <div class="absolute right-4 sm:right-6 bottom-[78px] sm:bottom-[88px] z-10 flex flex-col items-center justify-end pointer-events-none">
+            <div class="relative flex items-center justify-center">
+              <img id="enemy-art" src="${en.art}" alt="${en.name}" class="${spriteSize} w-auto object-contain ${enemyAnimClass} drop-shadow-[0_8px_10px_rgba(0,0,0,0.92)] relative z-10 transition-all duration-300" />
+              ${deathSparksHtml}
+            </div>
+            <div class="w-32 sm:w-40 h-3.5 -mt-2.5 rounded-full bg-black/70 border border-[rgba(207,166,84,0.28)] blur-[1px] transition-all duration-300 ${shadowAnimClass}"></div>
           </div>
 
           <!-- BOTTOM-LEFT: Hero Portrait -->
-          <div class="absolute bottom-2 left-2.5 z-20 flex items-end">
-            <img id="hero-combat-portrait" src="${cls.portrait}" class="w-[62px] h-[82px] sm:w-[70px] sm:h-[92px] rounded-lg object-cover object-top border-2 border-[#f0cf85] shadow-2xl bg-[#0e1219]" />
+          <div class="absolute bottom-2.5 left-2.5 z-20 flex items-end">
+            <img id="hero-combat-portrait" src="${cls.portrait}" class="w-[66px] h-[88px] sm:w-[74px] sm:h-[98px] rounded-lg object-cover object-top border-2 border-[#f0cf85] shadow-2xl bg-[#0e1219]" />
           </div>
 
           <!-- BOTTOM-RIGHT: Hero Status Box (HP + MP!) + AI Mercs -->
-          <div class="absolute bottom-2 right-2.5 left-[76px] sm:left-[86px] z-20 flex items-end justify-between gap-1.5">
+          <div class="absolute bottom-2.5 right-2.5 left-[80px] sm:left-[90px] z-20 flex items-end justify-between gap-1.5">
             <div class="bg-[#0e131b]/90 border border-[rgba(207,166,84,0.55)] rounded-lg px-2.5 py-1.5 flex-1 min-w-0 shadow-lg">
               <div class="flex items-center justify-between text-xs font-bold text-[#f0cf85] gap-1">
                 <span class="truncate">${cls.icon} ${cls.name} <span id="combat-hero-shield">${cb.shield > 0 ? `<span class="text-[#93c5fd]">🛡️${cb.shield}</span>` : ""}</span></span>
@@ -4477,6 +4667,10 @@
             </div>
           </div>
         `;
+        if (playDeathNow) {
+          el.classList.add("heavy-shake");
+          setTimeout(() => el.classList.remove("heavy-shake"), 480);
+        }
         return;
       }
 
@@ -4485,14 +4679,20 @@
         const d = state.dungeon;
         const dg = DUNGEONS[d.id];
         const zone = d.step <= 3 ? dg.zones[0] : (d.step <= 6 ? dg.zones[1] : dg.zones[2]);
+        let activeTr = null;
+        if (stageTransition && !stageTransition.played) {
+          stageTransition.played = true;
+          activeTr = stageTransition;
+        }
         el.innerHTML = `
-          <img src="${dg.bg}" class="w-full h-full object-cover object-center" />
+          <img src="${dg.bg}" class="w-full h-full object-cover object-center ${activeTr ? 'stage-bg-enter' : ''}" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0c0f14] via-transparent to-black/55"></div>
-          <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between gap-2">
+          ${renderStageTransitionOverlay(activeTr)}
+          <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10">
             <span class="px-2.5 py-1 rounded bg-black/80 border border-[rgba(207,166,84,0.5)] text-xs font-bold text-[#f0cf85] truncate">${dg.name}・${zone}</span>
             <span class="px-2.5 py-1 rounded bg-black/80 border border-[#3a465c] text-xs font-mono text-white shrink-0">第 ${d.step} / ${d.maxStep} 步</span>
           </div>
-          <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1.5">
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1.5 z-10">
             ${Array.from({ length: 9 }, (_, i) => {
               const s = i + 1;
               const isCur = s === d.step;
@@ -4501,7 +4701,7 @@
               const stepType = d.plan ? d.plan[i] : (s === 9 ? "boss" : "combat");
               const iconMap = { combat: "⚔️", event: "📜", chest: "🔒", campfire: "🔥", boss: "☠️" };
               const label = s === 9 ? "☠️" : (revealed ? (iconMap[stepType] || s) : "?");
-              return `<div class="flex-1 h-6 rounded flex items-center justify-center text-[11px] font-bold border ${isCur ? 'bg-[#cfa654] text-[#0c0f14] border-[#fff3d1]' : isPast ? 'bg-[#1f2937]/90 text-[#9fa7b5] border-[#4b5563]' : 'bg-black/75 text-[#64748b] border-[#2c3545]'}">${label}</div>`;
+              return `<div class="flex-1 h-6 rounded flex items-center justify-center text-[11px] font-bold border ${isCur ? 'bg-[#cfa654] text-[#0c0f14] border-[#fff3d1]' + (activeTr ? ' step-node-pop' : '') : isPast ? 'bg-[#1f2937]/90 text-[#9fa7b5] border-[#4b5563]' : 'bg-black/75 text-[#64748b] border-[#2c3545]'}">${label}</div>`;
             }).join("")}
           </div>
         `;
@@ -4878,7 +5078,7 @@
                   const noMp = state.mp < sk.mpCost;
                   const locked = cb.busy || cdLeft > 0 || noMp;
                   return `
-                    <button onclick="executePlayerAction('book_${bIdx}')" ${locked ? 'disabled' : ''} class="text-left px-2.5 py-1.5 rounded-lg ${sk.ultimate ? 'gilded-btn-primary' : 'gilded-btn'}">
+                    <button onclick="executePlayerAction('book_${bIdx}')" ${locked ? 'disabled' : ''} class="text-left px-2.5 py-2 rounded-lg ${sk.ultimate ? 'gilded-btn-primary' : 'gilded-btn'}">
                       <div class="flex items-center justify-between gap-1.5">
                         <span class="font-bold text-xs sm:text-sm truncate">${sk.slotTitle}・${sk.name}</span>
                         <div class="flex items-center gap-1 shrink-0 font-mono text-[10px]">
@@ -4895,12 +5095,12 @@
                 }).join("")}
               </div>
               <div class="grid grid-cols-4 gap-1.5 pt-0.5">
-                <button onclick="executePlayerAction('basic_attack')" ${dis} class="py-1.5 rounded-lg gilded-btn text-[11px] font-bold">⚔️ 普攻<span class="text-[#60a5fa]">+14</span></button>
-                <button onclick="executePlayerAction('basic_guard')" ${dis} class="py-1.5 rounded-lg gilded-btn text-[11px] font-bold">🛡️ 防禦<span class="text-[#60a5fa]">+18</span></button>
-                <button onclick="executePlayerAction('use_potion')" ${dis || potionQty <= 0 ? 'disabled' : ''} class="py-1.5 rounded-lg gilded-btn text-[11px] font-bold">🧪 藥水(${potionQty})</button>
+                <button onclick="executePlayerAction('basic_attack')" ${dis} class="py-2 rounded-lg gilded-btn text-[11px] font-bold">⚔️ 普攻<span class="text-[#60a5fa]">+14</span></button>
+                <button onclick="executePlayerAction('basic_guard')" ${dis} class="py-2 rounded-lg gilded-btn text-[11px] font-bold">🛡️ 防禦<span class="text-[#60a5fa]">+18</span></button>
+                <button onclick="executePlayerAction('use_potion')" ${dis || potionQty <= 0 ? 'disabled' : ''} class="py-2 rounded-lg gilded-btn text-[11px] font-bold">🧪 藥水(${potionQty})</button>
                 ${(cb.isDummy || cb.isSkirmish)
-                  ? `<button onclick="exitCombat()" ${dis} class="py-1.5 rounded-lg gilded-btn-danger text-[11px]">${cb.isDummy ? '離場' : '撤回'}</button>`
-                  : `<button onclick="retreatFromDungeon(false)" ${dis || smokeQty <= 0 ? 'disabled' : ''} class="py-1.5 rounded-lg gilded-btn-danger text-[11px]">💨 煙霧(${smokeQty})</button>`
+                  ? `<button onclick="exitCombat()" ${dis} class="py-2 rounded-lg gilded-btn-danger text-[11px]">${cb.isDummy ? '離場' : '撤回'}</button>`
+                  : `<button onclick="retreatFromDungeon(false)" ${dis || smokeQty <= 0 ? 'disabled' : ''} class="py-2 rounded-lg gilded-btn-danger text-[11px]">💨 煙霧(${smokeQty})</button>`
                 }
               </div>
             </div>
