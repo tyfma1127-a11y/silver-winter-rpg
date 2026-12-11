@@ -4697,6 +4697,10 @@
       const cls = getClass();
       const cp = getCP();
       const dStats = getDerivedStats();
+      const isCombatPanel = !!(state.mainTab === "town" && state.subView === "combat" && state.combat && !(state.dungeon && state.dungeonTab && state.dungeonTab !== "main"));
+      el.className = isCombatPanel
+        ? "flex-1 min-h-0 flex flex-col justify-between gap-2 p-2.5 sm:p-3 bg-[#11151d] overflow-hidden"
+        : "flex-1 overflow-y-auto p-2.5 sm:p-3 space-y-2.5 bg-[#11151d]";
 
       // ---- DUNGEON EXPEDITION SUB-TABS (bag | party | intel) ----
       if (state.dungeon && state.dungeonTab && state.dungeonTab !== "main") {
@@ -4821,25 +4825,25 @@
         const potionQty = state.inv["治療藥水"] || 0;
         const smokeQty = state.inv["逃生煙霧彈"] || 0;
         el.innerHTML = `
-          <div class="bg-[#0d1118] border border-[rgba(207,166,84,0.3)] rounded-lg p-2 space-y-1 max-h-[118px] overflow-y-auto">
-            <div class="flex items-center justify-between text-[11px] font-bold tracking-wider text-[#cfa654]">
+          <div class="flex-1 min-h-0 flex flex-col bg-[#0d1118] border border-[rgba(207,166,84,0.3)] rounded-lg p-2">
+            <div class="shrink-0 flex items-center justify-between text-[11px] font-bold tracking-wider text-[#cfa654] pb-1 border-b border-[rgba(207,166,84,0.18)] mb-1">
               <span>戰鬥日誌 (第 ${cb.turn} 回合｜每回合 +${dStats.mpRegen} MP)</span>
               ${cb.busy && !cb.finished ? '<span class="text-[#f0cf85] animate-pulse">⚔️ 演出中…</span>' : ''}
             </div>
-            <div id="combat-log-list" class="space-y-0.5">
-              ${cb.battleLogs.map((l, i) => `<div class="text-xs ${i === 0 ? 'text-white font-medium' : 'text-[#9fa7b5]'}">${l}</div>`).join("")}
+            <div id="combat-log-list" class="flex-1 min-h-0 overflow-y-auto space-y-1 pr-0.5">
+              ${cb.battleLogs.map((l, i) => `<div class="text-xs leading-snug ${i === 0 ? 'text-white font-medium' : 'text-[#9fa7b5]'}">${l}</div>`).join("")}
             </div>
           </div>
 
           ${cb.finished ? `
-            <div class="p-3 rounded-lg border ${cb.victory ? 'bg-[#14241c] border-[#3fb97a]' : 'bg-[#291416] border-[#d94646]'} text-center space-y-2">
+            <div class="shrink-0 mt-auto p-3 rounded-lg border ${cb.victory ? 'bg-[#14241c] border-[#3fb97a]' : 'bg-[#291416] border-[#d94646]'} text-center space-y-2">
               <div class="text-base font-bold ${cb.victory ? 'text-[#86efac]' : 'text-[#fca5a5]'}">${cb.victory ? '🏆 戰鬥勝利！' : '💀 戰鬥敗北'}</div>
               <button onclick="exitCombat()" class="w-full py-2.5 rounded-lg gilded-btn-primary text-sm">
                 ${cb.enemy.isNovice ? '返回北境新手村' : (state.dungeon && cb.victory && !cb.enemy.isBoss ? '繼續深入地下城' : (state.activeQuestId ? '返回集會所領賞' : (cb.isDummy ? '返回集會所演武場' : (cb.isSkirmish ? '返回集會所' : '返回北境鐵壁領'))))}
               </button>
             </div>
           ` : `
-            <div class="space-y-1.5">
+            <div class="shrink-0 mt-auto space-y-1.5 pt-1 border-t border-[rgba(207,166,84,0.22)]">
               <div class="flex items-center justify-between text-xs text-[#9fa7b5]">
                 <span>主角手動指令（💧 ${state.mp}/${dStats.maxMp} MP）</span>
                 <span class="text-[11px]">${state.activeQuestId ? '🏛️ 集會所委託戰' : state.dungeon ? '🔒 遠征鎖定技能' : '⚔️ 實戰對決'}</span>
