@@ -1616,10 +1616,32 @@
 
     function resetGameSave() {
       try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+      closeModal();
       state = createDefaultState();
       selectClass("novice", true);
-      showToast("🗑️ 已重置遊戲進度至 Lv.0 新手村初始狀態！");
+      showToast("🔄 已重新開始新遊戲，回到 Lv.0 北境新手村！");
       renderAll();
+    }
+
+    function openRestartGameModal() {
+      const root = document.getElementById("modal-root");
+      root.classList.remove("hidden");
+      root.innerHTML = `
+        <div class="gilded-frame rounded-xl w-full max-w-[380px] p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[rgba(207,166,84,0.35)] pb-2">
+            <h2 class="text-base font-bold text-[#fca5a5]">🔄 重新開始新遊戲</h2>
+            <button onclick="closeModal()" class="text-[#9fa7b5] hover:text-white px-2">✕</button>
+          </div>
+          <p class="text-xs text-[#e7dfd0] leading-relaxed">
+            確定要清除目前所有本地存檔（含等級、職業、裝備、技能書、圖鑑與金幣），從 <strong class="text-[#f0cf85]">Lv.0 北境新手村</strong> 重新開始新遊戲嗎？
+          </p>
+          <p class="text-[11px] text-[#fca5a5]">⚠️ 此操作無法復原。</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="closeModal()" class="flex-1 py-2 rounded-lg gilded-btn text-xs">取消</button>
+            <button onclick="resetGameSave()" class="flex-1 py-2 rounded-lg gilded-btn-danger text-xs">確認重新開始</button>
+          </div>
+        </div>
+      `;
     }
 
     let toastTimer = null;
@@ -4176,6 +4198,7 @@
             <button onclick="closeModal(); startCombat('${curDg.rareEnemy || 'rare_silver_wolf'}', false, true, '${curDg.bg}');" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#fde047]">✨ 立即遭遇稀有怪（測試稀有怪 BGM 與掉落）</button>
             <button onclick="closeModal(); startDungeon('${curDg.id}', true);" class="w-full py-2 px-3 rounded-lg gilded-btn-danger text-xs text-left">👑 立即測試當前地下城 Boss（${curDg.name}）</button>
             <button onclick="state.gold+=500; saveGame(); closeModal(); showToast('🪙 [測試] 獲得 +500G！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left">🪙 測試金幣 +500G</button>
+            <button onclick="openRestartGameModal();" class="w-full py-2 px-3 rounded-lg gilded-btn-danger text-xs text-left">🔄 重新開始新遊戲（清除存檔回到 Lv.0）</button>
           </div>
         </div>
       `;
@@ -5677,7 +5700,7 @@
                       </div>
                     </div>
 
-                    <button onclick="resetGameSave()" class="w-full py-1.5 rounded gilded-btn-danger text-xs">🗑️ 重置全部本地存檔</button>
+                    <button onclick="openRestartGameModal()" class="w-full py-1.5 rounded gilded-btn-danger text-xs">🔄 重新開始新遊戲（重置本地存檔）</button>
                   </div>
                 `;
               })()}
@@ -5786,6 +5809,9 @@
                   🔒 未探索知識卡片（請前往三大地下城觸發並解開事件謎題）
                 </div>
               `).join("") : (shownCodex.length === 0 ? `<div class="text-xs text-[#9fa7b5] text-center py-4">此分類尚未解鎖圖鑑卡片。</div>` : '')}
+            </div>
+            <div class="pt-2 border-t border-[rgba(207,166,84,0.22)]">
+              <button onclick="openRestartGameModal()" class="w-full py-2 rounded-lg gilded-btn-danger text-xs">🔄 重新開始新遊戲</button>
             </div>
           </div>
         `;
