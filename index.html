@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.2</title>
+  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.3</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0f14'/%3E%3Cpath d='M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z' fill='%231b222e' stroke='%23cfa654' stroke-width='4'/%3E%3Cpath d='M32 16 V48 M22 28 H42' stroke='%23f0cf85' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -485,7 +485,10 @@
       <!-- Top emblem bar -->
       <div class="relative z-10 px-5 pt-6 flex items-center justify-between">
         <span class="text-[11px] font-bold tracking-[0.2em] text-[#f0cf85] bg-[#0c1018]/75 border border-[rgba(207,166,84,0.5)] px-2.5 py-1 rounded-full backdrop-blur-sm">北境鐵壁領</span>
-        <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.2</span>
+        <div class="flex items-center gap-1.5">
+          <button id="cover-audio-btn" onclick="event.stopPropagation(); SoundEngine.playTitleBGM();" class="text-[11px] font-bold text-[#fde047] bg-[#0c1018]/80 border border-[rgba(240,207,133,0.55)] px-2.5 py-1 rounded-full backdrop-blur-sm hover:bg-[#2a2315]">🔊 開場配樂</button>
+          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.3</span>
+        </div>
       </div>
 
       <!-- Bottom title & CTA -->
@@ -531,11 +534,17 @@
               <span id="hdr-lv" class="text-xs px-1.5 py-0.5 rounded bg-[#1d2533] border border-[#3a465c] text-[#cfd7e6] font-mono">Lv.0</span>
               <span id="hdr-sp-badge" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-[#92400e] border border-[#f0cf85] text-[#fef3c7] font-bold animate-pulse cursor-pointer" onclick="safeNavSwitch('profile')">+1 升級點</span>
             </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-[#9fa7b5] mt-0.5">
+            <div class="flex items-center gap-1.5 text-[11px] text-[#9fa7b5] mt-0.5 flex-wrap">
               <span id="hdr-hp" class="text-[#e88a8a] font-mono">HP 180/180</span>
               <span id="hdr-mp" class="text-[#60a5fa] font-mono">💧 73</span>
               <span id="hdr-stam" class="text-[#f0cf85] font-mono">⚡ 100</span>
               <span id="hdr-gold" class="text-[#e6c473] font-mono">🪙 120G</span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <div class="flex-1 h-1.5 bg-[#1b2230] rounded-full overflow-hidden border border-[#2c3545]">
+                <div id="hdr-xp-bar" class="h-full bg-gradient-to-r from-[#cfa654] to-[#fde047] transition-all duration-300" style="width:0%"></div>
+              </div>
+              <span id="hdr-xp-text" class="text-[9px] font-mono text-[#9fa7b5] shrink-0">XP 0/45</span>
             </div>
           </div>
         </div>
@@ -543,16 +552,16 @@
           <div class="flex items-center gap-1">
             <button id="hdr-audio-btn" onclick="SoundEngine.toggle()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#f0cf85] hover:border-[#f0cf85]" title="切換背景音樂與戰鬥音效">🔊</button>
             <div id="hdr-town-actions" class="flex items-center gap-1 shrink-0">
-              <button id="hdr-stam-refill-btn" onclick="testRefillStamina()" class="hidden text-xs px-1.5 py-1 rounded bg-[#2a2315] border border-[#f0cf85] text-[#f0cf85] font-bold animate-pulse" title="試玩階段體力用盡可一鍵回復">⚡滿體</button>
-              <button id="hdr-idle-pill" onclick="openIdleCollectModal()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[rgba(207,166,84,0.5)] text-[#f0cf85] hover:bg-[#253042] flex items-center gap-1 font-mono" title="點擊收菜">
+              <button id="hdr-stam-refill-btn" onclick="testRefillStamina()" class="hidden text-xs px-1.5 py-1 rounded bg-[#2a2315] border border-[#f0cf85] text-[#f0cf85] font-bold animate-pulse" title="緊急補充體力">⚡滿體</button>
+              <button id="hdr-idle-pill" onclick="openIdleCollectModal()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[rgba(207,166,84,0.5)] text-[#f0cf85] hover:bg-[#253042] flex items-center gap-1 font-mono" title="點擊收取掛機採集">
                 <span id="hdr-idle-text">⛏️ 04h</span>
               </button>
             </div>
             <div id="hdr-dungeon-badge" class="hidden items-center gap-1 shrink-0">
-              <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 1/9</span>
+              <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 探索中</span>
             </div>
           </div>
-          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.2</span>
+          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.3</span>
         </div>
       </header>
 
@@ -589,119 +598,242 @@
     // =========================================================================
     const SoundEngine = (() => {
       let ctx = null;
+      let masterComp = null;
+      let bgmBus = null;
+      let sfxBus = null;
       let muted = false;
       let currentTrack = null;
       let bgmTimer = null;
       let stepIdx = 0;
 
-      // Note frequency table (Hz) for Kalpa of Universe (天地劫・神魔至尊傳) pentatonic & tragic orchestral tracks
       const N = {
-        D2:73.42, E2:82.41, F2:87.31, G2:98.00, A2:110.00, Bb2:116.54, B2:123.47,
+        C2:65.41, D2:73.42, Eb2:77.78, E2:82.41, F2:87.31, G2:98.00, Ab2:103.83, A2:110.00, Bb2:116.54, B2:123.47,
         C3:130.81, Cs3:138.59, D3:146.83, Eb3:155.56, E3:164.81, F3:174.61, Fs3:185.00, G3:196.00, Ab3:207.65, A3:220.00, Bb3:233.08, B3:246.94,
         C4:261.63, Cs4:277.18, D4:293.66, Eb4:311.13, E4:329.63, F4:349.23, Fs4:369.99, G4:392.00, Ab4:415.30, A4:440.00, Bb4:466.16, B4:493.88,
-        C5:523.25, Cs5:554.37, D5:587.33, Eb5:622.25, E5:659.25, F5:698.46, Fs5:739.99, G5:783.99, A5:880.00, Bb5:932.33, B5:987.77, C6:1046.50
+        C5:523.25, Cs5:554.37, D5:587.33, Eb5:622.25, E5:659.25, F5:698.46, Fs5:739.99, G5:783.99, Ab5:830.61, A5:880.00, Bb5:932.33, B5:987.77, C6:1046.50
       };
 
+      // 64-step lyrical orchestral + traditional Chinese instrument themes (A-B-C-D phrases)
       const TRACKS = {
-        // 1. 封面主旋律：蒼涼悲壯武俠風（二胡主奏 + 古箏琶音 + 戰鼓）
+        // 1. 標題主旋律：蒼涼悲壯史詩序章（弦樂群底韻＋深情二胡＋古箏流水＋慢戰鼓）
         title: {
-          label: "《銀冬序章・天地劫韻》", bpm: 92, lead: "erhu", arp: "guzheng", vol: 0.055, drumMode: "epic_slow",
-          melody: [N.D4,0,N.F4,N.G4, N.A4,0,N.C5,N.A4, N.G4,N.F4,N.D4,0, N.E4,0,N.A3,0,
-                   N.D4,0,N.F4,N.A4, N.D5,0,N.C5,N.A4, N.Bb4,N.A4,N.G4,N.F4, N.E4,0,N.D4,0],
-          arpSeq: [N.D4,N.A4,N.F4,N.A4, N.A3,N.E4,N.C4,N.E4, N.Bb3,N.F4,N.D4,N.F4, N.A3,N.E4,N.Cs4,N.E4,
-                   N.D4,N.A4,N.F4,N.D5, N.C4,N.G4,N.E4,N.C5, N.Bb3,N.F4,N.D4,N.Bb4, N.A3,N.E4,N.A4,N.D4],
-          bass:   [N.D2,0,0,0, N.A2,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
-                   N.D2,0,0,0, N.C3,0,0,0, N.Bb2,0,0,0, N.A2,0,N.D2,0]
+          label: "《北境序章》", bpm: 88, lead: "erhu", arp: "guzheng", pad: true, vol: 0.068, drumMode: "epic_slow",
+          melody: [
+            N.A4,0,0,N.C5, N.D5,0,N.E5,N.D5, N.C5,0,N.A4,N.G4, N.A4,0,0,0,
+            N.D5,0,0,N.E5, N.G5,0,N.E5,N.D5, N.C5,N.D5,N.E5,0, N.E5,0,0,0,
+            N.A5,0,N.G5,N.E5, N.D5,0,N.C5,N.D5, N.E5,0,N.D5,N.C5, N.A4,0,N.G4,0,
+            N.A4,0,N.C5,N.D5, N.E5,0,N.D5,N.C5, N.B4,0,N.G4,0, N.A4,0,0,0
+          ],
+          arpSeq: [
+            N.A3,N.E4,N.A4,N.C5, N.D4,N.A4,N.F4,N.A4, N.C4,N.G4,N.E4,N.G4, N.E3,N.B3,N.E4,N.G4,
+            N.D4,N.A4,N.F4,N.D5, N.G3,N.D4,N.B4,N.G4, N.C4,N.G4,N.E4,N.C5, N.E3,N.B3,N.Ab4,N.E4,
+            N.F3,N.C4,N.A4,N.C5, N.G3,N.D4,N.B4,N.D5, N.A3,N.E4,N.C5,N.E5, N.E3,N.B3,N.G4,N.B4,
+            N.F3,N.C4,N.A4,N.F4, N.D3,N.A3,N.F4,N.D4, N.E3,N.B3,N.G4,N.E4, N.A3,N.E4,N.A4,0
+          ],
+          padSeq: [
+            N.A2,0,0,0, N.D3,0,0,0, N.C3,0,0,0, N.E2,0,0,0,
+            N.D3,0,0,0, N.G2,0,0,0, N.C3,0,0,0, N.E2,0,0,0,
+            N.F2,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.E2,0,0,0,
+            N.F2,0,0,0, N.D2,0,0,0, N.E2,0,0,0, N.A2,0,0,0
+          ]
         },
-        // 2. 新手村：清幽笛聲與古箏
+        // 2. 新手村：雪村晨笛（悠揚竹笛＋古箏撥弦＋溫暖弦樂）
         novice: {
-          label: "《雪村初雪・竹笛清韻》", bpm: 100, lead: "dizi", arp: "guzheng", vol: 0.05, drumMode: "wood",
-          melody: [N.D5,0,N.E5,N.Fs5, N.A5,0,N.Fs5,N.E5, N.D5,N.B4,N.A4,0, N.B4,N.D5,N.E5,0,
-                   N.Fs5,0,N.E5,N.D5, N.B4,0,N.A4,N.B4, N.D5,N.E5,N.Fs5,N.E5, N.D5,0,0,0],
-          arpSeq: [N.D4,N.A4,N.Fs4,N.A4, N.A3,N.E4,N.A4,N.E4, N.B3,N.Fs4,N.D4,N.Fs4, N.G3,N.D4,N.B4,N.D4,
-                   N.D4,N.A4,N.Fs4,N.A4, N.G3,N.D4,N.B4,N.D4, N.A3,N.E4,N.A4,N.E4, N.D4,N.A4,N.D5,0],
-          bass:   [N.D3,0,0,0, N.A2,0,0,0, N.B2,0,0,0, N.G2,0,0,0,
-                   N.D3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D3,0,0,0]
+          label: "《雪村晨笛》", bpm: 94, lead: "dizi", arp: "guzheng", pad: true, vol: 0.06, drumMode: "wood",
+          melody: [
+            N.D5,0,N.E5,N.Fs5, N.A5,0,N.Fs5,N.E5, N.D5,0,N.B4,N.A4, N.B4,0,N.D5,0,
+            N.E5,0,N.Fs5,N.A5, N.B5,0,N.A5,N.Fs5, N.E5,0,N.D5,0, N.E5,0,0,0,
+            N.Fs5,0,N.A5,N.Fs5, N.E5,0,N.D5,N.B4, N.A4,0,N.B4,N.D5, N.E5,0,N.Fs5,0,
+            N.A5,0,N.Fs5,N.E5, N.D5,0,N.B4,N.A4, N.B4,N.D5,N.E5,N.D5, N.D5,0,0,0
+          ],
+          arpSeq: [
+            N.D4,N.A4,N.Fs4,N.A4, N.A3,N.E4,N.A4,N.E4, N.B3,N.Fs4,N.D4,N.Fs4, N.G3,N.D4,N.B4,N.D4,
+            N.D4,N.A4,N.Fs4,N.A4, N.G3,N.D4,N.B4,N.D4, N.A3,N.E4,N.A4,N.E4, N.A3,N.E4,N.Cs4,N.E4,
+            N.B3,N.Fs4,N.D4,N.Fs4, N.G3,N.D4,N.B4,N.D4, N.D4,N.A4,N.Fs4,N.A4, N.A3,N.E4,N.A4,N.E4,
+            N.G3,N.D4,N.B4,N.D4, N.A3,N.E4,N.A4,N.E4, N.D4,N.A4,N.Fs4,N.A4, N.D4,N.A4,N.D5,0
+          ],
+          padSeq: [
+            N.D3,0,0,0, N.A2,0,0,0, N.B2,0,0,0, N.G2,0,0,0,
+            N.D3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.A2,0,0,0,
+            N.B2,0,0,0, N.G2,0,0,0, N.D3,0,0,0, N.A2,0,0,0,
+            N.G2,0,0,0, N.A2,0,0,0, N.D3,0,0,0, N.D3,0,0,0
+          ]
         },
-        // 3. 北境鐵壁領城鎮：悠揚商賈古韻（古箏主奏 + 竹笛和聲）
+        // 3. 鐵壁領城鎮：古鎮商街（雅緻古箏主奏＋悠揚竹笛對位＋弦樂）
         town: {
-          label: "《鐵壁長街・古鎮長歌》", bpm: 96, lead: "guzheng", arp: "dizi", vol: 0.052, drumMode: "wood",
-          melody: [N.E4,N.G4,N.A4,N.B4, N.D5,0,N.B4,N.A4, N.G4,N.E4,N.D4,N.E4, N.G4,0,N.E4,0,
-                   N.B4,N.D5,N.E5,N.D5, N.B4,N.A4,N.G4,0, N.A4,N.B4,N.A4,N.G4, N.E4,0,0,0],
-          arpSeq: [0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.B4,0, 0,0,N.A4,0,
-                   0,0,N.G5,0, 0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.B4,0],
-          bass:   [N.E2,0,N.B2,0, N.G2,0,N.D3,0, N.C3,0,N.G2,0, N.D3,0,N.A2,0,
-                   N.E2,0,N.B2,0, N.C3,0,N.G2,0, N.A2,0,N.B2,0, N.E2,0,0,0]
+          label: "《鐵壁長街》", bpm: 92, lead: "guzheng", arp: "dizi", pad: true, vol: 0.062, drumMode: "wood",
+          melody: [
+            N.E4,N.G4,N.A4,N.B4, N.D5,0,N.B4,N.A4, N.G4,0,N.E4,N.D4, N.E4,0,N.G4,0,
+            N.A4,N.B4,N.D5,N.E5, N.D5,0,N.B4,N.A4, N.G4,N.A4,N.B4,0, N.B4,0,0,0,
+            N.E5,0,N.D5,N.B4, N.A4,0,N.G4,N.A4, N.B4,0,N.A4,N.G4, N.E4,0,N.D4,0,
+            N.E4,N.G4,N.A4,N.B4, N.D5,N.B4,N.A4,N.G4, N.E4,0,N.D4,N.E4, N.E4,0,0,0
+          ],
+          arpSeq: [
+            0,0,N.B4,0, 0,0,N.D5,0, 0,0,N.G4,0, 0,0,N.A4,0,
+            0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.B4,0, 0,0,N.A4,0,
+            0,0,N.G5,0, 0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.B4,0,
+            0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.B4,0, 0,0,N.E5,0
+          ],
+          padSeq: [
+            N.E2,0,0,0, N.G2,0,0,0, N.C3,0,0,0, N.D3,0,0,0,
+            N.A2,0,0,0, N.B2,0,0,0, N.E2,0,0,0, N.B2,0,0,0,
+            N.C3,0,0,0, N.D3,0,0,0, N.G2,0,0,0, N.E2,0,0,0,
+            N.A2,0,0,0, N.B2,0,0,0, N.E2,0,0,0, N.E2,0,0,0
+          ]
         },
-        // 4. 英靈殿 / 酒館：豪邁俠氣（琵琶疾撥 + 豪邁戰鼓）
+        // 4. 英靈殿與酒館：俠客豪歌（琵琶疾奏＋二胡豪情＋行軍鼓）
         heroes: {
-          label: "《英靈酒館・俠客豪情》", bpm: 118, lead: "guzheng", arp: "erhu", vol: 0.055, drumMode: "march",
-          melody: [N.A4,N.A4,N.C5,N.D5, N.E5,0,N.D5,N.C5, N.D5,N.E5,N.G5,N.E5, N.D5,0,N.C5,0,
-                   N.A4,N.C5,N.D5,N.E5, N.A5,0,N.G5,N.E5, N.D5,N.C5,N.B4,N.G4, N.A4,0,0,0],
-          arpSeq: [N.A3,0,N.E4,0, N.C4,0,N.G4,0, N.D4,0,N.A4,0, N.E4,0,N.B4,0,
-                   N.A3,0,N.E4,0, N.F3,0,N.C4,0, N.G3,0,N.D4,0, N.A3,0,N.E4,0],
-          bass:   [N.A2,0,N.A2,N.E2, N.C3,0,N.C3,N.G2, N.D3,0,N.D3,N.A2, N.E3,0,N.E2,0,
-                   N.A2,0,N.A2,N.E2, N.F2,0,N.F2,N.C3, N.G2,0,N.G2,N.B2, N.A2,0,N.A2,0]
+          label: "《英靈豪歌》", bpm: 114, lead: "guzheng", arp: "erhu", pad: true, vol: 0.065, drumMode: "march",
+          melody: [
+            N.A4,N.A4,N.C5,N.D5, N.E5,0,N.D5,N.C5, N.D5,N.E5,N.G5,N.E5, N.D5,0,N.C5,0,
+            N.A4,N.C5,N.D5,N.E5, N.A5,0,N.G5,N.E5, N.D5,N.C5,N.B4,N.G4, N.A4,0,0,0,
+            N.E5,N.E5,N.G5,N.A5, N.G5,0,N.E5,N.D5, N.C5,N.D5,N.E5,N.D5, N.C5,0,N.A4,0,
+            N.D5,N.E5,N.G5,N.E5, N.D5,N.C5,N.A4,N.G4, N.A4,N.C5,N.B4,N.G4, N.A4,0,0,0
+          ],
+          arpSeq: [
+            N.A3,0,0,N.E4, N.C4,0,0,N.G4, N.D4,0,0,N.A4, N.E4,0,0,N.B4,
+            N.A3,0,0,N.E4, N.F3,0,0,N.C4, N.G3,0,0,N.D4, N.A3,0,0,N.E4,
+            N.C4,0,0,N.G4, N.G3,0,0,N.D4, N.A3,0,0,N.E4, N.E3,0,0,N.B3,
+            N.D4,0,0,N.A4, N.F3,0,0,N.C4, N.E3,0,0,N.B3, N.A3,0,0,0
+          ],
+          padSeq: [
+            N.A2,0,0,0, N.C3,0,0,0, N.D3,0,0,0, N.E2,0,0,0,
+            N.A2,0,0,0, N.F2,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
+            N.C3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.E2,0,0,0,
+            N.D2,0,0,0, N.F2,0,0,0, N.E2,0,0,0, N.A2,0,0,0
+          ]
         },
-        // 5. 專注採集場：空靈雪原尺八與清亮撥弦
+        // 5. 專注採集：空山採韻（空靈尺八笛聲＋清越撥弦）
         gather: {
-          label: "《寒林雪原・空山採韻》", bpm: 84, lead: "dizi", arp: "guzheng", vol: 0.048, drumMode: "none",
-          melody: [N.C5,0,0,N.Eb5, N.F5,0,N.G5,0, N.F5,N.Eb5,N.C5,0, N.Bb4,0,0,0,
-                   N.G4,0,N.Bb4,N.C5, N.Eb5,0,N.C5,N.Bb4, N.G4,0,N.F4,0, N.G4,0,0,0],
-          arpSeq: [N.C4,0,N.G4,0, N.Eb4,0,N.Bb4,0, N.F4,0,N.C5,0, N.G4,0,N.D5,0,
-                   N.C4,0,N.G4,0, N.Ab3,0,N.Eb4,0, N.Bb3,0,N.F4,0, N.C4,0,N.G4,0],
-          bass:   [N.C3,0,0,0, 0,0,N.G2,0, N.F2,0,0,0, N.G2,0,0,0,
-                   N.Ab3,0,0,0, N.Bb2,0,0,0, N.C3,0,0,0, 0,0,0,0]
+          label: "《寒林採韻》", bpm: 80, lead: "dizi", arp: "guzheng", pad: true, vol: 0.055, drumMode: "none",
+          melody: [
+            N.C5,0,0,N.Eb5, N.F5,0,N.G5,0, N.F5,0,N.Eb5,N.C5, N.Bb4,0,0,0,
+            N.G4,0,N.Bb4,N.C5, N.Eb5,0,N.C5,N.Bb4, N.G4,0,N.F4,0, N.G4,0,0,0,
+            N.C5,0,N.Eb5,N.G5, N.Bb5,0,N.G5,N.F5, N.Eb5,0,N.C5,N.Bb4, N.C5,0,0,0,
+            N.G5,0,N.F5,N.Eb5, N.C5,0,N.Bb4,N.G4, N.F4,0,N.G4,0, N.C5,0,0,0
+          ],
+          arpSeq: [
+            N.C4,0,N.G4,0, N.Eb4,0,N.Bb4,0, N.F4,0,N.C5,0, N.G4,0,N.D5,0,
+            N.Ab3,0,N.Eb4,0, N.Bb3,0,N.F4,0, N.C4,0,N.G4,0, N.G3,0,N.D4,0,
+            N.C4,0,N.G4,0, N.Eb4,0,N.Bb4,0, N.Ab3,0,N.Eb4,0, N.C4,0,N.G4,0,
+            N.F3,0,N.C4,0, N.G3,0,N.D4,0, N.Bb3,0,N.F4,0, N.C4,0,N.G4,0
+          ],
+          padSeq: [
+            N.C3,0,0,0, N.Eb3,0,0,0, N.F2,0,0,0, N.G2,0,0,0,
+            N.Ab2,0,0,0, N.Bb2,0,0,0, N.C3,0,0,0, N.G2,0,0,0,
+            N.C3,0,0,0, N.Eb3,0,0,0, N.Ab2,0,0,0, N.C3,0,0,0,
+            N.F2,0,0,0, N.G2,0,0,0, N.Bb2,0,0,0, N.C3,0,0,0
+          ]
         },
-        // 6. 冰封古道 / 一般探索：肅殺急行軍
+        // 6. 冰封古道：霜途戰陣（貫穿探索與普通戰，緊湊行軍二胡＋急促古箏）
         dungeon_1: {
-          label: "《冰封古道・霜風肅殺》", bpm: 122, lead: "erhu", arp: "guzheng", vol: 0.052, drumMode: "march",
-          melody: [N.A4,0,N.C5,N.B4, N.A4,N.G4,N.E4,0, N.A4,N.C5,N.D5,N.E5, N.D5,0,N.C5,0,
-                   N.E5,0,N.G5,N.E5, N.D5,N.C5,N.B4,N.A4, N.G4,N.A4,N.C5,N.B4, N.A4,0,0,0],
-          arpSeq: [N.A3,N.E4,N.A4,N.E4, N.G3,N.D4,N.G4,N.D4, N.F3,N.C4,N.F4,N.C4, N.E3,N.B3,N.E4,N.B3,
-                   N.A3,N.E4,N.A4,N.E4, N.D3,N.A3,N.D4,N.A3, N.E3,N.B3,N.G4,N.E4, N.A3,N.E4,N.A4,0],
-          bass:   [N.A2,0,N.A2,0, N.G2,0,N.G2,0, N.F2,0,N.F2,0, N.E2,0,N.E2,0,
-                   N.A2,0,N.A2,0, N.D2,0,N.D2,0, N.E2,0,N.E2,0, N.A2,0,N.E2,0]
+          label: "《霜途戰陣》", bpm: 126, lead: "erhu", arp: "guzheng", pad: true, vol: 0.064, drumMode: "war",
+          melody: [
+            N.D5,0,N.D5,N.C5, N.A4,N.C5,N.D5,0, N.F5,0,N.E5,N.D5, N.C5,0,N.A4,0,
+            N.D5,N.E5,N.F5,N.G5, N.A5,0,N.G5,N.F5, N.E5,N.D5,N.C5,N.D5, N.E5,0,0,0,
+            N.A5,0,N.G5,N.F5, N.E5,N.D5,N.C5,0, N.D5,N.F5,N.E5,N.D5, N.C5,N.A4,N.G4,0,
+            N.A4,N.C5,N.D5,N.F5, N.E5,0,N.D5,N.C5, N.A4,N.G4,N.A4,N.C5, N.D5,0,0,0
+          ],
+          arpSeq: [
+            N.D4,N.A4,N.D4,N.A4, N.C4,N.G4,N.C4,N.G4, N.Bb3,N.F4,N.Bb3,N.F4, N.A3,N.E4,N.A3,N.E4,
+            N.D4,N.A4,N.F4,N.A4, N.Bb3,N.F4,N.D4,N.F4, N.C4,N.G4,N.E4,N.G4, N.A3,N.E4,N.Cs4,N.E4,
+            N.D4,N.A4,N.F4,N.D5, N.C4,N.G4,N.E4,N.C5, N.Bb3,N.F4,N.D4,N.Bb4, N.A3,N.E4,N.Cs4,N.A4,
+            N.D4,N.A4,N.F4,N.A4, N.G3,N.D4,N.Bb3,N.D4, N.A3,N.E4,N.Cs4,N.E4, N.D4,N.A4,N.D5,0
+          ],
+          padSeq: [
+            N.D2,0,0,0, N.C3,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.Bb2,0,0,0, N.C3,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.C3,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D2,0,0,0
+          ]
         },
-        // 7. 霧港下水道：玄陰詭譎
+        // 7. 霧港下水道：暗渠幽行（玄陰詭譎五聲）
         dungeon_2: {
-          label: "《霧港暗渠・玄陰詭道》", bpm: 112, lead: "guzheng", arp: "dizi", vol: 0.048, drumMode: "wood",
-          melody: [N.E4,N.F4,N.A4,N.G4, N.F4,N.E4,N.D4,0, N.E4,N.A4,N.B4,N.C5, N.B4,N.A4,N.G4,0,
-                   N.E5,N.D5,N.C5,N.B4, N.A4,N.G4,N.F4,N.E4, N.D4,N.F4,N.E4,N.D4, N.E4,0,0,0],
-          arpSeq: [N.E3,0,N.B3,0, N.F3,0,N.C4,0, N.E3,0,N.B3,0, N.D3,0,N.A3,0,
-                   N.C3,0,N.G3,0, N.B2,0,N.F3,0, N.D3,0,N.A3,0, N.E3,0,0,0],
-          bass:   [N.E2,0,0,N.E2, N.F2,0,0,N.F2, N.E2,0,0,N.D2, N.E2,0,0,0,
-                   N.C3,0,0,N.B2, N.A2,0,0,N.G2, N.F2,0,N.D2,0, N.E2,0,0,0]
+          label: "《暗渠幽行》", bpm: 118, lead: "guzheng", arp: "erhu", pad: true, vol: 0.06, drumMode: "march",
+          melody: [
+            N.E4,N.F4,N.A4,N.G4, N.F4,N.E4,N.D4,0, N.E4,N.A4,N.B4,N.C5, N.B4,0,N.A4,0,
+            N.E5,0,N.D5,N.C5, N.B4,N.A4,N.G4,N.F4, N.E4,N.G4,N.F4,N.E4, N.E4,0,0,0,
+            N.B4,N.C5,N.E5,N.D5, N.C5,N.B4,N.A4,0, N.G4,N.A4,N.C5,N.B4, N.A4,N.G4,N.F4,0,
+            N.E4,N.G4,N.A4,N.B4, N.C5,N.B4,N.A4,N.G4, N.F4,N.E4,N.D4,N.F4, N.E4,0,0,0
+          ],
+          arpSeq: [
+            N.E3,0,N.B3,0, N.F3,0,N.C4,0, N.E3,0,N.B3,0, N.D3,0,N.A3,0,
+            N.C3,0,N.G3,0, N.B2,0,N.F3,0, N.D3,0,N.A3,0, N.E3,0,N.B3,0,
+            N.E3,0,N.B3,0, N.C3,0,N.G3,0, N.A2,0,N.E3,0, N.B2,0,N.F3,0,
+            N.E3,0,N.B3,0, N.F3,0,N.C4,0, N.D3,0,N.A3,0, N.E3,0,0,0
+          ],
+          padSeq: [
+            N.E2,0,0,0, N.F2,0,0,0, N.E2,0,0,0, N.D2,0,0,0,
+            N.C3,0,0,0, N.B2,0,0,0, N.A2,0,0,0, N.E2,0,0,0,
+            N.E2,0,0,0, N.C3,0,0,0, N.A2,0,0,0, N.B2,0,0,0,
+            N.E2,0,0,0, N.F2,0,0,0, N.D2,0,0,0, N.E2,0,0,0
+          ]
         },
-        // 8. 聖瑪麗修道院：悲壯神聖挽歌
+        // 8. 聖瑪麗修道院：古院悲歌（莊嚴悲壯弦樂＋哀鳴二胡）
         dungeon_3: {
-          label: "《高山修院・蒼穹悲歌》", bpm: 90, lead: "erhu", arp: "guzheng", vol: 0.052, drumMode: "epic_slow",
-          melody: [N.C4,0,N.Eb4,N.G4, N.Ab4,0,N.G4,N.F4, N.Eb4,N.D4,N.C4,0, N.G4,0,N.F4,0,
-                   N.Eb4,N.G4,N.C5,N.Bb4, N.Ab4,N.G4,N.F4,N.Eb4, N.D4,0,N.B3,0, N.C4,0,0,0],
-          arpSeq: [N.C4,N.G4,N.Eb4,N.G4, N.Ab3,N.Eb4,N.C4,N.Eb4, N.F3,N.C4,N.Ab3,N.C4, N.G3,N.D4,N.B3,N.D4,
-                   N.C4,N.G4,N.Eb4,N.G4, N.F3,N.C4,N.Ab4,N.C4, N.G3,N.D4,N.G4,N.B3, N.C4,N.G4,N.C5,0],
-          bass:   [N.C3,0,0,0, N.Ab3,0,0,0, N.F2,0,0,0, N.G2,0,0,0,
-                   N.C3,0,0,0, N.F2,0,0,0, N.G2,0,0,0, N.C3,0,0,0]
+          label: "《古院悲歌》", bpm: 98, lead: "erhu", arp: "guzheng", pad: true, vol: 0.064, drumMode: "epic_slow",
+          melody: [
+            N.C5,0,N.Eb5,N.G5, N.Ab5,0,N.G5,N.F5, N.Eb5,0,N.D5,N.C5, N.G4,0,0,0,
+            N.C5,0,N.D5,N.Eb5, N.G5,0,N.F5,N.Eb5, N.D5,0,N.C5,N.B4, N.C5,0,0,0,
+            N.G5,0,N.Ab5,N.Bb5, N.G5,0,N.F5,N.Eb5, N.F5,0,N.Eb5,N.D5, N.C5,0,N.G4,0,
+            N.Ab4,0,N.C5,N.Eb5, N.D5,0,N.C5,N.B4, N.G4,0,N.B4,N.D5, N.C5,0,0,0
+          ],
+          arpSeq: [
+            N.C4,N.G4,N.Eb4,N.G4, N.Ab3,N.Eb4,N.C4,N.Eb4, N.F3,N.C4,N.Ab3,N.C4, N.G3,N.D4,N.B3,N.D4,
+            N.C4,N.G4,N.Eb4,N.G4, N.Eb3,N.Bb3,N.G4,N.Bb3, N.G3,N.D4,N.B3,N.D4, N.C4,N.G4,N.C5,0,
+            N.Eb4,N.Bb4,N.G4,N.Bb4, N.Ab3,N.Eb4,N.C4,N.Eb4, N.F3,N.C4,N.Ab3,N.C4, N.G3,N.D4,N.B3,N.D4,
+            N.Ab3,N.Eb4,N.C4,N.Eb4, N.G3,N.D4,N.B3,N.D4, N.G3,N.D4,N.G4,N.B3, N.C4,N.G4,N.C5,0
+          ],
+          padSeq: [
+            N.C3,0,0,0, N.Ab2,0,0,0, N.F2,0,0,0, N.G2,0,0,0,
+            N.C3,0,0,0, N.Eb2,0,0,0, N.G2,0,0,0, N.C3,0,0,0,
+            N.Eb2,0,0,0, N.Ab2,0,0,0, N.F2,0,0,0, N.G2,0,0,0,
+            N.Ab2,0,0,0, N.G2,0,0,0, N.G2,0,0,0, N.C3,0,0,0
+          ]
         },
-        // 9. 高階地下城 / 激戰戰陣：神魔至尊傳式疾風戰陣曲！
-        battle_war: {
-          label: "《神魔戰陣・疾風破軍》", bpm: 138, lead: "erhu", arp: "guzheng", vol: 0.058, drumMode: "war",
-          melody: [N.D5,N.D5,N.C5,N.A4, N.D5,N.E5,N.F5,0, N.G5,N.F5,N.E5,N.D5, N.C5,N.A4,N.G4,0,
-                   N.A4,N.C5,N.D5,N.F5, N.A5,N.G5,N.F5,N.E5, N.D5,N.C5,N.A4,N.G4, N.A4,0,N.D5,0],
-          arpSeq: [N.D4,N.A4,N.D4,N.A4, N.C4,N.G4,N.C4,N.G4, N.Bb3,N.F4,N.Bb3,N.F4, N.A3,N.E4,N.A3,N.E4,
-                   N.D4,N.A4,N.F4,N.A4, N.Bb3,N.F4,N.D4,N.F4, N.C4,N.G4,N.E4,N.G4, N.A3,N.E4,N.A4,N.Cs4],
-          bass:   [N.D2,N.D2,0,N.D2, N.C3,N.C3,0,N.C3, N.Bb2,N.Bb2,0,N.Bb2, N.A2,N.A2,0,N.A2,
-                   N.D2,N.D2,0,N.D2, N.Bb2,N.Bb2,0,N.Bb2, N.C3,N.C3,0,N.C3, N.A2,N.A2,N.Cs3,N.A2]
+        // 9. 高階地下城（4–6）：深淵劫陣（疾速戰陣交響＋琵琶連彈＋重鼓）
+        dungeon_high: {
+          label: "《深淵劫陣》", bpm: 136, lead: "erhu", arp: "guzheng", pad: true, vol: 0.066, drumMode: "war",
+          melody: [
+            N.A4,N.A4,N.C5,N.E5, N.G5,0,N.F5,N.E5, N.D5,N.E5,N.F5,N.D5, N.E5,0,N.C5,0,
+            N.A5,0,N.G5,N.E5, N.F5,N.E5,N.D5,N.C5, N.B4,N.C5,N.D5,N.B4, N.E5,0,0,0,
+            N.C5,N.D5,N.E5,N.G5, N.A5,0,N.G5,N.E5, N.F5,N.G5,N.A5,N.F5, N.E5,0,N.D5,0,
+            N.E5,N.F5,N.E5,N.D5, N.C5,N.B4,N.A4,N.G4, N.A4,N.C5,N.B4,N.Ab4, N.A4,0,0,0
+          ],
+          arpSeq: [
+            N.A3,N.E4,N.A4,N.E4, N.G3,N.D4,N.G4,N.D4, N.F3,N.C4,N.F4,N.C4, N.E3,N.B3,N.E4,N.B3,
+            N.A3,N.E4,N.C5,N.E4, N.D3,N.A3,N.F4,N.A3, N.E3,N.B3,N.Ab4,N.B3, N.E3,N.B3,N.E4,N.Ab4,
+            N.C4,N.G4,N.E4,N.G4, N.G3,N.D4,N.B4,N.D4, N.F3,N.C4,N.A4,N.C4, N.E3,N.B3,N.Ab4,N.B3,
+            N.D3,N.A3,N.F4,N.A3, N.C3,N.G3,N.E4,N.G3, N.E3,N.B3,N.Ab4,N.E4, N.A3,N.E4,N.A4,0
+          ],
+          padSeq: [
+            N.A2,0,0,0, N.G2,0,0,0, N.F2,0,0,0, N.E2,0,0,0,
+            N.A2,0,0,0, N.D2,0,0,0, N.E2,0,0,0, N.E2,0,0,0,
+            N.C3,0,0,0, N.G2,0,0,0, N.F2,0,0,0, N.E2,0,0,0,
+            N.D2,0,0,0, N.C3,0,0,0, N.E2,0,0,0, N.A2,0,0,0
+          ]
         },
-        // 10. Boss / 稀有怪神魔決戰：史詩狂想 + 雙倍戰鼓 + 銅鑼
+        // 10. Boss / 稀有怪終焉決戰：148 BPM 史詩神魔決戰（雙倍戰鼓＋銅鑼＋高亢二胡＋狂風古箏）
         boss: {
-          label: "《神魔決戰・天崩地裂》", bpm: 152, lead: "erhu", arp: "guzheng", vol: 0.064, drumMode: "boss",
-          melody: [N.D5,N.D5,N.F5,N.A5, N.Ab5||N.G5,N.G5,N.F5,N.E5, N.D5,N.A5,N.Bb5,N.A5, N.G5,N.F5,N.E5,N.Cs5,
-                   N.D5,N.E5,N.F5,N.G5, N.A5,N.Bb5,N.A5,N.G5, N.F5,N.E5,N.D5,N.C5, N.Bb4,N.A4,N.Cs5,N.D5],
-          arpSeq: [N.D4,N.A4,N.F4,N.D5, N.D4,N.A4,N.F4,N.D5, N.Bb3,N.F4,N.D4,N.Bb4, N.A3,N.E4,N.Cs4,N.A4,
-                   N.D4,N.A4,N.F4,N.D5, N.G3,N.D4,N.Bb3,N.G4, N.A3,N.E4,N.Cs4,N.A4, N.A3,N.Cs4,N.E4,N.A4],
-          bass:   [N.D2,N.D2,N.D2,N.A2, N.D2,N.D2,N.C3,N.A2, N.Bb2,N.Bb2,N.Bb2,N.F2, N.A2,N.A2,N.Cs3,N.A2,
-                   N.D2,N.D2,N.F2,N.A2, N.G2,N.G2,N.Bb2,N.D3, N.A2,N.A2,N.G2,N.F2, N.E2,N.A2,N.Cs3,N.A2]
+          label: "《終焉決戰》", bpm: 148, lead: "erhu", arp: "guzheng", pad: true, vol: 0.072, drumMode: "boss",
+          melody: [
+            N.D5,N.D5,N.F5,N.A5, N.Ab5,N.G5,N.F5,N.E5, N.D5,N.A5,N.Bb5,N.A5, N.G5,N.F5,N.E5,N.Cs5,
+            N.D5,N.E5,N.F5,N.G5, N.A5,N.Bb5,N.A5,N.G5, N.F5,N.E5,N.D5,N.C5, N.Bb4,N.A4,N.Cs5,N.D5,
+            N.A5,0,N.Bb5,N.A5, N.G5,N.F5,N.E5,N.D5, N.F5,N.G5,N.A5,N.Bb5, N.A5,0,N.E5,0,
+            N.D5,N.F5,N.A5,N.G5, N.F5,N.E5,N.D5,N.Cs5, N.D5,N.E5,N.F5,N.E5, N.D5,0,0,0
+          ],
+          arpSeq: [
+            N.D4,N.A4,N.F4,N.D5, N.D4,N.A4,N.F4,N.D5, N.Bb3,N.F4,N.D4,N.Bb4, N.A3,N.E4,N.Cs4,N.A4,
+            N.D4,N.A4,N.F4,N.D5, N.G3,N.D4,N.Bb3,N.G4, N.A3,N.E4,N.Cs4,N.A4, N.A3,N.Cs4,N.E4,N.A4,
+            N.Bb3,N.F4,N.D4,N.Bb4, N.C4,N.G4,N.E4,N.C5, N.D4,N.A4,N.F4,N.D5, N.A3,N.E4,N.Cs4,N.A4,
+            N.Bb3,N.F4,N.D4,N.F4, N.G3,N.D4,N.Bb3,N.D4, N.A3,N.E4,N.Cs4,N.E4, N.D4,N.A4,N.D5,0
+          ],
+          padSeq: [
+            N.D2,0,0,0, N.D2,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.A2,0,0,0,
+            N.Bb2,0,0,0, N.C3,0,0,0, N.D2,0,0,0, N.A2,0,0,0,
+            N.Bb2,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D2,0,0,0
+          ]
         }
       };
 
@@ -710,12 +842,22 @@
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return null;
           ctx = new AC();
+          masterComp = ctx.createDynamicsCompressor();
+          masterComp.threshold.setValueAtTime(-14, ctx.currentTime);
+          masterComp.ratio.setValueAtTime(4, ctx.currentTime);
+          masterComp.connect(ctx.destination);
+          bgmBus = ctx.createGain();
+          bgmBus.gain.setValueAtTime(0.68, ctx.currentTime);
+          bgmBus.connect(masterComp);
+          sfxBus = ctx.createGain();
+          sfxBus.gain.setValueAtTime(1.0, ctx.currentTime);
+          sfxBus.connect(masterComp);
         }
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
         return ctx;
       }
 
-      function playTone(freq, dur, type = "triangle", vol = 0.08, delay = 0, freqEnd = null) {
+      function playTone(freq, dur, type = "triangle", vol = 0.08, delay = 0, freqEnd = null, isBgm = false) {
         if (muted || !freq) return;
         const c = ensureCtx();
         if (!c) return;
@@ -733,13 +875,40 @@
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(filt);
         filt.connect(gain);
-        gain.connect(c.destination);
+        gain.connect(isBgm ? bgmBus : sfxBus);
         osc.start(now);
         osc.stop(now + dur + 0.02);
       }
 
-      // Plucked Guzheng / Pipa synthesis (bright attack -> silk decay)
-      function playGuzheng(freq, dur, vol = 0.055, delay = 0) {
+      // Warm orchestral string ensemble pad (dual slightly-detuned bowed sawtooth)
+      function playStringEnsemble(freq, dur, vol = 0.036) {
+        if (muted || !freq) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const filt = c.createBiquadFilter();
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(880, now);
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.22, dur * 0.28));
+        gain.gain.setValueAtTime(vol * 0.88, now + dur * 0.72);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        [-4.5, 4.5].forEach(det => {
+          const osc = c.createOscillator();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime(det, now);
+          osc.connect(filt);
+          osc.start(now);
+          osc.stop(now + dur + 0.04);
+        });
+        filt.connect(gain);
+        gain.connect(bgmBus);
+      }
+
+      // Plucked Guzheng / Pipa synthesis
+      function playGuzheng(freq, dur, vol = 0.055, delay = 0, isBgm = true) {
         if (muted || !freq) return;
         const c = ensureCtx();
         if (!c) return;
@@ -753,8 +922,8 @@
         osc.frequency.setValueAtTime(freq, now);
         osc2.frequency.setValueAtTime(freq * 2, now);
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(Math.min(5200, freq * 7), now);
-        filt.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.4), now + dur);
+        filt.frequency.setValueAtTime(Math.min(5400, freq * 7.5), now);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.35), now + dur);
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.linearRampToValueAtTime(vol, now + 0.006);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -764,15 +933,15 @@
         osc2.connect(g2);
         g2.connect(filt);
         filt.connect(gain);
-        gain.connect(c.destination);
+        gain.connect(isBgm ? bgmBus : sfxBus);
         osc.start(now);
         osc2.start(now);
         osc.stop(now + dur + 0.03);
         osc2.stop(now + dur + 0.03);
       }
 
-      // Expressive Erhu / Bowed String synthesis (warm formant + gentle vibrato)
-      function playErhu(freq, dur, vol = 0.052, delay = 0) {
+      // Expressive Erhu / Bowed String with legato pitch glide & vibrato
+      function playErhu(freq, dur, vol = 0.055, delay = 0) {
         if (muted || !freq) return;
         const c = ensureCtx();
         if (!c) return;
@@ -783,30 +952,30 @@
         const filt = c.createBiquadFilter();
         const gain = c.createGain();
         osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(freq * 0.992, now);
-        osc.frequency.linearRampToValueAtTime(freq, now + 0.04);
-        lfo.frequency.setValueAtTime(5.6, now);
-        lfoGain.gain.setValueAtTime(freq * 0.009, now);
+        osc.frequency.setValueAtTime(freq * 0.975, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.065);
+        lfo.frequency.setValueAtTime(5.8, now);
+        lfoGain.gain.setValueAtTime(freq * 0.011, now);
         lfo.connect(lfoGain);
         lfoGain.connect(osc.frequency);
         filt.type = "bandpass";
-        filt.frequency.setValueAtTime(Math.min(2600, freq * 2.1), now);
-        filt.Q.setValueAtTime(1.4, now);
+        filt.frequency.setValueAtTime(Math.min(2400, freq * 1.95), now);
+        filt.Q.setValueAtTime(1.5, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.045);
-        gain.gain.setValueAtTime(vol * 0.85, now + Math.max(0.05, dur * 0.72));
+        gain.gain.linearRampToValueAtTime(vol, now + 0.06);
+        gain.gain.setValueAtTime(vol * 0.88, now + Math.max(0.07, dur * 0.75));
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(filt);
         filt.connect(gain);
-        gain.connect(c.destination);
+        gain.connect(bgmBus);
         osc.start(now);
         lfo.start(now);
         osc.stop(now + dur + 0.03);
         lfo.stop(now + dur + 0.03);
       }
 
-      // Airy Chinese Dizi / Bamboo Flute synthesis
-      function playDizi(freq, dur, vol = 0.048, delay = 0) {
+      // Lyrical Chinese Dizi / Bamboo Flute
+      function playDizi(freq, dur, vol = 0.05, delay = 0, isBgm = true) {
         if (muted || !freq) return;
         const c = ensureCtx();
         if (!c) return;
@@ -816,23 +985,24 @@
         const lfoG = c.createGain();
         const gain = c.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        lfo.frequency.setValueAtTime(5.0, now);
-        lfoG.gain.setValueAtTime(freq * 0.006, now);
+        osc.frequency.setValueAtTime(freq * 0.992, now);
+        osc.frequency.linearRampToValueAtTime(freq, now + 0.045);
+        lfo.frequency.setValueAtTime(5.2, now);
+        lfoG.gain.setValueAtTime(freq * 0.007, now);
         lfo.connect(lfoG);
         lfoG.connect(osc.frequency);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.05);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.055);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(gain);
-        gain.connect(c.destination);
+        gain.connect(isBgm ? bgmBus : sfxBus);
         osc.start(now);
         lfo.start(now);
         osc.stop(now + dur + 0.03);
         lfo.stop(now + dur + 0.03);
       }
 
-      function playNoise(dur, vol = 0.09, filterFreq = 1200, delay = 0) {
+      function playNoise(dur, vol = 0.09, filterFreq = 1200, delay = 0, isBgm = false) {
         if (muted) return;
         const c = ensureCtx();
         if (!c) return;
@@ -851,16 +1021,16 @@
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         src.connect(filt);
         filt.connect(gain);
-        gain.connect(c.destination);
+        gain.connect(isBgm ? bgmBus : sfxBus);
         src.start(now);
       }
 
       function playInstrument(kind, freq, dur, vol) {
         if (!freq) return;
         if (kind === "erhu") playErhu(freq, dur, vol);
-        else if (kind === "guzheng") playGuzheng(freq, dur, vol);
-        else if (kind === "dizi") playDizi(freq, dur, vol);
-        else playTone(freq, dur, "triangle", vol);
+        else if (kind === "guzheng") playGuzheng(freq, dur, vol, 0, true);
+        else if (kind === "dizi") playDizi(freq, dur, vol, 0, true);
+        else playTone(freq, dur, "triangle", vol, 0, null, true);
       }
 
       function startBGM(trackName) {
@@ -876,31 +1046,34 @@
           if (muted || !ctx || ctx.state !== "running") return;
           const m = tr.melody[stepIdx % tr.melody.length];
           const a = tr.arpSeq ? tr.arpSeq[stepIdx % tr.arpSeq.length] : 0;
-          const b = tr.bass[stepIdx % tr.bass.length];
-          if (m) playInstrument(tr.lead, m, stepSec * 1.65, tr.vol);
-          if (a) playInstrument(tr.arp || "guzheng", a, stepSec * 1.15, tr.vol * 0.52);
-          if (b) playTone(b, stepSec * 2.2, "triangle", tr.vol * 0.78);
+          const p = tr.padSeq ? tr.padSeq[stepIdx % tr.padSeq.length] : 0;
+          if (m) playInstrument(tr.lead, m, stepSec * 2.15, tr.vol);
+          if (a) playInstrument(tr.arp || "guzheng", a, stepSec * 1.25, tr.vol * 0.54);
+          if (p) {
+            if (tr.pad) playStringEnsemble(p, stepSec * 4.1, tr.vol * 0.56);
+            playTone(p, stepSec * 3.2, "triangle", tr.vol * 0.65, 0, null, true);
+          }
 
           const s = stepIdx % 16;
           if (tr.drumMode === "wood") {
-            if (s % 4 === 0) playTone(420, 0.04, "sine", 0.025, 0, 290); // 梆子輕擊
+            if (s % 4 === 0) playTone(430, 0.04, "sine", 0.025, 0, 290, true);
           } else if (tr.drumMode === "epic_slow") {
-            if (s === 0 || s === 8) playTone(98, 0.24, "sine", 0.11, 0, 36); // 沉重戰鼓
-            if (s === 12) playNoise(0.08, 0.035, 1600);
+            if (s === 0 || s === 8) playTone(96, 0.28, "sine", 0.12, 0, 34, true);
+            if (s === 12) playNoise(0.08, 0.035, 1600, 0, true);
           } else if (tr.drumMode === "march") {
-            if (s % 4 === 0) playTone(112, 0.14, "sine", 0.10, 0, 40);
-            if (s % 4 === 2) playNoise(0.06, 0.04, 2100);
-            if (s === 14) playTone(125, 0.09, "sine", 0.08, 0, 48);
+            if (s % 4 === 0) playTone(110, 0.15, "sine", 0.11, 0, 38, true);
+            if (s % 4 === 2) playNoise(0.06, 0.04, 2100, 0, true);
+            if (s === 14) playTone(124, 0.09, "sine", 0.085, 0, 46, true);
           } else if (tr.drumMode === "war") {
-            if (s % 4 === 0 || s === 10) playTone(118, 0.13, "sine", 0.12, 0, 38);
-            if (s % 4 === 2) playNoise(0.065, 0.055, 2200);
-            if (s === 0) playNoise(0.18, 0.035, 950); // 銅鈸點綴
+            if (s % 4 === 0 || s === 10) playTone(116, 0.14, "sine", 0.125, 0, 36, true);
+            if (s % 4 === 2) playNoise(0.065, 0.055, 2200, 0, true);
+            if (stepIdx % 32 === 0) playNoise(0.24, 0.04, 920, 0, true);
           } else if (tr.drumMode === "boss") {
-            if (s % 2 === 0) playTone(124, 0.11, "sine", 0.13, 0, 36); // 疾速戰鼓連擊
-            if (s % 4 === 2) playNoise(0.07, 0.065, 2400);
-            if (stepIdx % 32 === 0) { // 銅鑼重響
-              playNoise(0.45, 0.06, 780);
-              playTone(196, 0.45, "triangle", 0.05, 0, 175);
+            if (s % 2 === 0) playTone(124, 0.12, "sine", 0.135, 0, 35, true);
+            if (s % 4 === 2) playNoise(0.07, 0.065, 2400, 0, true);
+            if (stepIdx % 32 === 0) {
+              playNoise(0.48, 0.065, 760, 0, true);
+              playTone(196, 0.48, "triangle", 0.055, 0, 172, true);
             }
           }
           stepIdx++;
@@ -930,102 +1103,97 @@
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         src.connect(filt);
         filt.connect(gain);
-        gain.connect(c.destination);
+        gain.connect(sfxBus);
         src.start(now);
       }
 
+      // All SFX route through sfxBus so they cleanly layer ON TOP of BGM!
       function playSFX(name) {
         if (muted) return;
         ensureCtx();
         if (name === "player_attack") {
-          playNoiseSweep(0.075, 0.14, 3400, 1100, "bandpass", 0);
-          playTone(185, 0.085, "sine", 0.22, 0.025, 48);
-          playNoiseSweep(0.06, 0.18, 1600, 320, "lowpass", 0.025);
-          playNoiseSweep(0.03, 0.11, 4600, 2200, "highpass", 0.028);
+          playNoiseSweep(0.075, 0.16, 3400, 1100, "bandpass", 0);
+          playTone(185, 0.085, "sine", 0.24, 0.025, 48, false);
+          playNoiseSweep(0.06, 0.19, 1600, 320, "lowpass", 0.025);
+          playNoiseSweep(0.03, 0.12, 4600, 2200, "highpass", 0.028);
         } else if (name === "enemy_attack") {
-          playTone(118, 0.16, "sine", 0.28, 0, 32);
-          playTone(165, 0.09, "triangle", 0.16, 0.01, 45);
-          playNoiseSweep(0.13, 0.22, 950, 180, "lowpass", 0);
-          playNoiseSweep(0.055, 0.15, 2100, 520, "bandpass", 0.012);
+          playTone(118, 0.16, "sine", 0.30, 0, 32, false);
+          playTone(165, 0.09, "triangle", 0.18, 0.01, 45, false);
+          playNoiseSweep(0.13, 0.24, 950, 180, "lowpass", 0);
+          playNoiseSweep(0.055, 0.16, 2100, 520, "bandpass", 0.012);
         } else if (name === "guard_shield") {
-          playNoiseSweep(0.045, 0.16, 3800, 1400, "bandpass", 0);
-          playTone(150, 0.09, "sine", 0.16, 0, 62);
-          playTone(742, 0.22, "triangle", 0.085, 0.005, 710);
-          playTone(1195, 0.19, "sine", 0.06, 0.005, 1160);
-        } else if (name === "heal_holy") {
-          [523.3, 659.3, 784.0, 1046.5].forEach((f, i) => playDizi(f, 0.26, 0.065, i * 0.06));
+          playNoiseSweep(0.045, 0.18, 3800, 1400, "bandpass", 0);
+          playTone(150, 0.09, "sine", 0.18, 0, 62, false);
+          playTone(742, 0.22, "triangle", 0.095, 0.005, 710, false);
+          playTone(1195, 0.19, "sine", 0.065, 0.005, 1160, false);
+        } else if (name === "heal_holy" || name === "heal") {
+          [523.3, 659.3, 784.0, 1046.5].forEach((f, i) => playDizi(f, 0.26, 0.075, i * 0.06, false));
         } else if (name === "skill_cast") {
-          playNoiseSweep(0.09, 0.12, 2600, 800, "bandpass", 0);
-          playTone(220, 0.11, "sine", 0.18, 0.02, 58);
-          playGuzheng(587.3, 0.22, 0.09, 0.02);
+          playNoiseSweep(0.09, 0.14, 2600, 800, "bandpass", 0);
+          playTone(220, 0.11, "sine", 0.20, 0.02, 58, false);
+          playGuzheng(587.3, 0.22, 0.10, 0.02, false);
         } else if (name === "skill_ultimate") {
-          playTone(98, 0.34, "sine", 0.28, 0, 30);
-          playNoiseSweep(0.24, 0.22, 2800, 260, "lowpass", 0.01);
-          [440, 587.3, 659.3, 880].forEach((f, i) => playGuzheng(f, 0.34, 0.08, 0.03 + i * 0.035));
+          playTone(98, 0.34, "sine", 0.30, 0, 30, false);
+          playNoiseSweep(0.24, 0.24, 2800, 260, "lowpass", 0.01);
+          [440, 587.3, 659.3, 880].forEach((f, i) => playGuzheng(f, 0.34, 0.09, 0.03 + i * 0.035, false));
         } else if (name === "crit_reflect") {
-          playTone(145, 0.14, "sine", 0.28, 0, 36);
-          playNoiseSweep(0.11, 0.24, 4200, 480, "bandpass", 0);
-          playTone(960, 0.18, "triangle", 0.09, 0.01, 420);
-          playTone(1540, 0.15, "sine", 0.06, 0.015, 1280);
+          playTone(145, 0.14, "sine", 0.30, 0, 36, false);
+          playNoiseSweep(0.11, 0.26, 4200, 480, "bandpass", 0);
+          playTone(960, 0.18, "triangle", 0.10, 0.01, 420, false);
+          playTone(1540, 0.15, "sine", 0.07, 0.015, 1280, false);
         } else if (name === "poison_debuff") {
-          playTone(260, 0.18, "sine", 0.07, 0, 180);
-          playNoise(0.16, 0.08, 900, 0.03);
+          playTone(260, 0.18, "sine", 0.08, 0, 180, false);
+          playNoise(0.16, 0.09, 900, 0.03, false);
         } else if (name === "evade_miss") {
-          playNoiseSweep(0.11, 0.11, 1200, 3600, "bandpass", 0);
+          playNoiseSweep(0.11, 0.12, 1200, 3600, "bandpass", 0);
         } else if (name === "rare_encounter") {
-          [587.3, 740.0, 880.0, 1174.7].forEach((f, i) => playGuzheng(f, 0.32, 0.09, i * 0.07));
+          [587.3, 740.0, 880.0, 1174.7].forEach((f, i) => playGuzheng(f, 0.32, 0.10, i * 0.07, false));
         } else if (name === "level_up") {
-          [440, 523.3, 659.3, 880, 1046.5].forEach((f, i) => playGuzheng(f, 0.36, 0.09, i * 0.075));
+          [440, 523.3, 659.3, 880, 1046.5].forEach((f, i) => playGuzheng(f, 0.36, 0.10, i * 0.075, false));
         } else if (name === "equip_gear") {
-          playNoiseSweep(0.04, 0.12, 3400, 1400, "bandpass", 0);
-          playTone(620, 0.12, "triangle", 0.07, 0.015, 880);
-          playTone(930, 0.16, "sine", 0.055, 0.04, 880);
+          playNoiseSweep(0.04, 0.14, 3400, 1400, "bandpass", 0);
+          playTone(620, 0.12, "triangle", 0.08, 0.015, 880, false);
+          playTone(930, 0.16, "sine", 0.065, 0.04, 880, false);
         } else if (name === "gather_mining") {
-          // Crisp pickaxe clink on iron ore + rock crumble
-          playTone(1480, 0.09, "triangle", 0.085, 0, 1180);
-          playTone(2210, 0.07, "sine", 0.055, 0.005, 1980);
-          playNoiseSweep(0.08, 0.09, 1400, 360, "lowpass", 0.025);
+          playTone(1480, 0.09, "triangle", 0.095, 0, 1180, false);
+          playTone(2210, 0.07, "sine", 0.06, 0.005, 1980, false);
+          playNoiseSweep(0.08, 0.10, 1400, 360, "lowpass", 0.025);
         } else if (name === "gather_wood") {
-          // Resonant axe chop on timber
-          playTone(175, 0.11, "sine", 0.15, 0, 68);
-          playNoiseSweep(0.07, 0.11, 1800, 420, "bandpass", 0.01);
-          playTone(340, 0.07, "triangle", 0.055, 0.015, 220);
+          playTone(175, 0.11, "sine", 0.16, 0, 68, false);
+          playNoiseSweep(0.07, 0.12, 1800, 420, "bandpass", 0.01);
+          playTone(340, 0.07, "triangle", 0.06, 0.015, 220, false);
         } else if (name === "gather_herb") {
-          // Soft snowy foliage rustle + gentle chime
-          playNoiseSweep(0.11, 0.085, 2400, 4200, "bandpass", 0);
-          playDizi(880, 0.14, 0.04, 0.035);
+          playNoiseSweep(0.11, 0.095, 2400, 4200, "bandpass", 0);
+          playDizi(880, 0.14, 0.045, 0.035, false);
         } else if (name === "gather_fish") {
-          // Ice-hole water splash + taut line pluck
-          playNoiseSweep(0.12, 0.09, 900, 2600, "bandpass", 0);
-          playGuzheng(523.3, 0.18, 0.06, 0.04);
+          playNoiseSweep(0.12, 0.10, 900, 2600, "bandpass", 0);
+          playGuzheng(523.3, 0.18, 0.07, 0.04, false);
         } else if (name === "gather_rare") {
-          // Sparkling pentatonic surprise chime for rare/epic/legendary gathering finds!
-          [587.3, 880.0, 1174.7, 1318.5].forEach((f, i) => playGuzheng(f, 0.35, 0.085, i * 0.065));
+          [587.3, 880.0, 1174.7, 1318.5].forEach((f, i) => playGuzheng(f, 0.35, 0.095, i * 0.065, false));
         } else if (name === "ui_click") {
-          playNoiseSweep(0.025, 0.06, 2600, 1200, "bandpass", 0);
-          playTone(540, 0.038, "triangle", 0.045, 0, 390);
+          playNoiseSweep(0.025, 0.065, 2600, 1200, "bandpass", 0);
+          playTone(540, 0.038, "triangle", 0.05, 0, 390, false);
         }
         if (name !== "ui_click" && !name.startsWith("gather_")) {
           window.__lastMajorSfxAt = performance.now();
         }
       }
 
+      // Dungeon BGM Continuity: stay on the SAME dungeon BGM across exploration, events, campfires & normal fights until Boss/Rare!
       function syncSceneBGM() {
         let target = "town";
         if (typeof _coverEntered !== "undefined" && !_coverEntered) {
           target = "title";
-        } else if (state.combat && (state.combat.enemy.isBoss || state.combat.enemy.isRare)) {
+        } else if (state.combat && (state.combat.enemy.isBoss || state.combat.enemy.isRare || state.combat.enemyType === "novice_instructor")) {
           target = "boss";
-        } else if (state.combat && state.combat.enemyType === "novice_instructor") {
-          target = "boss";
-        } else if (state.combat) {
-          target = "battle_war";
         } else if (state.dungeon) {
-          const did = state.dungeon.dungeonId || state.dungeon.id;
+          const did = state.dungeon.id || state.dungeon.dungeonId;
           if (did === "hansa_sewers") target = "dungeon_2";
           else if (did === "alpine_abbey") target = "dungeon_3";
-          else if (did === "obsidian_mine" || did === "frost_graveyard" || did === "eternal_throne") target = "battle_war";
+          else if (did === "obsidian_mine" || did === "frost_graveyard" || did === "eternal_throne") target = "dungeon_high";
           else target = "dungeon_1";
+        } else if (state.combat) {
+          target = "dungeon_1";
         } else if (!state.noviceDone) {
           target = "novice";
         } else if (state.mainTab === "heroes" || (state.mainTab === "town" && state.subView === "hall" && state.hallTab === "tavern")) {
@@ -1038,13 +1206,21 @@
         startBGM(target);
       }
 
+      function playTitleBGM() {
+        muted = false;
+        ensureCtx();
+        startBGM("title");
+        const cBtn = document.getElementById("cover-audio-btn");
+        if (cBtn) cBtn.textContent = "🎵 播放中";
+      }
+
       function toggle() {
         muted = !muted;
         if (!muted) { ensureCtx(); syncSceneBGM(); }
         const btn = document.getElementById("hdr-audio-btn");
         if (btn) btn.textContent = muted ? "🔇" : "🔊";
         const curLabel = TRACKS[currentTrack] ? TRACKS[currentTrack].label : "";
-        showToast(muted ? "🔇 已靜音背景音樂與音效" : `🔊 已開啟配樂${curLabel ? `：${curLabel}` : ''}`);
+        showToast(muted ? "🔇 已靜音配樂與音效" : `🔊 已開啟配樂${curLabel ? `：${curLabel}` : ''}`);
       }
 
       document.addEventListener("pointerdown", () => {
@@ -1058,7 +1234,7 @@
         playSFX("ui_click");
       });
 
-      return { playSFX, syncSceneBGM, toggle, isMuted: () => muted, getTrackLabel: () => (TRACKS[currentTrack] ? TRACKS[currentTrack].label : "") };
+      return { playSFX, syncSceneBGM, playTitleBGM, toggle, isMuted: () => muted, getTrackLabel: () => (TRACKS[currentTrack] ? TRACKS[currentTrack].label : "") };
     })();
 
     // =========================================================================
@@ -1124,7 +1300,7 @@
         initStats: { str: 3, int: 3, agi: 3, vit: 3, luk: 3 },
         baseHp: 110, baseAtk: 24, baseDef: 18, baseAgi: 12,
         mechanicTitle: "見習生階段：熟悉系統直到 Lv.10 授職儀式",
-        mechanicDesc: "於新手村完成 5 項基本教學任務，熟悉 MP／冷卻、配點、生活副職與冷知識問答，升至 Lv.10 即可選定五大正式職業！",
+        mechanicDesc: "跟隨霍爾德導師完成 7 課基本操作引導，熟悉戰鬥、配點、裝備、英靈、採集與圖鑑，升至 Lv.10 即可選定五大正式職業！",
         books: [
           {
             slotTitle: "《見習劍擊》",
@@ -1708,37 +1884,37 @@
       },
       {
         id: "ch1", num: "第一章", title: "斷糧的冰封古道", reqLv: 10, targetDungeon: "frozen_road",
-        summary: "通關【北境冰封古道（7 步）】，擊敗獨眼巨斧劊子手，重開商隊補給線。",
+        summary: "通關【北境冰封古道】，擊敗獨眼巨斧劊子手，重開商隊補給線。",
         dialogue: "「古道上的霜狼群被某種黑鐵哨音驅使，而幕後揮舞巨斧的處決者，正把過境糧車全數劫走！」——商隊首領・哈爾",
         reward: { gold: 220, xp: 180, tickets: 2 }
       },
       {
         id: "ch2", num: "第二章", title: "霧港黑潮與沉船密約", reqLv: 16, targetDungeon: "hansa_sewers",
-        summary: "練等至 Lv.16 後征服【漢薩霧港地下水道（9 步）】，擊敗沉船鐵錨船長並奪回密信。",
+        summary: "練等至 Lv.16 後征服【漢薩霧港地下水道】，擊敗沉船鐵錨船長並奪回密信。",
         dialogue: "「糧車不是被山賊搶了，而是被運進霧港暗渠！暗渠深處那位不死的鐵錨船長，正在替某座修道院運送禁物。」——漢薩情報官",
         reward: { gold: 340, xp: 280, tickets: 2 }
       },
       {
         id: "ch3", num: "第三章", title: "禁忌修道院的焚書令", reqLv: 22, targetDungeon: "alpine_abbey",
-        summary: "提升至 Lv.22 後深入【阿爾卑斯禁書修道院（10 步）】，擊敗銀冬大審判長・聖骸。",
+        summary: "提升至 Lv.22 後深入【阿爾卑斯禁書修道院】，擊敗銀冬大審判長・聖骸。",
         dialogue: "「大審判長銷毀了記載『永冬災厄』源頭的古約！只有奪回聖骸廳的殘頁，北境才能知道黑曜礦坑為何甦醒。」——修道院逃亡學者",
         reward: { gold: 480, xp: 420, tickets: 3 }
       },
       {
         id: "ch4", num: "第四章", title: "黑曜礦坑的熔核異動", reqLv: 28, targetDungeon: "obsidian_mine",
-        summary: "成長至 Lv.28 後遠征【黑曜古礦坑（11 步）】，摧毀失控的熔核巨像・卡爾貢。",
+        summary: "成長至 Lv.28 後遠征【黑曜古礦坑】，摧毀失控的熔核巨像・卡爾貢。",
         dialogue: "「地底三百尺的古代熔爐重新點燃了！礦坑裡的黑曜巨像正源源不絕鍛造冰霜亡靈的武器，必須立刻切斷源頭！」——鍛造長老・巴林",
         reward: { gold: 660, xp: 580, tickets: 3 }
       },
       {
         id: "ch5", num: "第五章", title: "冰海沉船的亡靈艦隊", reqLv: 34, targetDungeon: "frost_graveyard",
-        summary: "鍛鍊至 Lv.34 後航向【冰海沉船墳場（13 步）】，討伐霜骨提督・維京王。",
+        summary: "鍛鍊至 Lv.34 後航向【冰海沉船墳場】，討伐霜骨提督・維京王。",
         dialogue: "「被冰封百年的北方幽靈艦隊解凍了！霜骨提督正準備砲轟鐵壁領港口，趁他們出港前直搗沉船墳場！」——北境海軍指揮官",
         reward: { gold: 880, xp: 760, tickets: 4 }
       },
       {
         id: "ch6", num: "終章", title: "永冬王座的終局審判", reqLv: 40, targetDungeon: "eternal_throne",
-        summary: "達到 Lv.40 巔峰，完成【永冬霜龍王座（15 步）】長征，斬殺永冬古龍・尼德霍格！",
+        summary: "達到 Lv.40 巔峰，完成【永冬霜龍王座】長征，斬殺永冬古龍・尼德霍格！",
         dialogue: "「一切異象的源頭就在極北王座。當永冬古龍墜落之日，漫長銀冬將迎來破曉，而你的名字將永載北境史冊！」——鐵壁領大公",
         reward: { gold: 1500, xp: 1200, tickets: 5 }
       }
@@ -1757,7 +1933,7 @@
         bg: ART.dungeon,
         enemies: ["wolf", "frost_boar", "knight_undead", "boss"],
         rareEnemy: "rare_silver_wolf",
-        eventIds: ["scurvy", "sluice", "caskets"],
+        eventIds: ["scurvy", "sluice", "caskets", "wandering_merchant", "mist_spring", "trapped_envoy"],
         zones: ["外圍雪道", "深層遺跡", "核心禁區"],
         bossDropItem: "稀有技能書(待售)"
       },
@@ -1770,7 +1946,7 @@
         bg: ART.dungeon_sewers,
         enemies: ["crab", "plague_rat", "wraith", "captain"],
         rareEnemy: "rare_gilded_crab",
-        eventIds: ["herring_tax", "archimedes_lock", "eight_coins"],
+        eventIds: ["herring_tax", "archimedes_lock", "eight_coins", "ghost_dice", "blood_altar", "wandering_merchant"],
         zones: ["港口暗渠", "走私水閘", "沉船墓穴"],
         bossDropItem: "深海黑珍珠"
       },
@@ -1783,7 +1959,7 @@
         bg: ART.dungeon_abbey,
         enemies: ["gargoyle", "abyss_cultist", "zealot", "inquisitor"],
         rareEnemy: "rare_heretic_tome",
-        eventIds: ["quarantine", "lemon_ink", "twin_doors"],
+        eventIds: ["quarantine", "lemon_ink", "twin_doors", "mist_spring", "rune_mirror", "frozen_relic"],
         zones: ["迴廊書庫", "煉金密室", "聖骸審判廳"],
         bossDropItem: "稀有技能書(待售)"
       },
@@ -1797,7 +1973,7 @@
         bgTint: "hue-rotate(-32deg) saturate(1.45) contrast(1.08)",
         enemies: ["obsidian_golem", "magma_drake", "mine_overseer", "boss_kalgon"],
         rareEnemy: "rare_crystal_hydra",
-        eventIds: ["mine_gas", "steel_quench", "scurvy"],
+        eventIds: ["mine_gas", "steel_quench", "hidden_forge", "blood_altar", "ghost_dice"],
         zones: ["黑曜豎井", "地熱熔道", "古代熔核室"],
         bossDropItem: "隕鐵碎片"
       },
@@ -1811,7 +1987,7 @@
         bgTint: "hue-rotate(24deg) saturate(1.3) brightness(0.95)",
         enemies: ["ghost_viking", "frost_valkyrie", "ice_siren", "boss_admiral"],
         rareEnemy: "rare_abyss_kraken",
-        eventIds: ["compass_mag", "herring_tax", "archimedes_lock"],
+        eventIds: ["compass_mag", "frozen_relic", "mist_spring", "rune_mirror", "trapped_envoy"],
         zones: ["碎冰淺灘", "斷桅艦陣", "霜骨旗艦甲板"],
         bossDropItem: "深海黑珍珠"
       },
@@ -1825,13 +2001,204 @@
         bgTint: "hue-rotate(195deg) saturate(1.35) contrast(1.12)",
         enemies: ["ice_wyvern", "throne_guard", "frost_lich", "boss_nidhogg"],
         rareEnemy: "rare_void_seraph",
-        eventIds: ["astronomer_star", "twin_doors", "quarantine"],
+        eventIds: ["astronomer_star", "blood_altar", "hidden_forge", "rune_mirror", "frozen_relic"],
         zones: ["永凍長階", "古龍迴廊", "永冬王座大殿"],
         bossDropItem: "稀有技能書(待售)"
       }
     };
 
     const DUNGEON_EVENTS = {
+      blood_altar: {
+        id: "blood_altar",
+        title: "【古老血壇】染霜的暗金祭壇",
+        desc: "通道深處矗立著一座刻滿古老銘文的石壇，暗紅微光在霜雪間脈動。祭壇低語著等價交換的盟約……",
+        choices: [
+          {
+            label: "以鮮血獻祭（消耗 20% 生命，換取秘寶與古籍）",
+            costHpPct: 0.20,
+            correct: true,
+            grantEquip: true,
+            outcome: "鮮血滲入銘文，石壇裂開暗格，吐出一件歷戰神裝與 120G！",
+            reward: { gold: 120, xp: 85, item: "精良鐵礦", qty: 2 }
+          },
+          {
+            label: "雙手合十默禱（回復全隊 35% 生命與魔力）",
+            correct: true,
+            healPct: 0.35,
+            outcome: "柔和微光拂過眾人肩頭，疲憊稍解，並拾得 50G。",
+            reward: { gold: 50, xp: 40, item: "治療藥水", qty: 1 }
+          },
+          {
+            label: "保持警戒，繞道離去",
+            correct: true,
+            outcome: "你未觸碰來歷不明的祭壇，在旁撿到旅人遺落的補給。",
+            reward: { gold: 35, xp: 25, item: "行軍口糧", qty: 1 }
+          }
+        ]
+      },
+      wandering_merchant: {
+        id: "wandering_merchant",
+        title: "【地底商隊】迷途的行腳商賈",
+        desc: "一名裹著厚毛皮的商販躲在岩縫中發抖，身邊堆著來自遠方的補給箱。「冒險者，願意做筆交易或帶我一程嗎？」",
+        choices: [
+          {
+            label: "支付 70G 買下緊急補給包（治療藥水×3）",
+            costGold: 70,
+            correct: true,
+            outcome: "商人欣喜地收下金幣，遞出滿滿的補給箱！",
+            reward: { gold: 0, xp: 45, item: "治療藥水", qty: 3 }
+          },
+          {
+            label: "支付 140G 換取古舊英靈契約（英靈招募券×1）",
+            costGold: 140,
+            correct: true,
+            grantTicket: 1,
+            outcome: "商人從暗袋掏出一枚泛黃的【英靈招募券】交給你！",
+            reward: { gold: 0, xp: 60, item: "行軍口糧", qty: 1 }
+          },
+          {
+            label: "免費指引安全退路（獲得謝禮與經驗）",
+            correct: true,
+            outcome: "商販感激涕零，塞給你一袋金幣作為謝禮！",
+            reward: { gold: 115, xp: 65, item: "鼠尾草", qty: 3 }
+          }
+        ]
+      },
+      mist_spring: {
+        id: "mist_spring",
+        title: "【秘境靈泉】幽藍寒霧泉眼",
+        desc: "冰岩裂隙湧出散發幽藍微光的泉水，水汽竟帶著淡淡暖意，但深處隱約浮著未知礦物。",
+        choices: [
+          {
+            label: "俯身飲用靈泉（高機率全隊回復並救起倒地英靈，有寒毒風險）",
+            gamble: {
+              winRate: 0.72,
+              winMsg: "清冽靈泉湧入四肢百骸！全隊生命與魔力大幅回復，倒地夥伴也重振精神！",
+              winHealPct: 0.85,
+              winRevive: true,
+              winReward: { gold: 60, xp: 70, item: "霜雪靈芝", qty: 1 },
+              loseMsg: "泉水夾雜寒毒！喉頭一陣刺痛（HP -45），你連忙退開。",
+              loseHp: 45
+            }
+          },
+          {
+            label: "謹慎以空瓶裝取泉水（安全獲得治療藥水×2）",
+            correct: true,
+            outcome: "你小心翼翼裝滿兩瓶靈泉水，化為實用的【治療藥水】×2。",
+            reward: { gold: 40, xp: 40, item: "治療藥水", qty: 2 }
+          }
+        ]
+      },
+      ghost_dice: {
+        id: "ghost_dice",
+        title: "【幽影賭局】無面旅人的骨骰",
+        desc: "石桌旁坐著一名披著破斗篷的無面旅人，指間把玩著三枚象牙骨骰。「敢用 60G 賭一把運氣嗎？贏了厚禮奉還。」",
+        choices: [
+          {
+            label: "押注 60G 擲出骨骰（高回報博弈）",
+            costGold: 60,
+            gamble: {
+              winRate: 0.56,
+              winMsg: "三枚骨骰齊落六點！無面旅人低笑一聲，推過 210G 與閃亮奇珍！",
+              winReward: { gold: 210, xp: 80, item: "隕鐵碎片", qty: 1 },
+              loseMsg: "骨骰開出么點，無面旅人收走 60G 後化作輕煙消散。",
+              loseHp: 15
+            }
+          },
+          {
+            label: "觀察骰面重心，識破灌鉛手法",
+            correct: true,
+            outcome: "你一眼看穿骨骰偏重，旅人佩服你的眼力，留下 95G 離去。",
+            reward: { gold: 95, xp: 65, item: "精良鐵礦", qty: 2 }
+          }
+        ]
+      },
+      frozen_relic: {
+        id: "frozen_relic",
+        title: "【冰封遺骸】古代騎士的劍匣",
+        desc: "寒冰中封存著一名百年前戰死的騎士遺骸，他懷中緊抱著一只鑲銀劍匣，周圍殘留著微弱霜印。",
+        choices: [
+          {
+            label: "撬開銀色劍匣（高機率獲得歷戰裝備，可能觸發霜印）",
+            gamble: {
+              winRate: 0.68,
+              winMsg: "霜印未發！你從劍匣中取出一件精良軍械與 100G！",
+              winEquip: true,
+              winReward: { gold: 100, xp: 75, item: "精良鐵礦", qty: 2 },
+              loseMsg: "劍匣霜印驟然炸裂！寒氣割傷雙手（HP -40），僅拾得少量碎銀。",
+              loseHp: 40
+            }
+          },
+          {
+            label: "撫平積雪並默哀致敬（獲得祝福與隊伍回復）",
+            correct: true,
+            healPct: 0.35,
+            outcome: "微風輕撫，彷彿傳來無聲謝意。全隊回復 35% 狀態並獲得經驗！",
+            reward: { gold: 65, xp: 75, item: "行軍口糧", qty: 1 }
+          }
+        ]
+      },
+      hidden_forge: {
+        id: "hidden_forge",
+        title: "【地底暗爐】未熄的古矮人餘燼",
+        desc: "廢棄礦道轉角竟藏著一座仍有微紅炭火的古老鍛爐，爐邊散落著未完工的鍛材與奇異古書。",
+        choices: [
+          {
+            label: "搜查暗爐旁的秘藏典籍（獲得稀有技能書）",
+            correct: true,
+            grantBook: true,
+            outcome: "你在石櫃夾層找到一本保存完好的古老戰技手抄本！",
+            reward: { gold: 80, xp: 70, item: "鐵礦", qty: 3 }
+          },
+          {
+            label: "收集爐邊殘留的高純度鍛材",
+            correct: true,
+            outcome: "你打包了數塊高純度礦石與珍稀古木，滿載而歸！",
+            reward: { gold: 110, xp: 60, item: "星銀原礦", qty: 1 }
+          }
+        ]
+      },
+      rune_mirror: {
+        id: "rune_mirror",
+        title: "【秘境鏡廊】古銅星象魔鏡",
+        desc: "一面高達兩丈的古銅魔鏡靜立暗廊中央，鏡面並未映出你的容貌，而是浮現出英靈揮劍的虛影。",
+        choices: [
+          {
+            label: "直視鏡中虛影（承受精神震盪，換取英靈招募券×1）",
+            costHpPct: 0.12,
+            correct: true,
+            grantTicket: 1,
+            outcome: "虛影化為流光融入掌心，凝結成一張【英靈招募券】並留下大量戰鬥感悟！",
+            reward: { gold: 70, xp: 110, item: "治療藥水", qty: 1 }
+          },
+          {
+            label: "取下鏡框鑲嵌的寶石後離去",
+            correct: true,
+            outcome: "你撬下鏡框上的古銀與琥珀，穩妥收入囊中。",
+            reward: { gold: 135, xp: 55, item: "封存古蟲琥珀", qty: 1 }
+          }
+        ]
+      },
+      trapped_envoy: {
+        id: "trapped_envoy",
+        title: "【危難援手】受困的鐵壁密使",
+        desc: "前方落石堵住了狹道，一名身著鐵壁領紋章的密使被困於石堆後，正焦急呼救。",
+        choices: [
+          {
+            label: "合力搬開落石並遞上清水（豐厚賞金與補給）",
+            correct: true,
+            outcome: "密使脫困後鄭重致謝，將隨身公費賞金與備用藥水贈予你！",
+            reward: { gold: 150, xp: 90, item: "治療藥水", qty: 2 }
+          },
+          {
+            label: "先排查周圍暗箭陷阱，再緩步施援",
+            correct: true,
+            healPct: 0.20,
+            outcome: "你拆除了埋伏的絆索後安全救出密使，隊伍毫髮無損並獲得酬謝。",
+            reward: { gold: 105, xp: 75, item: "逃生煙霧彈", qty: 1 }
+          }
+        ]
+      },
       // --- Dungeon 1: Frozen Road ---
       scurvy: {
         id: "scurvy",
@@ -2282,6 +2649,7 @@
       { id: "c_potion",      prof: "alchemy", reqLv: 1, type: "item",  item: "治療藥水",                 name: "治療藥水 (戰鬥回血 +40 MP)",         cost: { "鼠尾草": 3, "北境河魚": 1 },                    baseRate: 94, xp: 28 },
       { id: "c_smoke",       prof: "alchemy", reqLv: 2, type: "item",  item: "逃生煙霧彈",               name: "逃生煙霧彈 (地下城緊急撤退)",        cost: { "鼠尾草": 2, "橡木": 2, "鐵礦": 1 },             baseRate: 88, xp: 40 },
       { id: "c_scroll",      prof: "alchemy", reqLv: 2, type: "item",  item: "剝離卷軸",                 name: "剝離卷軸 (安全取回槽位技能書)",      cost: { "曼德拉草": 1, "鼠尾草": 3, "鐵礦": 2 },         baseRate: 82, xp: 55 },
+      { id: "c_blood_elixir",prof: "alchemy", reqLv: 3, type: "item",  item: "治療藥水",                 name: "血月星輝秘藥 (濃縮提煉治療藥水)",    cost: { "血月靈花": 1, "曼德拉草": 1, "鼠尾草": 2 },     baseRate: 86, xp: 85 },
       // Cooking (漁獵 + 伐木 + 採藥)
       { id: "c_ration",      prof: "cook",    reqLv: 1, type: "item",  item: "行軍口糧",                 name: "行軍口糧 (營火全隊滿血滿魔)",        cost: { "北境河魚": 2, "鼠尾草": 2 },                    baseRate: 95, xp: 28 },
       { id: "c_stew",        prof: "cook",    reqLv: 2, type: "item",  item: "北境熱燉肉",               name: "北境熱燉肉 (背包食用 +35 體力)",     cost: { "北境河魚": 3, "橡木": 2, "鼠尾草": 2 },         baseRate: 90, xp: 45 }
@@ -2323,7 +2691,7 @@
         id: "q_c_dg1", rank: "C", recLv: 10, reqDungeon: "frozen_road",
         title: "🗺️ 地下城任務：討伐《冰封古道》首領",
         type: "dungeon", dungeonId: "frozen_road", stamCost: 5,
-        desc: "深入【北境冰封古道（7 步）】擊敗獨眼巨斧劊子手，領取額外賞金！",
+        desc: "深入【北境冰封古道】擊敗獨眼巨斧劊子手，領取額外賞金！",
         rewardGold: 260, rewardXp: 240, rewardItem: "剝離卷軸", rewardQty: 1
       },
       {
@@ -2351,7 +2719,7 @@
         id: "q_a_dg2", rank: "A", recLv: 16, reqDungeon: "hansa_sewers",
         title: "🗺️ 地下城任務：征服《漢薩霧港下水道》",
         type: "dungeon", dungeonId: "hansa_sewers", stamCost: 5,
-        desc: "完成【漢薩霧港下水道（9 步）】遠征並討伐沉船鐵錨船長！",
+        desc: "完成【漢薩霧港下水道】遠征並討伐沉船鐵錨船長！",
         rewardGold: 480, rewardXp: 460, rewardItem: "深海黑珍珠", rewardQty: 1
       },
       {
@@ -2372,7 +2740,7 @@
         id: "q_s_dg3", rank: "S", recLv: 22, reqDungeon: "alpine_abbey",
         title: "🗺️ 地下城任務：淨化《阿爾卑斯禁忌修道院》",
         type: "dungeon", dungeonId: "alpine_abbey", stamCost: 5,
-        desc: "完成【禁忌修道院（10 步）】並擊敗銀冬大審判長，獲豐厚賞金！",
+        desc: "完成【禁忌修道院】並擊敗銀冬大審判長，獲豐厚賞金！",
         rewardGold: 780, rewardXp: 680, rewardItem: "稀有技能書(待售)", rewardQty: 1
       },
       {
@@ -2400,7 +2768,7 @@
         id: "q_ss_dg5", rank: "SS", recLv: 34, reqDungeon: "frost_graveyard",
         title: "🗺️ 地下城任務：覆滅《冰海沉船墳場》",
         type: "dungeon", dungeonId: "frost_graveyard", stamCost: 5,
-        desc: "完成【冰海沉船墳場（13 步）】長征並擊敗霜骨提督・維京王！",
+        desc: "完成【冰海沉船墳場】長征並擊敗霜骨提督・維京王！",
         rewardGold: 1350, rewardXp: 1450, rewardItem: "稀有技能書(待售)", rewardQty: 2
       },
       {
@@ -2603,8 +2971,12 @@
         aiStance: "平衡輸出",
         gatherJob: "mining",
         gatherHours: 0,
-        gatherLevel: 1,
-        gatherXp: 0,
+        gatherLevels: {
+          mining: { lv: 1, xp: 0 },
+          herb:   { lv: 1, xp: 0 },
+          wood:   { lv: 1, xp: 0 },
+          fish:   { lv: 1, xp: 0 }
+        },
         gatherProf: { mining: 12, herb: 8, wood: 6, fish: 8 },
         gatherLogs: [],
         inv: {
@@ -2644,7 +3016,7 @@
           { id: "m4", name: "行軍口糧 ×3", seller: "修道院廚房", price: 65, type: "supply" }
         ],
         logs: [
-          "【新手村】歡迎來到《銀冬紀事》v2.2！霍爾德導師 NPC 引導、天地劫風格十曲配樂、採集等級與獨立裝備系統全面上線！"
+          "【北境新手村】寒風掠過木柵營地，遠方鐵壁領的號角已然響起。霍爾德導師正提著黃銅馬燈等你啟程。"
         ]
       };
     }
@@ -2667,7 +3039,8 @@
 
     function saveGame() {
       try {
-        const toSave = { ...state, combat: null, dungeon: null };
+        const safeSubView = (state.subView === "combat" || state.subView === "dungeon") ? "hub" : state.subView;
+        const toSave = { ...state, subView: safeSubView, combat: null, dungeon: null };
         const payload = JSON.stringify(toSave);
         const envelope = JSON.stringify({ d: toSave, s: computeSaveSig(payload) });
         localStorage.setItem(SAVE_KEY, envelope);
@@ -2688,16 +3061,46 @@
           }
           const d = parsed.d;
           if (d && d.classProgress && d.classId && CLASSES[d.classId]) {
-            state = { ...createDefaultState(), ...d, combat: null, dungeon: null };
-            // Migrate v1.x saves: remove legacy fixed mercs and sync gacha heroes
+            const def = createDefaultState();
+            state = { ...def, ...d, combat: null, dungeon: null };
+            if (state.subView === "combat" || state.subView === "dungeon") state.subView = "hub";
+            state.inv = { ...def.inv, ...(d.inv || {}) };
+            state.gatherProf = { ...def.gatherProf, ...(d.gatherProf || {}) };
+            const mergedCP = createInitialClassProgress();
+            Object.keys(mergedCP).forEach(cid => {
+              if (d.classProgress && d.classProgress[cid]) {
+                mergedCP[cid] = {
+                  ...mergedCP[cid],
+                  ...d.classProgress[cid],
+                  stats: { ...mergedCP[cid].stats, ...(d.classProgress[cid].stats || {}) },
+                  bookSelections: { ...mergedCP[cid].bookSelections, ...(d.classProgress[cid].bookSelections || {}) },
+                  equippedNodes: { ...mergedCP[cid].equippedNodes, ...(d.classProgress[cid].equippedNodes || {}) }
+                };
+              }
+            });
+            state.classProgress = mergedCP;
+            // Migrate v1.x/v2.x saves cleanly
             if (!Array.isArray(state.ownedHeroIds)) state.ownedHeroIds = [];
             if (!Array.isArray(state.activeHeroIds)) state.activeHeroIds = [];
             if (!state.heroProgress || typeof state.heroProgress !== "object") state.heroProgress = {};
             if (!state.storyClaimed) state.storyClaimed = {};
             if (!Array.isArray(state.gatherLogs)) state.gatherLogs = [];
             if (typeof state.gachaTickets !== "number") state.gachaTickets = 2;
-            if (typeof state.gatherLevel !== "number" || state.gatherLevel < 1) state.gatherLevel = 1;
-            if (typeof state.gatherXp !== "number") state.gatherXp = 0;
+            if (!state.gatherLevels || typeof state.gatherLevels !== "object") {
+              const oldLv = (typeof state.gatherLevel === "number" && state.gatherLevel >= 1) ? state.gatherLevel : 1;
+              const oldXp = (typeof state.gatherXp === "number") ? state.gatherXp : 0;
+              state.gatherLevels = {
+                mining: { lv: state.gatherJob === "mining" ? oldLv : 1, xp: state.gatherJob === "mining" ? oldXp : 0 },
+                herb:   { lv: state.gatherJob === "herb"   ? oldLv : 1, xp: state.gatherJob === "herb"   ? oldXp : 0 },
+                wood:   { lv: state.gatherJob === "wood"   ? oldLv : 1, xp: state.gatherJob === "wood"   ? oldXp : 0 },
+                fish:   { lv: state.gatherJob === "fish"   ? oldLv : 1, xp: state.gatherJob === "fish"   ? oldXp : 0 }
+              };
+            }
+            ["mining", "herb", "wood", "fish"].forEach(jk => {
+              if (!state.gatherLevels[jk] || typeof state.gatherLevels[jk].lv !== "number") {
+                state.gatherLevels[jk] = { lv: 1, xp: 0 };
+              }
+            });
             if (typeof state.equippedAccessory === "undefined") state.equippedAccessory = null;
             if (!state.archiveTab) state.archiveTab = "codex";
             if (!state.equipSlotFilter) state.equipSlotFilter = "all";
@@ -2731,6 +3134,8 @@
     function resetGameSave() {
       try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
       closeModal();
+      if (typeof resetPendingStats === "function") resetPendingStats(false);
+      if (typeof stageTransition !== "undefined") stageTransition = null;
       state = createDefaultState();
       selectClass("novice", true);
       showToast("🔄 已重新開始新遊戲，回到 Lv.0 北境新手村！");
@@ -2833,17 +3238,22 @@
     function getActiveHeroPassives() {
       const out = { atkPct: 0, defPct: 0, maxHp: 0, mpRegen: 0, skillMult: 0, goldMult: 0, startShield: 0 };
       const ids = Array.isArray(state.activeHeroIds) ? state.activeHeroIds : [];
+      const inCombat = !!state.combat;
       ids.forEach(id => {
+        if (inCombat && Array.isArray(state.mercs)) {
+          const mercObj = state.mercs.find(m => m.id === id);
+          if (mercObj && mercObj.hp <= 0) return; // Downed hero cannot provide passive aura!
+        }
         const h = HISTORICAL_HEROES[id];
         const eff = h && h.passive && h.passive.effect;
         if (!eff) return;
-        out.atkPct += eff.atkPct || 0;
-        out.defPct += eff.defPct || 0;
-        out.maxHp += eff.maxHp || 0;
+        out.atkPct += (eff.atkPct || 0) * 0.72;
+        out.defPct += (eff.defPct || 0) * 0.72;
+        out.maxHp += Math.round((eff.maxHp || 0) * 0.75);
         out.mpRegen += eff.mpRegen || 0;
-        out.skillMult += eff.skillMult || 0;
+        out.skillMult += (eff.skillMult || 0) * 0.75;
         out.goldMult += eff.goldMult || 0;
-        out.startShield += eff.startShield || 0;
+        out.startShield += Math.round((eff.startShield || 0) * 0.65);
       });
       return out;
     }
@@ -2915,6 +3325,10 @@
     }
 
     function equipGearItem(equipId) {
+      if (state.dungeon || state.combat) {
+        showToast("🔒 進入地下城／戰鬥中無法更換裝備！");
+        return;
+      }
       const eq = EQUIPMENT_DB[equipId];
       if (!eq || !(state.ownedEquip || []).includes(equipId)) return;
       const cp = getCP();
@@ -2922,13 +3336,12 @@
         showToast(`⚠️ 需要等級 Lv.${eq.reqLv} 才可穿戴【${eq.name}】（目前 Lv.${cp.level}）！`);
         return;
       }
-      const prev = getDerivedStats();
       if (eq.slot === "weapon") state.equippedWeapon = equipId;
       else if (eq.slot === "armor") state.equippedArmor = equipId;
       else if (eq.slot === "accessory") state.equippedAccessory = equipId;
       const next = getDerivedStats();
-      if (next.maxHp > prev.maxHp) state.hp = Math.min(next.maxHp, state.hp + (next.maxHp - prev.maxHp));
-      if (next.maxMp > prev.maxMp) state.mp = Math.min(next.maxMp, state.mp + (next.maxMp - prev.maxMp));
+      state.hp = Math.min(state.hp, next.maxHp);
+      state.mp = Math.min(state.mp, next.maxMp);
       SoundEngine.playSFX("equip_gear");
       addLog(`🛡️ 已穿戴【${eq.rarity}・${eq.name}】！`, true);
       if (state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.equip) {
@@ -2939,6 +3352,10 @@
     }
 
     function unequipGearSlot(slot) {
+      if (state.dungeon || state.combat) {
+        showToast("🔒 進入地下城／戰鬥中無法卸下裝備！");
+        return;
+      }
       if (slot === "weapon") state.equippedWeapon = null;
       else if (slot === "armor") state.equippedArmor = null;
       else if (slot === "accessory") state.equippedAccessory = null;
@@ -2952,6 +3369,10 @@
     }
 
     function salvageGearItem(equipId) {
+      if (state.dungeon || state.combat) {
+        showToast("🔒 進入地下城／戰鬥中無法分解裝備！");
+        return;
+      }
       const eq = EQUIPMENT_DB[equipId];
       if (!eq || !(state.ownedEquip || []).includes(equipId)) return;
       if (state.equippedWeapon === equipId || state.equippedArmor === equipId || state.equippedAccessory === equipId) {
@@ -2968,7 +3389,8 @@
     }
 
     function grantRandomDungeonEquip(sourceLabel = "戰利品") {
-      const dgRecLv = state.dungeon && DUNGEONS[state.dungeon.dungeonId] ? (DUNGEONS[state.dungeon.dungeonId].recLv || 10) : (getCP().level || 10);
+      const dgId = state.dungeon ? (state.dungeon.id || state.dungeon.dungeonId) : null;
+      const dgRecLv = dgId && DUNGEONS[dgId] ? (DUNGEONS[dgId].recLv || 10) : (getCP().level || 10);
       const pool = Object.values(EQUIPMENT_DB).filter(eq => {
         if (eq.id === "wpn_novice_blade") return false;
         if (dgRecLv >= 34) return eq.reqLv >= 22;
@@ -3020,12 +3442,15 @@
       const cp = state.classProgress[cid];
       cp.xp += amount;
       let leveled = 0;
+      let ptsGained = 0;
       while (cp.xp >= xpToNext(cp.level)) {
         if (cid === "novice" && cp.level >= 10) { cp.xp = 0; break; }
         if (cid !== "novice" && cp.level >= 40) { cp.xp = 0; break; }
         cp.xp -= xpToNext(cp.level);
         cp.level += 1;
-        cp.statPoints += 1;
+        const perLv = cid === "novice" ? 1 : 2;
+        cp.statPoints += perLv;
+        ptsGained += perLv;
         leveled += 1;
       }
       if (leveled > 0) {
@@ -3035,7 +3460,7 @@
           state.hp = dAfter.maxHp;
           state.mp = dAfter.maxMp;
         }
-        addLog(`🎉 【升級】${CLASSES[cid].name} 升至 Lv.${cp.level}！獲得 +${leveled} 升級點（HP/MP 全滿）！`, true);
+        addLog(`🎉 【升級】${CLASSES[cid].name} 升至 Lv.${cp.level}！獲得 +${ptsGained} 升級點（HP/MP 全滿）！`, true);
         if (cid === "novice" && !state.noviceDone && cp.level >= 10) {
           addLog(`👑 恭喜見習冒險者達到 Lv.10！現在可以舉行【正式職業授職儀式】選定主職業！`, true);
           if (!state.combat) setTimeout(() => openJobAdvancementModal(), 350);
@@ -3337,7 +3762,8 @@
 
     function grantRandomRareBook(sourceLabel = "稀有掉落", normalPoolOnly = false) {
       const allIds = Object.keys(RARE_BOOKS);
-      const dgRecLv = state.dungeon && DUNGEONS[state.dungeon.dungeonId] ? (DUNGEONS[state.dungeon.dungeonId].recLv || 10) : 10;
+      const dgId = state.dungeon ? (state.dungeon.id || state.dungeon.dungeonId) : null;
+      const dgRecLv = dgId && DUNGEONS[dgId] ? (DUNGEONS[dgId].recLv || 10) : 10;
       const isHighDungeon = dgRecLv >= 22;
       const eligibleIds = allIds.filter(id => isHighDungeon || !id.startsWith("adv_"));
       let pool;
@@ -3475,15 +3901,17 @@
       const cost = state.gold >= 30 ? 30 : 0;
       state.gold -= cost;
       const cp = getCP();
-      const totalEarnedPoints = state.classId === "novice" ? (cp.level + 2) : ((cp.level - 10) + 3);
+      const totalEarnedPoints = state.classId === "novice" ? (cp.level + 2) : (Math.max(0, cp.level - 10) * 2 + 3);
       cp.stats = { ...CLASSES[state.classId].initStats };
       cp.statPoints = totalEarnedPoints;
       cp.bookSelections = { 0: ["t1"], 1: ["t1"], 2: ["t1"] };
       cp.equippedNodes = { 0: "t1", 1: "t1", 2: "t1" };
+      Object.keys(state.rareBookNodes || {}).forEach(rbId => { state.rareBookNodes[rbId] = ["t1"]; });
+      Object.keys(state.rareEquippedNode || {}).forEach(rbId => { state.rareEquippedNode[rbId] = "t1"; });
       const d = getDerivedStats();
       state.hp = d.maxHp;
       state.mp = d.maxMp;
-      addLog(`🔄 已重置【${getClass().name}】屬性配點與 3 本技能書分支${cost ? `（-${cost}G）` : ''}，取回 ${totalEarnedPoints} 點升級點！`, true);
+      addLog(`🔄 已重置【${getClass().name}】屬性配點與所有技能樹分支${cost ? `（-${cost}G）` : ''}，取回 ${totalEarnedPoints} 點升級點！`, true);
       saveGame();
       renderAll();
     }
@@ -3574,7 +4002,7 @@
           </div>
           <p class="text-xs text-[#e7dfd0] leading-relaxed">
             老導師拍了拍桌上的中世紀板甲說：<br/>
-            「年輕人，在《銀冬紀事》裡，真正的強者靠的不是盲目堆數值，而是理解<strong class="text-[#f0cf85]">歷史、科學與遊戲底層公式</strong>！考你一題：」
+            「年輕人，在北境討生活光靠蠻力可不行，還要懂得觀察器物與世間萬理。考考你：」
           </p>
           <div class="bg-[#0e1219] border border-[#2c3545] rounded-lg p-2.5 text-xs text-white font-medium leading-relaxed">
             為什麼中世紀全套騎士板甲重約 20–25 公斤，騎士穿上後卻依然能奔跑、翻滾與上馬？
@@ -3647,7 +4075,7 @@
             }).join("")}
           </div>
           ${sel ? `
-            <div class="pt-1 border-t border-[rgba(207,166,84,0.3)] flex gap-2">
+            <div class="sticky bottom-0 bg-[#121722]/95 backdrop-blur-sm pt-2 pb-1 -mx-1 px-1 border-t border-[rgba(207,166,84,0.45)] flex gap-2">
               <button onclick="closeModal()" class="px-3 py-2 rounded-lg gilded-btn text-xs">稍後決定</button>
               <button onclick="advanceToClass('${sel.id}')" class="flex-1 py-2 rounded-lg gilded-btn-primary text-xs font-black">👑 確認以【${sel.icon} ${sel.archetype}】展開冒險</button>
             </div>
@@ -3665,7 +4093,7 @@
       selectClass(chosenCid, true);
       SoundEngine.playSFX("level_up");
       closeModal();
-      addLog(`👑 【授職成功】你正式轉職為 Lv.10【${CLASSES[chosenCid].icon} ${CLASSES[chosenCid].archetype}】！領主贈予啟程盤纏 +120G，三大地下城與稀有怪狩獵全面解鎖！`, true);
+      addLog(`👑 【授職成功】你正式轉職為 Lv.10【${CLASSES[chosenCid].icon} ${CLASSES[chosenCid].archetype}】！領主贈予啟程盤纏 +120G，六大地下城（至 Lv.40）與稀有怪狩獵全面解鎖！`, true);
       saveGame();
       renderAll();
     }
@@ -4206,7 +4634,7 @@
         d.campfire = true;
         const preBossHint = s === maxStep - 1 ? "（前方傳來強大魔壓，建議先休整再迎戰首領！）" : "";
         addLog(`🔥 第 ${s} 步：發現【營火休整點】${preBossHint}，可吃口糧回血或見好就收帶走全部戰利品。`);
-        triggerStageTransition(`🔥 第 ${s} / ${maxStep} 步・營火休整點`, s === maxStep - 1 ? "首領戰前最後整備" : `${dg.name}・稍作休整或見好就收`, "campfire");
+        triggerStageTransition(`🔥 探索第 ${s} 程・營火休整點`, s === maxStep - 1 ? "首領戰前最後整備" : `${dg.name}・稍作休整或見好就收`, "campfire");
         return;
       }
       if (stepType === "event") {
@@ -4214,13 +4642,13 @@
         d.eventCursor = (d.eventCursor || 0) + 1;
         d.currentEvent = DUNGEON_EVENTS[evId];
         addLog(`❓ 第 ${s} 步：迷霧中觸發了未知事件！`);
-        triggerStageTransition(`📜 第 ${s} / ${maxStep} 步・未知事件`, d.currentEvent ? d.currentEvent.title : dg.name, "event");
+        triggerStageTransition(`📜 第 ${s} 程・未知遭遇`, d.currentEvent ? d.currentEvent.title : dg.name, "event");
         return;
       }
       if (stepType === "chest") {
         d.lockedChest = true;
         addLog(`🔒 第 ${s} 步：陰影處發現一只【上鎖的鐵鑄密箱】！`);
-        triggerStageTransition(`🔒 第 ${s} / ${maxStep} 步・上鎖密箱`, "陰影處閃爍著金屬微光…", "chest");
+        triggerStageTransition(`🔒 探索第 ${s} 程・上鎖密箱`, "陰影處閃爍著金屬微光…", "chest");
         return;
       }
       // Combat encounter (with LUK-boosted Rare Monster chance!)
@@ -4241,17 +4669,65 @@
       const ev = state.dungeon.currentEvent;
       if (!ev) return;
       const ch = ev.choices[idx];
-      if (ch.correct) {
+      const dStats = getDerivedStats();
+      if (ch.costGold && state.gold < ch.costGold) {
+        showToast(`🪙 金幣不足（需要 ${ch.costGold}G，目前 ${state.gold}G）！`);
+        return;
+      }
+      if (ch.costGold) state.gold -= ch.costGold;
+      if (ch.costHpPct) {
+        const hpCost = Math.max(15, Math.round(dStats.maxHp * ch.costHpPct));
+        state.hp = Math.max(1, state.hp - hpCost);
+      }
+      const applyHeal = (pct, revive = false) => {
+        if (!pct) return;
+        state.hp = Math.min(dStats.maxHp, state.hp + Math.round(dStats.maxHp * pct));
+        state.mp = Math.min(dStats.maxMp, state.mp + Math.round(dStats.maxMp * pct));
+        (state.mercs || []).forEach(m => {
+          if (revive && m.hp <= 0) m.hp = Math.round(m.maxHp * 0.65);
+          else if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct));
+        });
+      };
+      const applyReward = (rw) => {
+        if (!rw) return;
+        if (rw.gold) state.dungeon.lootGold += rw.gold;
+        if (rw.item && rw.qty) {
+          state.dungeon.lootItems.push(`${rw.item} ×${rw.qty}`);
+          state.inv[rw.item] = (state.inv[rw.item] || 0) + rw.qty;
+        }
+        if (rw.xp) grantXP(rw.xp);
+      };
+
+      if (ch.gamble) {
+        const g = ch.gamble;
+        if (Math.random() < g.winRate) {
+          SoundEngine.playSFX("rare_encounter");
+          addLog(`✨ ${g.winMsg}`, true);
+          applyHeal(g.winHealPct, !!g.winRevive);
+          applyReward(g.winReward);
+          if (g.winEquip) grantRandomDungeonEquip("事件密寶");
+        } else {
+          SoundEngine.playSFX("enemy_attack");
+          addLog(`💥 ${g.loseMsg}`, true);
+          state.hp = Math.max(1, state.hp - (g.loseHp || 25));
+        }
+      } else if (ch.correct) {
+        SoundEngine.playSFX("level_up");
         addLog(`✅ ${ch.outcome}`, true);
-        state.dungeon.lootGold += ch.reward.gold;
-        state.dungeon.lootItems.push(`${ch.reward.item} ×${ch.reward.qty}`);
-        state.inv[ch.reward.item] = (state.inv[ch.reward.item] || 0) + ch.reward.qty;
-        grantXP(ch.reward.xp || 40);
+        applyHeal(ch.healPct, !!ch.reviveAll);
+        applyReward(ch.reward);
+        if (ch.grantTicket) {
+          state.gachaTickets = (state.gachaTickets || 0) + ch.grantTicket;
+          state.dungeon.lootItems.push(`🎴英靈招募券 ×${ch.grantTicket}`);
+        }
+        if (ch.grantEquip) grantRandomDungeonEquip("事件密寶");
+        if (ch.grantBook) grantRandomRareBook("古老典籍", true);
         if (ch.codex && !state.codex.find(x => x.id === ch.codex.id)) {
           state.codex.push(ch.codex);
           addLog(`📖 解鎖圖鑑【${ch.codex.cat}：${ch.codex.title}】（${ch.codex.bonus}）！`);
         }
       } else {
+        SoundEngine.playSFX("enemy_attack");
         addLog(`❌ ${ch.outcome}`, true);
         state.hp = Math.max(1, state.hp - (ch.penaltyHp || 25));
       }
@@ -4463,7 +4939,16 @@
       }
       state.mercs.forEach((m, idx) => {
         const mp = document.getElementById(`merc-hp-${idx}`);
-        if (mp) mp.textContent = m.hp > 0 ? `${Math.round((m.hp/m.maxHp)*100)}%` : "0%";
+        const card = document.getElementById(`merc-card-${idx}`);
+        const downed = m.hp <= 0;
+        if (mp) {
+          mp.textContent = downed ? "💀倒地" : `${Math.round((m.hp/m.maxHp)*100)}%`;
+          mp.className = `text-[9px] font-mono mt-0.5 ${downed ? 'text-[#f87171] font-bold' : 'text-[#86efac]'}`;
+        }
+        if (card) {
+          card.style.filter = downed ? "grayscale(1)" : "";
+          card.style.opacity = downed ? "0.52" : "1";
+        }
       });
       updateHeader();
     }
@@ -4504,10 +4989,10 @@
           isBoss: !!tpl.isBoss,
           isRare: !!tpl.isRare,
           isNovice: !!tpl.isNovice,
-          hp: tpl.maxHp,
-          maxHp: tpl.maxHp,
-          atk: tpl.atk,
-          def: tpl.def,
+          hp: (!tpl.isNovice && !isDummy && tpl.isBoss) ? Math.round(tpl.maxHp * 1.28) : (!tpl.isNovice && !isDummy ? Math.round(tpl.maxHp * 1.12) : tpl.maxHp),
+          maxHp: (!tpl.isNovice && !isDummy && tpl.isBoss) ? Math.round(tpl.maxHp * 1.28) : (!tpl.isNovice && !isDummy ? Math.round(tpl.maxHp * 1.12) : tpl.maxHp),
+          atk: (!tpl.isNovice && !isDummy) ? Math.round(tpl.atk * (tpl.isBoss ? 1.28 : 1.20)) : tpl.atk,
+          def: (!tpl.isNovice && !isDummy && tpl.isBoss) ? Math.round(tpl.def * 1.15) : tpl.def,
           gold: tpl.gold,
           xp: tpl.xp || 0,
           intents: tpl.intents,
@@ -4568,7 +5053,82 @@
       return !state.combat || state.combat.sessionId !== sid || state.combat.finished;
     }
 
-    async function executePlayerAction(actionId) {
+    function openPotionTargetModal(inCombat = false) {
+      if ((state.inv["治療藥水"] || 0) <= 0) {
+        showToast("🧪 背包中已沒有【治療藥水】！");
+        return;
+      }
+      if (inCombat && (!state.combat || state.combat.busy || state.combat.finished)) return;
+      const mercs = state.mercs || [];
+      if (mercs.length === 0) {
+        if (inCombat) executePlayerAction("use_potion", -1);
+        else usePotionOutOfCombat(-1);
+        return;
+      }
+      const dStats = getDerivedStats();
+      const cls = getClass();
+      const root = document.getElementById("modal-root");
+      root.classList.remove("hidden");
+      const pickFn = inCombat ? "closeModal(); executePlayerAction('use_potion'," : "closeModal(); usePotionOutOfCombat(";
+      root.innerHTML = `
+        <div class="gilded-frame rounded-xl w-full max-w-[390px] p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[rgba(207,166,84,0.35)] pb-2">
+            <h2 class="text-sm font-bold text-[#f0cf85]">🧪 選擇【治療藥水】施用對象（剩 ${state.inv["治療藥水"]} 瓶）</h2>
+            <button onclick="closeModal()" class="text-[#9fa7b5] hover:text-white px-2">✕</button>
+          </div>
+          <div class="space-y-2">
+            <button onclick="${pickFn}-1)" class="w-full text-left p-2.5 rounded-lg border border-[#cfa654]/60 bg-[#151b26] hover:border-[#fde047] flex items-center gap-2.5">
+              <img src="${cls.portrait}" class="w-10 h-10 rounded object-cover object-top border border-[#cfa654] shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-[#f0cf85]">主角・${cls.name}</div>
+                <div class="text-[10px] font-mono text-[#cfd7e6]">HP ${state.hp}/${dStats.maxHp} ｜ MP ${state.mp}/${dStats.maxMp}</div>
+                <div class="text-[10px] text-[#86efac]">回復 +${Math.round(180 * dStats.skillMult)} HP 與 +40 MP</div>
+              </div>
+              <span class="text-xs px-2 py-1 rounded gilded-btn-primary shrink-0">施用</span>
+            </button>
+            ${mercs.map((m, idx) => {
+              const downed = m.hp <= 0;
+              const healVal = Math.round(m.maxHp * (downed ? 0.6 : 0.55));
+              return `
+                <button onclick="${pickFn}${idx})" class="w-full text-left p-2.5 rounded-lg border ${downed ? 'border-[#ef4444]/70 bg-[#241317]' : 'border-[#3a465c] bg-[#151b26]'} hover:border-[#fde047] flex items-center gap-2.5">
+                  <img src="${m.portrait}" class="w-10 h-10 rounded object-cover object-top border border-[#cfa654] shrink-0 ${downed ? 'grayscale' : ''}" />
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-bold text-white truncate">${m.name} ${downed ? '<span class="text-[#fca5a5]">(💀 倒地)</span>' : ''}</div>
+                    <div class="text-[10px] font-mono text-[#cfd7e6]">HP ${m.hp}/${m.maxHp}</div>
+                    <div class="text-[10px] ${downed ? 'text-[#fde047]' : 'text-[#86efac]'}">${downed ? `✨ 緊急救起並回復至 ${healVal} HP` : `回復 +${healVal} HP`}</div>
+                  </div>
+                  <span class="text-xs px-2 py-1 rounded ${downed ? 'gilded-btn-primary' : 'gilded-btn'} shrink-0">${downed ? '救起' : '施用'}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function usePotionOutOfCombat(targetIdx = -1) {
+      if ((state.inv["治療藥水"] || 0) <= 0) return;
+      const dStats = getDerivedStats();
+      state.inv["治療藥水"] -= 1;
+      if (targetIdx >= 0 && state.mercs && state.mercs[targetIdx]) {
+        const m = state.mercs[targetIdx];
+        const wasDown = m.hp <= 0;
+        const healVal = Math.round(m.maxHp * (wasDown ? 0.6 : 0.55));
+        m.hp = Math.min(m.maxHp, m.hp + healVal);
+        SoundEngine.playSFX("heal_holy");
+        showToast(wasDown ? `✨ 已用藥水救起【${m.name}】（HP ${m.hp}/${m.maxHp}）！` : `🧪 【${m.name}】回復生命至 ${m.hp}/${m.maxHp}！`);
+      } else {
+        const heal = Math.round(180 * dStats.skillMult);
+        state.hp = Math.min(dStats.maxHp, state.hp + heal);
+        state.mp = Math.min(dStats.maxMp, state.mp + 40);
+        SoundEngine.playSFX("heal_holy");
+        showToast(`🧪 主角回復生命與魔力！`);
+      }
+      saveGame();
+      renderAll();
+    }
+
+    async function executePlayerAction(actionId, targetIdx = -1) {
       const cb = state.combat;
       if (!cb || cb.finished || cb.busy) return;
       const cls = getClass();
@@ -4637,18 +5197,31 @@
           return;
         }
         state.inv["治療藥水"] -= 1;
-        const heal = Math.round(180 * dStats.skillMult);
-        const before = state.hp;
-        state.hp = Math.min(dStats.maxHp, state.hp + heal);
-        const gained = state.hp - before;
-        const mpGain = 40;
-        state.mp = Math.min(dStats.maxMp, state.mp + mpGain);
-        const over = Math.max(0, (before + heal) - dStats.maxHp);
-        if (state.classId === "cleric" && over > 0) cb.chalicePool += over;
-        SoundEngine.playSFX("heal_holy");
-        animEl("hero-combat-portrait", "hero-aura", 500);
-        spawnFloatText(`+${gained}HP / 💧+${mpGain}`, "hero", "heal");
-        pushBattleLog(`🧪 飲用【治療藥水】，回復 ${gained} HP 與 +${mpGain} MP！` + (state.classId === "cleric" && over > 0 ? `（溢流 +${over}）` : ""));
+        if (targetIdx >= 0 && state.mercs && state.mercs[targetIdx]) {
+          const m = state.mercs[targetIdx];
+          const wasDown = m.hp <= 0;
+          const healVal = Math.round(m.maxHp * (wasDown ? 0.6 : 0.55));
+          m.hp = Math.min(m.maxHp, m.hp + healVal);
+          SoundEngine.playSFX("heal_holy");
+          animEl(`merc-card-${targetIdx}`, "merc-act", 420);
+          spawnFloatText(wasDown ? `✨ 救起 +${healVal}` : `+${healVal} HP`, "hero", "heal");
+          pushBattleLog(wasDown
+            ? `🧪 對倒地英靈【${m.name}】灌注【治療藥水】，緊急復甦至 ${m.hp}/${m.maxHp} HP！`
+            : `🧪 對英靈【${m.name}】使用【治療藥水】，回復至 ${m.hp}/${m.maxHp} HP！`);
+        } else {
+          const heal = Math.round(180 * dStats.skillMult);
+          const before = state.hp;
+          state.hp = Math.min(dStats.maxHp, state.hp + heal);
+          const gained = state.hp - before;
+          const mpGain = 40;
+          state.mp = Math.min(dStats.maxMp, state.mp + mpGain);
+          const over = Math.max(0, (before + heal) - dStats.maxHp);
+          if (state.classId === "cleric" && over > 0) cb.chalicePool += over;
+          SoundEngine.playSFX("heal_holy");
+          animEl("hero-combat-portrait", "hero-aura", 500);
+          spawnFloatText(`+${gained}HP / 💧+${mpGain}`, "hero", "heal");
+          pushBattleLog(`🧪 飲用【治療藥水】，回復 ${gained} HP 與 +${mpGain} MP！` + (state.classId === "cleric" && over > 0 ? `（溢流 +${over}）` : ""));
+        }
       } else if (actionId.startsWith("book_")) {
         const bIdx = usedBookIdx;
         const sk = getActiveBookSkill(state.classId, bIdx);
@@ -5246,17 +5819,17 @@
             spawnFloatText(`⚔️ -${dmg}!`, "enemy", "crit");
             pushBattleLog(`⚔️ 【劍士秘傳】《${sk.name}》無視 60% 防禦轟出 ${dmg} 毀滅傷害！`);
           } else {
-            const hits = id === "rb_sd_t3a" ? 5 : id === "rb_sd_t2a" ? 3 : 2;
-            if (id === "rb_sd_t2b") { en.debuffs["破甲"] = 3; cb.comboRate = Math.min(1.36, (cb.comboRate || 1.25) + 0.05); }
+            const hits = id === "rb_sd_t5a" ? 10 : id === "rb_sd_t4a" ? 7 : id === "rb_sd_t3a" ? 5 : id === "rb_sd_t2a" ? 3 : 2;
+            if (id === "rb_sd_t2b" || id === "rb_sd_t4b") { en.debuffs["破甲"] = 3; cb.comboRate = Math.min(1.42, (cb.comboRate || 1.25) + 0.06); }
             let total = 0;
             for (let h = 0; h < hits; h++) {
               cb.comboCount += 1;
               const mult = Math.pow(cb.comboRate || 1.25, Math.min(10, cb.comboCount - 1));
-              total += dmgMit(dStats.atk * 0.65 * mult * dStats.skillMult);
+              total += dmgMit(dStats.atk * (id === "rb_sd_t5a" ? 0.78 : id === "rb_sd_t4a" ? 0.72 : 0.65) * mult * dStats.skillMult);
             }
             en.hp = Math.max(0, en.hp - total);
-            if (id === "rb_sd_t2a") state.mp = Math.min(dStats.maxMp, state.mp + 12);
-            if (isUltimate) showCutIn(`⚔️ 《${sk.name}》`, `${hits} 連幻影千刃！連擊 ${cb.comboCount} 層 -${total}！`, cls.portrait);
+            if (id === "rb_sd_t2a" || id === "rb_sd_t5a") state.mp = Math.min(dStats.maxMp, state.mp + (id === "rb_sd_t5a" ? 20 : 12));
+            if (isUltimate || hits >= 7) showCutIn(`⚔️ 《${sk.name}》`, `${hits} 連幻影千刃！連擊 ${cb.comboCount} 層 -${total}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge");
             animEl("enemy-art", "enemy-hit");
             playSkillFX("slash");
@@ -5290,23 +5863,25 @@
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); playSkillFX("slash");
             spawnFloatText(`🪙 -${dmg}`, "enemy", "crit");
             pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》掠奪 65G、施加毒血並轟出 ${dmg} 傷害！`);
-          } else if (id === "rb_rp_t3a") {
-            cb.evadeChance = 85;
-            const dmg = dmgMit(dStats.atk * 1.35 * cb.varianceBonus * dStats.skillMult);
+          } else if (id === "rb_rp_t3a" || id === "rb_rp_t4a" || id === "rb_rp_t5a") {
+            cb.evadeChance = id === "rb_rp_t5a" ? 95 : id === "rb_rp_t4a" ? 90 : 85;
+            const scale = id === "rb_rp_t5a" ? 2.15 : id === "rb_rp_t4a" ? 1.7 : 1.35;
+            const dmg = dmgMit(dStats.atk * scale * cb.varianceBonus * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
-            cb.varianceBonus = 1.8;
+            cb.varianceBonus = id === "rb_rp_t5a" ? 3.0 : 1.8;
             showCutIn(`🗡️ 《${sk.name}》`, `幽冥必暴處決！-${dmg}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 460); playSkillFX("slash");
             spawnFloatText(`💥 -${dmg} 必暴!`, "enemy", "crit");
-            pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》獲 85% 閃避並 100% 必暴轟出 ${dmg} 傷害！`);
+            pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》獲 ${cb.evadeChance}% 閃避並 100% 必暴轟出 ${dmg} 傷害！`);
           } else {
-            state.gold += 120;
-            const dmg = dmgMit((dStats.atk * 2.2 + Math.min(1800, state.gold * 0.4)) * dStats.skillMult);
+            const steal = id === "rb_rp_t4b" ? 180 : 120;
+            state.gold += steal;
+            const dmg = dmgMit((dStats.atk * (id === "rb_rp_t4b" ? 2.8 : 2.2) + Math.min(2400, state.gold * 0.45)) * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
-            showCutIn(`🪙 《${sk.name}》`, `黃金處刑必暴！掠奪 120G 並轟出 -${dmg}！`, cls.portrait);
+            showCutIn(`🪙 《${sk.name}》`, `黃金處刑必暴！掠奪 ${steal}G 並轟出 -${dmg}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 460); playSkillFX("slash");
             spawnFloatText(`👑 -${dmg}!`, "enemy", "crit");
-            pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》掠奪 120G 並打出 ${dmg} 必暴重傷！`);
+            pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》掠奪 ${steal}G 並打出 ${dmg} 必暴重傷！`);
           }
         } else if (id.startsWith("rb_ap_")) {
           if (id === "rb_ap_t1" || id === "rb_ap_t2a") {
@@ -5325,83 +5900,91 @@
             animEl("enemy-art", "enemy-hit"); playSkillFX("poison");
             spawnFloatText(`☠️ -${pDmg} 毒爆!`, "enemy", "crit");
             pushBattleLog(`🏹 【弓手秘傳】《${sk.name}》毒傷躍升至 ${pDmg} 並立即引爆一次！`);
-          } else if (id === "rb_ap_t3a") {
+          } else if (id === "rb_ap_t3a" || id === "rb_ap_t4a") {
             en.debuffs["流血"] = 3; en.debuffs["破甲"] = 3; en.debuffs["緩速"] = 3;
             if (!en.debuffs["中毒"]) en.debuffs["中毒"] = { turns: 3, dmg: Math.round(65 * dStats.skillMult) };
             const k = Object.keys(en.debuffs).length;
-            const mult = Math.pow(1.45, k);
-            const dmg = dmgMit(dStats.atk * 1.35 * mult * dStats.skillMult);
+            const mult = Math.pow(id === "rb_ap_t4a" ? 1.55 : 1.45, k);
+            const dmg = dmgMit(dStats.atk * (id === "rb_ap_t4a" ? 1.65 : 1.35) * mult * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
             showCutIn(`🏹 《${sk.name}》`, `${k} 種異常生態收割（${mult.toFixed(2)}×）！-${dmg}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 460); playSkillFX("poison");
             spawnFloatText(`🎯 -${dmg}!`, "enemy", "crit");
             pushBattleLog(`🏹 【弓手秘傳】《${sk.name}》以 ${k} 種異常收割轟出 ${dmg} 傷害！`);
           } else {
-            const pBase = en.debuffs["中毒"] ? en.debuffs["中毒"].dmg : Math.round(75 * dStats.skillMult);
-            const dotBurst = (pBase + 55) * 3;
-            const arrowDmg = dmgMit(dStats.atk * 2.4 * dStats.skillMult);
+            const pBase = en.debuffs["中毒"] ? en.debuffs["中毒"].dmg : Math.round(80 * dStats.skillMult);
+            const detCnt = id === "rb_ap_t5b" ? 5 : id === "rb_ap_t4b" ? 4 : 3;
+            const dotBurst = (pBase + 60) * detCnt;
+            const arrowDmg = dmgMit(dStats.atk * (id === "rb_ap_t5b" ? 3.4 : id === "rb_ap_t4b" ? 2.9 : 2.4) * dStats.skillMult);
             const total = dotBurst + arrowDmg;
             en.hp = Math.max(0, en.hp - total);
-            showCutIn(`🏹 《${sk.name}》`, `極寒死神毒爆連射！-${total}！`, cls.portrait);
+            showCutIn(`🏹 《${sk.name}》`, `極寒死神 ${detCnt} 重毒爆連射！-${total}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 460); playSkillFX("poison");
             spawnFloatText(`☠️ -${total}!`, "enemy", "crit");
-            pushBattleLog(`🏹 【弓手秘傳】《${sk.name}》遞歸引爆 3 次毒血並貫穿造成 ${total} 傷害！`);
+            pushBattleLog(`🏹 【弓手秘傳】《${sk.name}》遞歸引爆 ${detCnt} 次毒血並貫穿造成 ${total} 傷害！`);
           }
         } else if (id.startsWith("rb_cd_")) {
-          if (id === "rb_cd_t2b" || id === "rb_cd_t3b") {
+          if (id === "rb_cd_t2b" || id === "rb_cd_t3b" || id === "rb_cd_t4b" || id === "rb_cd_t5b") {
             if (id === "rb_cd_t2b") cb.chalicePool += 180;
-            const trueDmg = id === "rb_cd_t3b"
-              ? Math.round((cb.chalicePool * 2.2 + dStats.int * 18) * dStats.skillMult)
-              : Math.round((cb.chalicePool * 1.1 + 120) * dStats.skillMult);
+            const intStat = cp.stats.int || 10;
+            const trueDmg = id === "rb_cd_t5b"
+              ? Math.round((cb.chalicePool * 4.2 + intStat * 30 + 360) * dStats.skillMult)
+              : id === "rb_cd_t4b"
+                ? Math.round((cb.chalicePool * 3.1 + intStat * 24 + 240) * dStats.skillMult)
+                : id === "rb_cd_t3b"
+                  ? Math.round((cb.chalicePool * 2.2 + intStat * 18) * dStats.skillMult)
+                  : Math.round((cb.chalicePool * 1.1 + 120) * dStats.skillMult);
             en.hp = Math.max(0, en.hp - trueDmg);
-            if (id === "rb_cd_t3b") { cb.chalicePool = 0; cb.shield += Math.round(dStats.def * 1.8); }
-            if (isUltimate) showCutIn(`✝️ 《${sk.name}》`, `永晝聖光真傷審判！-${trueDmg}！`, cls.portrait);
+            if (id !== "rb_cd_t2b") { cb.chalicePool = 0; cb.shield += Math.round(dStats.def * (id === "rb_cd_t5b" ? 2.6 : 1.8)); }
+            if (id === "rb_cd_t5b") { state.hp = Math.min(dStats.maxHp, state.hp + 450); }
+            if (isUltimate || id === "rb_cd_t4b" || id === "rb_cd_t5b") showCutIn(`✝️ 《${sk.name}》`, `永晝聖光真傷審判！-${trueDmg}！`, cls.portrait);
             animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 440); playSkillFX("holy");
             spawnFloatText(`⚖️ -${trueDmg} 真傷!`, "enemy", "crit");
             pushBattleLog(`✝️ 【僧侶秘傳】《${sk.name}》降下 ${trueDmg} 點神聖真實傷害！`);
           } else {
-            const healAmt = id === "rb_cd_t3a" ? 450 : id === "rb_cd_t2a" ? 280 : 160;
+            const healAmt = id === "rb_cd_t4a" ? 720 : id === "rb_cd_t3a" ? 450 : id === "rb_cd_t2a" ? 280 : 160;
             const before = state.hp;
             state.hp = Math.min(dStats.maxHp, state.hp + healAmt);
             const over = Math.max(0, (before + healAmt) - dStats.maxHp);
-            cb.chalicePool += id === "rb_cd_t3a" ? over * 2 : over;
+            cb.chalicePool += (id === "rb_cd_t3a" || id === "rb_cd_t4a") ? over * 2 : over;
             state.mercs.forEach(m => {
-              if (id === "rb_cd_t3a" && m.hp <= 0) m.hp = Math.round(m.maxHp * 0.6);
+              if ((id === "rb_cd_t3a" || id === "rb_cd_t4a") && m.hp <= 0) m.hp = Math.round(m.maxHp * (id === "rb_cd_t4a" ? 0.85 : 0.6));
               else if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + healAmt);
             });
-            if (id === "rb_cd_t1") cb.shield += Math.round(dStats.def * 1.2);
-            if (id === "rb_cd_t2a") { state.mp = Math.min(dStats.maxMp, state.mp + 20); cb.wardPct = 0.25; cb.wardTurns = 2; }
-            if (isUltimate) showCutIn(`✝️ 《${sk.name}》`, `奇蹟復甦全隊 +${healAmt} HP！`, cls.portrait);
+            if (id === "rb_cd_t1" || id === "rb_cd_t4a") cb.shield += Math.round(dStats.def * (id === "rb_cd_t4a" ? 2.2 : 1.2));
+            if (id === "rb_cd_t2a" || id === "rb_cd_t4a") { state.mp = Math.min(dStats.maxMp, state.mp + 24); cb.wardPct = 0.25; cb.wardTurns = 2; }
+            if (isUltimate || id === "rb_cd_t4a") showCutIn(`✝️ 《${sk.name}》`, `奇蹟復甦全隊 +${healAmt} HP！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-aura"); playSkillFX("holy");
             spawnFloatText(`✨ +${healAmt} HP`, "hero", "heal");
             pushBattleLog(`✝️ 【僧侶秘傳】《${sk.name}》全隊回復 ${healAmt} HP（聖杯現 ${cb.chalicePool}）！`);
           }
         } else if (id.startsWith("rb_tb_")) {
-          if (id === "rb_tb_t2b" || id === "rb_tb_t3b") {
+          if (id === "rb_tb_t2b" || id === "rb_tb_t3b" || id === "rb_tb_t4b" || id === "rb_tb_t5b") {
             const missing = Math.max(0, dStats.maxHp - state.hp);
-            const trueDmg = Math.round(missing * (id === "rb_tb_t3b" ? 1.8 : 1.2));
-            const baseDmg = dmgMit(dStats.atk * (id === "rb_tb_t3b" ? 2.4 : 1.5) * dStats.skillMult);
+            const mMult = id === "rb_tb_t5b" ? 2.8 : id === "rb_tb_t4b" ? 2.2 : id === "rb_tb_t3b" ? 1.8 : 1.2;
+            const trueDmg = Math.round(missing * mMult);
+            const baseDmg = dmgMit(dStats.atk * (id === "rb_tb_t5b" ? 3.2 : id === "rb_tb_t4b" ? 2.7 : id === "rb_tb_t3b" ? 2.4 : 1.5) * dStats.skillMult);
             const total = baseDmg + trueDmg;
             en.hp = Math.max(0, en.hp - total);
-            if (id === "rb_tb_t3b") {
-              const leach = Math.round(total * 0.25);
+            if (id !== "rb_tb_t2b") {
+              const leach = Math.round(total * (id === "rb_tb_t5b" ? 0.35 : 0.25));
               state.hp = Math.min(dStats.maxHp, state.hp + leach);
               spawnFloatText(`+${leach} HP`, "hero", "heal");
             }
-            if (isUltimate) showCutIn(`📘 《${sk.name}》`, `絕境逆轉！-${total}！`, cls.portrait);
+            if (isUltimate || id === "rb_tb_t4b" || id === "rb_tb_t5b") showCutIn(`📘 《${sk.name}》`, `絕境逆轉！-${total}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); playSkillFX("slash");
             spawnFloatText(`💥 -${total}`, "enemy", "crit");
             pushBattleLog(`📘 【通用兵法】《${sk.name}》造成 ${total} 傷害（含 ${trueDmg} 血債真傷）！`);
           } else {
             en.debuffs["破甲"] = 3;
-            if (id === "rb_tb_t2a" || id === "rb_tb_t3a") en.debuffs["緩速"] = 3;
-            if (id === "rb_tb_t3a") en.debuffs["流血"] = 3;
-            const mpBack = id === "rb_tb_t3a" ? 32 : id === "rb_tb_t2a" ? 24 : 16;
+            if (id !== "rb_tb_t1") en.debuffs["緩速"] = 3;
+            if (id === "rb_tb_t3a" || id === "rb_tb_t4a") en.debuffs["流血"] = 3;
+            const mpBack = id === "rb_tb_t4a" ? 42 : id === "rb_tb_t3a" ? 32 : id === "rb_tb_t2a" ? 24 : 16;
             state.mp = Math.min(dStats.maxMp, state.mp + mpBack);
-            if (id !== "rb_tb_t1") cb.shield += Math.round(dStats.def * (id === "rb_tb_t3a" ? 1.8 : 1.2));
-            const dmg = dmgMit(dStats.atk * (id === "rb_tb_t3a" ? 1.9 : 1.5) * dStats.skillMult);
+            if (id !== "rb_tb_t1") cb.shield += Math.round(dStats.def * (id === "rb_tb_t4a" ? 2.4 : id === "rb_tb_t3a" ? 1.8 : 1.2));
+            const dmg = dmgMit(dStats.atk * (id === "rb_tb_t4a" ? 2.4 : id === "rb_tb_t3a" ? 1.9 : 1.5) * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
-            if (isUltimate) showCutIn(`📘 《${sk.name}》`, `總攻破甲指令！-${dmg} 並回 +${mpBack} MP！`, cls.portrait);
+            if (isUltimate || id === "rb_tb_t4a") showCutIn(`📘 《${sk.name}》`, `總攻破甲指令！-${dmg} 並回 +${mpBack} MP！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); playSkillFX("slash");
             spawnFloatText(`📘 -${dmg}`, "enemy", "dmg");
             pushBattleLog(`📘 【通用兵法】《${sk.name}》施加【破甲】造成 ${dmg} 傷害並回復 +${mpBack} MP！`);
@@ -5456,7 +6039,7 @@
           } else {
             if (id === "rb_adv_c2b") {
               cb.chalicePool += 160;
-              const trueDmg = Math.round((dStats.int * 11 + 140) * dStats.skillMult);
+              const trueDmg = Math.round(((cp.stats.int || 10) * 11 + 140) * dStats.skillMult);
               en.hp = Math.max(0, en.hp - trueDmg);
               animEl("enemy-art", "enemy-hit"); playSkillFX("holy");
               spawnFloatText(`⚖️ -${trueDmg}`, "enemy", "crit");
@@ -5509,9 +6092,9 @@
         const rTag = m.rarity === "SSR" ? "👑" : (m.rarity === "SR" ? "🟣" : "🔵");
 
         if (st === "minor_heal" || st === "joan_banner" || st === "ssr_richard_2") {
-          const baseHeal = st === "ssr_richard_2" ? 160 : (st === "joan_banner" ? 125 : 85);
-          const heal = Math.round(baseHeal * (state.aiStance === "保守支援" ? 1.2 : 1.0));
-          const sh = st === "ssr_richard_2" ? 175 : (st === "joan_banner" ? 85 : 25);
+          const baseHeal = st === "ssr_richard_2" ? 95 : (st === "joan_banner" ? 80 : 55);
+          const heal = Math.round(baseHeal * (state.aiStance === "保守支援" ? 1.15 : 1.0));
+          const sh = st === "ssr_richard_2" ? 90 : (st === "joan_banner" ? 55 : 18);
           const before = state.hp;
           state.hp = Math.min(dStats.maxHp, state.hp + heal);
           const gained = state.hp - before;
@@ -5522,9 +6105,9 @@
           if (gained > 0) spawnFloatText(`+${gained} HP`, "hero", "heal");
           pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：回復 ${gained} HP 並提供 +${sh} 護盾！`);
         } else if (st === "heal_mp" || st === "archi_ward" || st === "ssr_davinci_2") {
-          const mpAdd = st === "ssr_davinci_2" ? 28 : 12;
-          const shAdd = st === "ssr_davinci_2" ? 115 : (st === "archi_ward" ? 95 : 0);
-          const hAdd = st === "heal_mp" ? 60 : 0;
+          const mpAdd = st === "ssr_davinci_2" ? 22 : 10;
+          const shAdd = st === "ssr_davinci_2" ? 70 : (st === "archi_ward" ? 58 : 0);
+          const hAdd = st === "heal_mp" ? 45 : 0;
           state.mp = Math.min(dStats.maxMp, state.mp + mpAdd);
           if (shAdd) cb.shield += shAdd;
           if (hAdd) state.hp = Math.min(dStats.maxHp, state.hp + hAdd);
@@ -5534,33 +6117,33 @@
           pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：回主角 +${mpAdd} MP${shAdd?`、+${shAdd} 護盾`:''}${hAdd?`、+${hAdd} HP`:''}！`);
         } else if (st === "lever_beam") {
           en.debuffs["破甲"] = 3; en.debuffs["緩速"] = 3;
-          const dmg = dmgMit(m.atk * 1.15 * stanceMult);
+          const dmg = dmgMit(m.atk * 1.1 * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          state.mp = Math.min(dStats.maxMp, state.mp + 16);
+          state.mp = Math.min(dStats.maxMp, state.mp + 14);
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`-${dmg}`, "enemy", "dmg");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷、施加【破甲】【緩速】並回主角 +16 MP！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷、施加【破甲】【緩速】並回主角 +14 MP！`);
         } else if (st === "ssr_davinci") {
-          const trueDmg = Math.round((m.atk * 1.65 + 95) * stanceMult);
+          const trueDmg = Math.round((m.atk * 1.35 + 65) * stanceMult);
           en.hp = Math.max(0, en.hp - trueDmg);
           const before = state.hp;
-          state.hp = Math.min(dStats.maxHp, state.hp + 135);
-          state.mp = Math.min(dStats.maxMp, state.mp + 24);
-          if (state.classId === "cleric") cb.chalicePool += Math.max(0, (before + 135) - dStats.maxHp);
-          SoundEngine.playSFX("heavy_hit"); animEl("enemy-art", "enemy-hit");
+          state.hp = Math.min(dStats.maxHp, state.hp + 85);
+          state.mp = Math.min(dStats.maxMp, state.mp + 18);
+          if (state.classId === "cleric") cb.chalicePool += Math.max(0, (before + 85) - dStats.maxHp);
+          SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`⚙️ -${trueDmg} 真傷`, "enemy", "crit");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：火砲轟出 ${trueDmg} 真傷，回主角 +135 HP、+24 MP！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：火砲轟出 ${trueDmg} 真傷，回主角 +85 HP、+18 MP！`);
         } else if (st === "ssr_richard") {
           en.debuffs["破甲"] = 2;
-          const dmg = dmgMit((m.atk * 1.35 + m.def * 1.15) * stanceMult);
+          const dmg = dmgMit((m.atk * 1.2 + m.def * 0.95) * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          cb.shield += 145;
-          SoundEngine.playSFX("heavy_hit"); animEl("enemy-art", "enemy-hit");
+          cb.shield += 85;
+          SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`🛡️ -${dmg}`, "enemy", "crit");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：破甲重擊 ${dmg} 傷害並提供 +145 巨盾！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：破甲重擊 ${dmg} 傷害並提供 +85 護盾！`);
         } else if (st === "ssr_saladin" || st === "mulan_slash") {
           const hits = st === "ssr_saladin" ? 3 : 2;
-          const dmg = dmgMit(m.atk * (st === "ssr_saladin" ? 1.85 : 1.45) * stanceMult);
+          const dmg = dmgMit(m.atk * (st === "ssr_saladin" ? 1.55 : 1.25) * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
           if (st === "ssr_saladin") en.debuffs["破甲"] = 2;
           if (state.classId === "swordsman") cb.comboCount += hits;
@@ -5568,8 +6151,8 @@
           spawnFloatText(`⚔️ -${dmg}`, "enemy", st === "ssr_saladin" ? "crit" : "dmg");
           pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：${hits} 連斬造成 ${dmg} 傷害${state.classId==='swordsman'?`（連擊 +${hits}）`:''}！`);
         } else if (st === "ssr_saladin_2" || st === "joan_charge") {
-          const dmg = Math.max(30, Math.round(m.atk * (st === "ssr_saladin_2" ? 1.75 : 1.35) * stanceMult * (100 / (100 + enemyDef * 0.5))));
-          const hAdd = st === "ssr_saladin_2" ? 110 : 75;
+          const dmg = Math.max(30, Math.round(m.atk * (st === "ssr_saladin_2" ? 1.5 : 1.2) * stanceMult * (100 / (100 + enemyDef * 0.5))));
+          const hAdd = st === "ssr_saladin_2" ? 75 : 50;
           en.hp = Math.max(0, en.hp - dmg);
           state.hp = Math.min(dStats.maxHp, state.hp + hAdd);
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
@@ -5578,40 +6161,40 @@
         } else if (st === "ssr_hannibal" || st === "ssr_hannibal_2") {
           en.debuffs["破甲"] = 3; en.debuffs["流血"] = 3;
           if (st === "ssr_hannibal") { en.debuffs["緩速"] = 2; state.gold += 50; }
-          else { en.debuffs["中毒"] = { turns: 3, dmg: Math.round(m.atk * 0.5) }; }
-          const dmg = dmgMit(m.atk * (st === "ssr_hannibal" ? 1.95 : 1.75) * stanceMult);
+          else { en.debuffs["中毒"] = { turns: 3, dmg: Math.round(m.atk * 0.45) }; }
+          const dmg = dmgMit(m.atk * (st === "ssr_hannibal" ? 1.65 : 1.5) * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          SoundEngine.playSFX("heavy_hit"); animEl("enemy-art", "enemy-hit");
+          SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`🐘 -${dmg}!`, "enemy", "crit");
           pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：轟出 ${dmg} 傷害並施加多重異常${st==='ssr_hannibal'?'、掠奪 +50G':''}！`);
         } else if (st === "robin_arrow" || st === "robin_volley" || st === "bleed_shot" || st === "poison_shot") {
           if (st === "poison_shot" || st === "robin_volley") {
-            en.debuffs["中毒"] = { turns: 3, dmg: Math.round(m.atk * 0.55) };
+            en.debuffs["中毒"] = { turns: 3, dmg: Math.round(m.atk * 0.48) };
             if (st === "poison_shot") en.debuffs["緩速"] = 2;
             if (st === "robin_volley") state.gold += 25;
           } else {
             en.debuffs["流血"] = 3;
             if (st === "robin_arrow") en.debuffs["破甲"] = 2;
           }
-          const mult = (st === "robin_arrow" || st === "robin_volley") ? 1.45 : 1.2;
+          const mult = (st === "robin_arrow" || st === "robin_volley") ? 1.3 : 1.1;
           const dmg = dmgMit(m.atk * mult * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`🏹 -${dmg}`, "enemy", "dmg");
           pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷害並施加負面狀態！`);
         } else if (st === "steal_strike" || st === "break_strike" || st === "mulan_counter") {
-          const dmg = dmgMit(m.atk * (st === "mulan_counter" ? 1.4 : 1.25) * stanceMult);
+          const dmg = dmgMit(m.atk * (st === "mulan_counter" ? 1.25 : 1.15) * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
           if (st === "steal_strike") state.gold += 18;
           if (st === "break_strike" || st === "mulan_counter") en.debuffs["破甲"] = 2;
-          if (st === "mulan_counter") cb.shield += 65;
+          if (st === "mulan_counter") cb.shield += 45;
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`🗡️ -${dmg}`, "enemy", "dmg");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷害${st==='steal_strike'?'並偷取 +18G':st==='mulan_counter'?'並 +65 護盾':'並施加【破甲】'}！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷害${st==='steal_strike'?'並偷取 +18G':st==='mulan_counter'?'並 +45 護盾':'並施加【破甲】'}！`);
         } else {
-          const dmg = dmgMit(m.atk * 1.1 * stanceMult);
+          const dmg = dmgMit(m.atk * 1.05 * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          const sh = st === "guard_stun" ? 55 : 40;
+          const sh = st === "guard_stun" ? 38 : 28;
           cb.shield += sh;
           if (st === "guard_stun") en.debuffs["緩速"] = 2;
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
@@ -5627,7 +6210,11 @@
       const intent = en.intents[en.intentIdx % en.intents.length];
       let rawEnemyAtk = en.atk * intent.mult;
       if (en.enraged) rawEnemyAtk *= (en.enrageBonus || 1.4);
-      if (en.debuffs["緩速"]) rawEnemyAtk *= 0.82;
+      if (en.isBoss && !en.isNovice && cb.turn >= 5) {
+        const furyMult = 1 + (cb.turn - 4) * 0.10;
+        rawEnemyAtk *= furyMult;
+      }
+      if (en.debuffs["緩速"]) rawEnemyAtk *= 0.84;
 
       animEl("enemy-art", "enemy-lunge", 420);
       playSkillFX("enemy_claw");
@@ -5643,19 +6230,30 @@
         if (cb.counterStance) effDef = Math.round(effDef * 1.5);
         if (cb.convertAtkToDef) effDef += dStats.atk;
 
-        let mitigated = Math.max(en.isNovice ? 8 : 25, Math.round(rawEnemyAtk * (100 / (100 + effDef))));
+        let mitigated = Math.max(en.isNovice ? 8 : 30, Math.round(rawEnemyAtk * (100 / (100 + effDef))));
         if (cb.wardTurns > 0 && cb.wardPct > 0) mitigated = Math.round(mitigated * (1 - cb.wardPct));
         const blockedByArmor = Math.max(0, Math.round(rawEnemyAtk - mitigated));
 
-        const absorbed = Math.min(cb.shield, mitigated);
+        // High-tier Bosses pierce 35% through shields so pure shield-stacking cannot trivialize fights!
+        const hasPierce = en.isBoss && !en.isNovice && en.atk >= 280;
+        const pierceDmg = hasPierce ? Math.round(mitigated * 0.35) : 0;
+        const shieldable = mitigated - pierceDmg;
+        const absorbed = Math.min(cb.shield, shieldable);
         cb.shield -= absorbed;
-        const hpLoss = mitigated - absorbed;
+        const hpLoss = (shieldable - absorbed) + pierceDmg;
         state.hp = Math.max(0, state.hp - hpLoss);
 
-        // Light splash chip damage to AI allies on Boss attacks so Cleric healing feels authentic!
-        if (en.isBoss && !en.isNovice) {
-          state.mercs.forEach(m => {
-            if (m.hp > 0) m.hp = Math.max(1, m.hp - Math.round(rawEnemyAtk * 0.22));
+        // Deployed heroes take real cleave/splash damage and can fall to 0 HP (stopping actions & passives!)
+        if (!en.isNovice && !cb.isDummy && Array.isArray(state.mercs) && state.mercs.length > 0) {
+          const splashRatio = en.isBoss ? 0.38 : 0.22;
+          state.mercs.forEach((m, idx) => {
+            if (m.hp <= 0) return;
+            const mDmg = Math.max(12, Math.round(rawEnemyAtk * splashRatio * (100 / (100 + (m.def || 30)))));
+            m.hp = Math.max(0, m.hp - mDmg);
+            animEl(`merc-card-${idx}`, "hero-hit", 320);
+            if (m.hp <= 0) {
+              pushBattleLog(`💀 英靈【${m.name}】受重創倒地（HP 歸零，無法再行動！可用治療藥水救起）！`);
+            }
           });
         }
 
@@ -5663,7 +6261,7 @@
         animEl("visual-stage", "hit-shake", 360);
         animEl("hero-combat-portrait", hpLoss > 0 ? "hero-hit" : "hero-aura", 400);
         spawnFloatText(hpLoss > 0 ? `-${hpLoss}` : `🛡️ 格擋!`, "hero", hpLoss > 0 ? "enemyHit" : "shield");
-        pushBattleLog(`💥 ${en.name} 使出【${intent.name}】！護盾擋下 ${absorbed}，主角受 ${hpLoss} 傷害。`);
+        pushBattleLog(`💥 ${en.name} 使出【${intent.name}】！護盾擋下 ${absorbed}${pierceDmg > 0 ? `（穿盾 ${pierceDmg}）` : ''}，主角受 ${hpLoss} 傷害。`);
         syncCombatHUD();
 
         if (cb.counterStance && state.hp > 0) {
@@ -5755,7 +6353,7 @@
         cb.victory = true;
         cb.busy = false; // ALWAYS clear busy so banner never freezes!
         cb.deathAnimPending = true;
-        SoundEngine.playSFX("heavy_hit");
+        SoundEngine.playSFX("crit_reflect");
         setTimeout(() => SoundEngine.playSFX("level_up"), 320);
         if (cb.isDummy) {
           state.mp = dStats.maxMp;
@@ -5910,27 +6508,35 @@
       return 45 + (lv - 1) * 35;
     }
 
-    function grantGatherXP(amount, onGatherPage = false) {
-      if (typeof state.gatherLevel !== "number" || state.gatherLevel < 1) state.gatherLevel = 1;
-      if (typeof state.gatherXp !== "number") state.gatherXp = 0;
-      if (state.gatherLevel >= 20) return false;
-      state.gatherXp += amount;
+    function getGatherProgress(jobKey = state.gatherJob || "mining") {
+      if (!state.gatherLevels || typeof state.gatherLevels !== "object") {
+        state.gatherLevels = { mining: { lv: 1, xp: 0 }, herb: { lv: 1, xp: 0 }, wood: { lv: 1, xp: 0 }, fish: { lv: 1, xp: 0 } };
+      }
+      if (!state.gatherLevels[jobKey]) state.gatherLevels[jobKey] = { lv: 1, xp: 0 };
+      return state.gatherLevels[jobKey];
+    }
+
+    function grantGatherXP(jobKey, amount, onGatherPage = false) {
+      const gp = getGatherProgress(jobKey);
+      const job = GATHER_JOBS[jobKey] || GATHER_JOBS.mining;
+      if (gp.lv >= 20) return false;
+      gp.xp += amount;
       let leveled = false;
-      while (state.gatherLevel < 20 && state.gatherXp >= gatherXpToNext(state.gatherLevel)) {
-        state.gatherXp -= gatherXpToNext(state.gatherLevel);
-        state.gatherLevel += 1;
+      while (gp.lv < 20 && gp.xp >= gatherXpToNext(gp.lv)) {
+        gp.xp -= gatherXpToNext(gp.lv);
+        gp.lv += 1;
         leveled = true;
         const unlockHints = {
-          3: "解鎖【精良（藍）】素材掉落！",
-          7: "解鎖【稀有（紫）】高階素材掉落！",
-          12: "解鎖【史詩（金）】極罕見奇珍掉落！",
-          16: "解鎖【神話（紅金）】超低機率傳世秘寶掉落！"
+          3: "解鎖【精良】素材！",
+          7: "解鎖【稀有】高階素材！",
+          12: "解鎖【史詩】極罕見奇珍！",
+          16: "解鎖【神話】傳世秘寶！"
         };
-        const extra = unlockHints[state.gatherLevel] ? ` 🎉 ${unlockHints[state.gatherLevel]}` : "";
-        addLog(`⛏️ 採集等級提升至 Lv.${state.gatherLevel}！${extra}`, true);
+        const extra = unlockHints[gp.lv] ? ` 🎉 ${unlockHints[gp.lv]}` : "";
+        addLog(`${job.icon} 【${job.name}】等級提升至 Lv.${gp.lv}！${extra}`, true);
         if (onGatherPage) {
           SoundEngine.playSFX("level_up");
-          showToast(`⛏️ 採集等級升至 Lv.${state.gatherLevel}！${extra}`);
+          showToast(`${job.icon} 【${job.name}】升至 Lv.${gp.lv}！${extra}`);
         }
       }
       return leveled;
@@ -5941,7 +6547,7 @@
       const job = GATHER_JOBS[jobKey] || GATHER_JOBS.mining;
       const flv = GATHER_FLAVOR[jobKey] || GATHER_FLAVOR.mining;
       const prof = (state.gatherProf && state.gatherProf[jobKey]) || 10;
-      const gLv = state.gatherLevel || 1;
+      const gLv = getGatherProgress(jobKey).lv;
 
       const onGatherPage = state.mainTab === "life"
         && (state.lifeTab || "gather") === "gather"
@@ -5993,7 +6599,7 @@
       if (Math.random() < 0.16) {
         state.gatherProf[jobKey] = Math.min(100, prof + 1);
       }
-      const didLvUp = grantGatherXP(xpGain, onGatherPage);
+      const didLvUp = grantGatherXP(jobKey, xpGain, onGatherPage);
 
       // Play Gathering SFX ONLY while player is actively viewing the Gather page!
       if (onGatherPage) {
@@ -6007,8 +6613,13 @@
       state.gatherLogs.unshift({ ts, rarity, text, item });
       if (state.gatherLogs.length > 28) state.gatherLogs.pop();
 
-      if (state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.life && state.gatherLogs.length >= 2) {
+      if (onGatherPage && state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.life) {
         completeTutorialStep("life", 150, "🎓 完成【生活採集教學】！獎勵 +150 XP！");
+      }
+
+      window.__gatherTickSaveCounter = (window.__gatherTickSaveCounter || 0) + 1;
+      if (didLvUp || window.__gatherTickSaveCounter % 3 === 0) {
+        saveGame();
       }
 
       // Live-update gathering UI in place if user is viewing Life → Gather
@@ -6024,13 +6635,16 @@
     }
 
     function renderGatherLevelInner() {
-      const gLv = state.gatherLevel || 1;
-      const gXp = state.gatherXp || 0;
+      const jobKey = state.gatherJob || "mining";
+      const job = GATHER_JOBS[jobKey] || GATHER_JOBS.mining;
+      const gp = getGatherProgress(jobKey);
+      const gLv = gp.lv;
+      const gXp = gp.xp;
       const need = gatherXpToNext(gLv);
       const pct = gLv >= 20 ? 100 : Math.min(100, Math.round((gXp / need) * 100));
       return `
         <div class="flex items-center justify-between text-[11px]">
-          <span class="font-bold text-[#f0cf85]">⛏️ 採集等級 Lv.${gLv}/20</span>
+          <span class="font-bold text-[#f0cf85]">${job.icon} ${job.name}等級 Lv.${gLv}/20</span>
           <span class="font-mono text-[#cfd7e6]">${gLv >= 20 ? 'MAX 宗師' : `XP ${gXp}/${need}`}</span>
         </div>
         <div class="w-full h-1.5 bg-[#0c1018] rounded-full overflow-hidden border border-[#2c3545]">
@@ -6088,13 +6702,15 @@
         }).join("");
     }
 
-    // Live 5-second gathering ticker
+    // Live 5-second gathering ticker (paused on Title Cover)
     setInterval(() => {
+      if (typeof _coverEntered !== "undefined" && !_coverEntered) return;
       tickLiveGather();
     }, 5000);
 
     // True slow offline-style hour accumulator (1h per 60s real time; +4h only in Dev Mode!)
     setInterval(() => {
+      if (typeof _coverEntered !== "undefined" && !_coverEntered) return;
       if (state.gatherHours < 12) {
         state.gatherHours += 1;
         updateHeader();
@@ -6108,7 +6724,7 @@
       const flv = GATHER_FLAVOR[jobKey];
       const hrs = state.gatherHours;
       const prof = state.gatherProf[jobKey];
-      const gLv = state.gatherLevel || 1;
+      const gLv = getGatherProgress(jobKey).lv;
 
       const commonQty = hrs * 2;
       const rareQty = gLv >= GATHER_TIER_REQS.rare ? Math.floor(hrs * (0.28 + prof / 220)) : 0;
@@ -6124,12 +6740,12 @@
 
       state.gatherProf[jobKey] = Math.min(100, prof + hrs);
       state.gatherHours = 0;
-      grantGatherXP(hrs * 18, true);
+      grantGatherXP(jobKey, hrs * 18, true);
 
       if (gotMythic || gotCurio) SoundEngine.playSFX("gather_rare");
       else SoundEngine.playSFX("gather_" + jobKey);
 
-      addLog(`📦 收取 ${hrs}h 掛機【${job.name}】（採集 Lv.${state.gatherLevel}）：${job.common}×${commonQty}` +
+      addLog(`📦 收取 ${hrs}h 掛機【${job.name}】（Lv.${getGatherProgress(jobKey).lv}）：${job.common}×${commonQty}` +
         (rareQty ? `、${job.rare}×${rareQty}` : "") +
         (gotEpic ? `、💜${flv.epicItem}×1` : "") +
         (gotCurio ? `、🌟${job.curio}×1` : "") +
@@ -6346,7 +6962,7 @@
           <div class="grid grid-cols-1 gap-2">
             <button onclick="closeModal(); testRefillStamina();" class="w-full py-2 px-3 rounded-lg gilded-btn-primary text-xs text-left font-bold">⚡ 一鍵回滿全部體力（現 ${state.stamina}/${getMaxStamina()}）</button>
             ${!state.noviceDone ? `<button onclick="closeModal(); skipToLv10Ceremony();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#86efac]">👑 新手村捷徑：直升 Lv.10 舉行授職儀式</button>` : ''}
-            <button onclick="const cp=getCP(); if(state.classId!=='novice'){cp.level=Math.min(40,cp.level+5); cp.statPoints+=5; const d=getDerivedStats(); state.hp=d.maxHp; state.mp=d.maxMp; saveGame(); closeModal(); showToast('⬆️ [測試] 當前職業直升至 Lv.'+cp.level+'！'); renderAll();}" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#93c5fd]">⬆️ 當前主職業直升 +5 級（最高 Lv.40）</button>
+            <button onclick="const cp=getCP(); if(state.classId!=='novice'){const prevLv=cp.level; cp.level=Math.min(40,cp.level+5); cp.statPoints+=(cp.level-prevLv)*2; const d=getDerivedStats(); state.hp=d.maxHp; state.mp=d.maxMp; saveGame(); closeModal(); showToast('⬆️ [測試] 當前職業直升至 Lv.'+cp.level+'！'); renderAll();}" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#93c5fd]">⬆️ 當前主職業直升 +5 級（最高 Lv.40）</button>
             <button onclick="fastForwardGather(); closeModal();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#86efac]">⏩ 離線採集快轉 +4 小時（現 ${state.gatherHours}/12h）</button>
             <button onclick="state.gachaTickets=(state.gachaTickets||0)+5; saveGame(); closeModal(); showToast('🎴 [測試] 獲得英靈招募券 +5 張！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#fde047]">🎴 測試英靈招募券 +5 張</button>
             <button onclick="state.unlockedDungeons=[...DUNGEON_ORDER]; saveGame(); closeModal(); showToast('🔓 [測試] 已解鎖全部 6 座主線地下城！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left">🔓 解鎖全部 6 座主線地下城（至 Lv.40）</button>
@@ -6388,62 +7004,6 @@
     // =========================================================================
     // MODALS
     // =========================================================================
-    function openClassSwitcherModal() {
-      if (state.combat && !state.combat.isDummy && !state.combat.isSkirmish && !state.combat.finished) {
-        showToast("⚠️ 地下城實戰中無法臨陣換職，請至演武場或城鎮切換！");
-        return;
-      }
-      if (!state.noviceDone) {
-        if (state.classProgress.novice.level >= 10) {
-          openJobAdvancementModal();
-          return;
-        }
-        const root = document.getElementById("modal-root");
-        root.classList.remove("hidden");
-        root.innerHTML = `
-          <div class="gilded-frame rounded-xl w-full max-w-[400px] p-4 space-y-3">
-            <div class="flex items-center justify-between border-b border-[rgba(207,166,84,0.3)] pb-2">
-              <h2 class="text-base font-bold text-[#f0cf85]">🌱 新手村見習階段 (Lv.${state.classProgress.novice.level}/10)</h2>
-              <button onclick="closeModal()" class="text-[#9fa7b5] hover:text-white px-2">✕</button>
-            </div>
-            <p class="text-xs text-[#cfd7e6] leading-relaxed">完成新手村 5 項教學任務並升至 <strong class="text-[#f0cf85]">Lv.10</strong> 後，即可在【授職儀式】自由選擇五大正式主職業！</p>
-            <button onclick="closeModal()" class="w-full py-2 rounded-lg gilded-btn-primary text-xs">繼續新手村教學</button>
-          </div>
-        `;
-        return;
-      }
-      const root = document.getElementById("modal-root");
-      root.classList.remove("hidden");
-      root.innerHTML = `
-        <div class="gilded-frame rounded-xl w-full max-w-[480px] max-h-[86vh] overflow-y-auto p-4 space-y-3">
-          <div class="flex items-center justify-between border-b border-[rgba(207,166,84,0.3)] pb-2">
-            <div>
-              <h2 class="text-base font-bold text-[#f0cf85]">🔄 切換五大主職業</h2>
-              <p class="text-xs text-[#9fa7b5]">各職業皆獨立保存等級、五項基礎數值與 3 本技能書分支</p>
-            </div>
-            <button onclick="closeModal()" class="text-[#9fa7b5] hover:text-white text-lg px-2">✕</button>
-          </div>
-          <div class="space-y-2.5">
-            ${Object.values(CLASSES).filter(c => c.id !== "novice").map(c => {
-              const active = c.id === state.classId;
-              const cp = state.classProgress[c.id];
-              return `
-                <button onclick="selectClass('${c.id}')" class="w-full text-left p-2.5 rounded-lg border transition flex items-center gap-3 ${active ? 'bg-[#262d3d] border-[#f0cf85]' : 'bg-[#151a23] border-[#2c3545] hover:border-[#cfa654]'}">
-                  <img src="${c.portrait}" class="w-14 h-[74px] rounded object-cover object-top border border-[#cfa654] shrink-0" />
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-bold text-sm text-[#f0cf85]">${c.icon} ${c.archetype}</span>
-                      <span class="text-[11px] px-1.5 py-0.5 rounded bg-[#0e1219] border border-[#3a465c] text-[#cfd7e6] font-mono">Lv.${cp.level}${cp.statPoints > 0 ? ` (+${cp.statPoints})` : ''}</span>
-                    </div>
-                    <p class="text-xs text-[#cfd7e6] mt-1 leading-snug">${c.mechanicDesc}</p>
-                  </div>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
-    }
 
     function openIdleCollectModal() {
       const job = GATHER_JOBS[state.gatherJob];
@@ -6469,20 +7029,56 @@
     // =========================================================================
     // RENDERING: HEADER, VISUAL STAGE, LOWER PANEL, DESKTOP SIDEBAR
     // =========================================================================
+    const STAMINA_REGEN_INTERVAL_SEC = 15;
+    let _stamRegenCountdown = STAMINA_REGEN_INTERVAL_SEC;
+
+    setInterval(() => {
+      if (typeof _coverEntered !== "undefined" && !_coverEntered) return;
+      const maxS = getMaxStamina();
+      if (state.stamina < maxS) {
+        _stamRegenCountdown -= 1;
+        if (_stamRegenCountdown <= 0) {
+          state.stamina = Math.min(maxS, state.stamina + 1);
+          _stamRegenCountdown = STAMINA_REGEN_INTERVAL_SEC;
+          saveGame();
+        }
+        const elStam = document.getElementById("hdr-stam");
+        if (elStam) {
+          elStam.textContent = state.stamina < maxS
+            ? `⚡ ${state.stamina}/${maxS} (${_stamRegenCountdown}s)`
+            : `⚡ ${state.stamina}/${maxS}`;
+        }
+      } else {
+        _stamRegenCountdown = STAMINA_REGEN_INTERVAL_SEC;
+      }
+    }, 1000);
+
     function updateHeader() {
       const cls = getClass();
       const cp = getCP();
       const dStats = getDerivedStats();
       const job = GATHER_JOBS[state.gatherJob];
+      const maxS = getMaxStamina();
       document.getElementById("hdr-avatar").src = cls.portrait;
       document.getElementById("hdr-class").textContent = `${cls.icon} ${cls.name}`;
       document.getElementById("hdr-lv").textContent = `Lv.${cp.level}`;
       document.getElementById("hdr-hp").textContent = `HP ${state.hp}/${dStats.maxHp}`;
       const elMp = document.getElementById("hdr-mp");
       if (elMp) elMp.textContent = `💧 ${state.mp}/${dStats.maxMp}`;
-      document.getElementById("hdr-stam").textContent = `⚡ ${state.stamina}/${getMaxStamina()}`;
+      document.getElementById("hdr-stam").textContent = state.stamina < maxS
+        ? `⚡ ${state.stamina}/${maxS} (${_stamRegenCountdown}s)`
+        : `⚡ ${state.stamina}/${maxS}`;
       document.getElementById("hdr-gold").textContent = `🪙 ${state.gold}G`;
       document.getElementById("hdr-idle-text").textContent = `${job.icon} ${String(state.gatherHours).padStart(2, "0")}h`;
+
+      // Persistent Header XP Bar
+      const isMaxLv = (state.classId === "novice" && cp.level >= 10) || (state.classId !== "novice" && cp.level >= 40);
+      const xpNeed = xpToNext(cp.level);
+      const xpPct = isMaxLv ? 100 : Math.min(100, Math.round((cp.xp / xpNeed) * 100));
+      const elXpBar = document.getElementById("hdr-xp-bar");
+      const elXpTxt = document.getElementById("hdr-xp-text");
+      if (elXpBar) elXpBar.style.width = `${xpPct}%`;
+      if (elXpTxt) elXpTxt.textContent = isMaxLv ? "XP MAX" : `XP ${cp.xp}/${xpNeed}`;
 
       const inDungeon = !!state.dungeon;
       const inCombat = !!(state.mainTab === "town" && state.subView === "combat" && state.combat);
@@ -6491,7 +7087,7 @@
       const dgStep = document.getElementById("hdr-dungeon-step");
       if (townAct) townAct.style.display = inDungeon ? "none" : "flex";
       if (dgBadge) dgBadge.style.display = inDungeon ? "flex" : "none";
-      if (dgStep && inDungeon) dgStep.textContent = `⚔️ 遠征 ${state.dungeon.step}/9`;
+      if (dgStep && inDungeon) dgStep.textContent = `⚔️ 第 ${state.dungeon.step} 程`;
 
       const refillBtn = document.getElementById("hdr-stam-refill-btn");
       if (refillBtn) {
@@ -6535,7 +7131,7 @@
             { id: "heroes",  icon: "🎴", label: "英靈", dot: (state.gachaTickets || 0) > 0 },
             { id: "profile", icon: "👤", label: "個人" },
             { id: "market",  icon: "⚖️", label: "市場" },
-            { id: "archive", icon: "📖", label: "檔案" }
+            { id: "archive", icon: "📖", label: "圖鑑" }
           ];
           nav.className = "bg-[#0d1118] border-t border-[rgba(207,166,84,0.35)] grid grid-cols-6 shrink-0";
           nav.innerHTML = townTabs.map(t => {
@@ -6655,12 +7251,14 @@
             </div>
 
             <div class="flex gap-1 shrink-0">
-              ${state.mercs.map((m, idx) => `
-                <div id="merc-card-${idx}" class="bg-[#0e131b]/92 border ${m.rarity==='SSR'?'border-[#fde047]':m.rarity==='SR'?'border-[#c084fc]':'border-[#3a465c]'} rounded-md p-1 flex flex-col items-center w-11 transition" title="${m.name}">
+              ${state.mercs.map((m, idx) => {
+                const down = m.hp <= 0;
+                return `
+                <div id="merc-card-${idx}" style="${down ? 'filter:grayscale(1);opacity:0.52;' : ''}" class="bg-[#0e131b]/92 border ${down ? 'border-[#ef4444]' : (m.rarity==='SSR'?'border-[#fde047]':m.rarity==='SR'?'border-[#c084fc]':'border-[#3a465c]')} rounded-md p-1 flex flex-col items-center w-11 transition" title="${m.name}${down ? '（倒地）' : ''}">
                   <img src="${m.portrait}" class="w-7 h-7 rounded object-cover object-top border border-[#8c6e32]" />
-                  <span id="merc-hp-${idx}" class="text-[10px] font-mono text-[#86efac] mt-0.5">${Math.round((m.hp/m.maxHp)*100)}%</span>
+                  <span id="merc-hp-${idx}" class="text-[9px] font-mono ${down ? 'text-[#f87171] font-bold' : 'text-[#86efac]'} mt-0.5">${down ? '💀倒地' : `${Math.round((m.hp/m.maxHp)*100)}%`}</span>
                 </div>
-              `).join("")}
+              `; }).join("")}
             </div>
           </div>
         `;
@@ -6689,19 +7287,30 @@
           ${renderStageTransitionOverlay(activeTr)}
           <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10">
             <span class="px-2.5 py-1 rounded bg-black/80 border border-[rgba(207,166,84,0.5)] text-xs font-bold text-[#f0cf85] truncate">${dg.name}・${zone}</span>
-            <span class="px-2.5 py-1 rounded bg-black/80 border border-[#3a465c] text-xs font-mono text-white shrink-0">第 ${d.step} / ${maxStep} 步</span>
+            <span class="px-2.5 py-1 rounded bg-black/80 border border-[#3a465c] text-xs font-mono text-white shrink-0">探索第 ${d.step} 程</span>
           </div>
           <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-1 z-10">
-            ${Array.from({ length: maxStep }, (_, i) => {
-              const s = i + 1;
-              const isCur = s === d.step;
-              const isPast = s < d.step;
-              const revealed = (d.revealed && d.revealed.includes(s)) || isPast || isCur;
-              const stepType = d.plan ? d.plan[i] : (s === maxStep ? "boss" : "combat");
+            ${(() => {
               const iconMap = { combat: "⚔️", event: "📜", chest: "🔒", campfire: "🔥", boss: "☠️" };
-              const label = s === maxStep ? "☠️" : (revealed ? (iconMap[stepType] || s) : "?");
-              return `<div class="flex-1 min-w-0 h-6 rounded flex items-center justify-center ${maxStep > 11 ? 'text-[9px]' : 'text-[11px]'} font-bold border ${isCur ? 'bg-[#cfa654] text-[#0c0f14] border-[#fff3d1]' + (activeTr ? ' step-node-pop' : '') : isPast ? 'bg-[#1f2937]/90 text-[#9fa7b5] border-[#4b5563]' : 'bg-black/75 text-[#64748b] border-[#2c3545]'}">${label}</div>`;
-            }).join("")}
+              const maxVisible = Math.min(maxStep, Math.max(d.step, ...(d.revealed || [d.step])));
+              const startStep = Math.max(1, maxVisible - 7);
+              const nodes = [];
+              if (startStep > 1) {
+                nodes.push(`<div class="px-1.5 h-6 rounded flex items-center justify-center text-[10px] font-bold border bg-black/70 text-[#64748b] border-[#2c3545]">⋯</div>`);
+              }
+              for (let s = startStep; s <= maxVisible; s++) {
+                const i = s - 1;
+                const isCur = s === d.step;
+                const isPast = s < d.step;
+                const stepType = d.plan ? d.plan[i] : (s === maxStep ? "boss" : "combat");
+                const label = iconMap[stepType] || s;
+                nodes.push(`<div class="flex-1 min-w-0 h-6 rounded flex items-center justify-center text-[11px] font-bold border ${isCur ? 'bg-[#cfa654] text-[#0c0f14] border-[#fff3d1]' + (activeTr ? ' step-node-pop' : '') : isPast ? 'bg-[#1f2937]/90 text-[#9fa7b5] border-[#4b5563]' : 'bg-[#172030]/90 text-[#93c5fd] border-[#3b82f6]/50'}">${label}</div>`);
+              }
+              if (maxVisible < maxStep) {
+                nodes.push(`<div class="flex-1 min-w-0 h-6 rounded flex items-center justify-center text-[10px] font-bold border bg-black/80 text-[#64748b] border-[#2c3545] tracking-widest">🌫️ ?</div>`);
+              }
+              return nodes.join("");
+            })()}
           </div>
         `;
         return;
@@ -6807,7 +7416,7 @@
         <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between z-20 gap-2">
           ${isSub
             ? `<button onclick="backToTownHub()" class="px-2.5 py-1 rounded bg-black/85 border border-[#cfa654] text-xs font-bold text-[#f0cf85] hover:bg-[#cfa654] hover:text-black">← 返回${isNoviceHub ? '新手村' : '北境鐵壁領'}</button>`
-            : `<span class="px-2.5 py-1 rounded bg-black/80 border ${isNoviceHub ? 'border-[#4ade80] text-[#86efac]' : 'border-[rgba(207,166,84,0.5)] text-[#f0cf85]'} text-xs font-bold truncate">${isNoviceHub ? '🌱 北境新手村・木柵營地 (Lv.0–9)' : '🏰 北境鐵壁領・2D 城鎮主畫面'}</span>`
+            : `<span class="px-2.5 py-1 rounded bg-black/80 border ${isNoviceHub ? 'border-[#4ade80] text-[#86efac]' : 'border-[rgba(207,166,84,0.5)] text-[#f0cf85]'} text-xs font-bold truncate">${isNoviceHub ? '🌱 北境新手村・木柵營地 (Lv.0–9)' : '🏰 北境鐵壁領・城鎮廣場'}</span>`
           }
           <span class="px-2 py-1 rounded bg-black/75 border border-[#2c3545] text-[11px] text-[#cfd7e6] shrink-0">${isNoviceHub ? '完成教學升 Lv.10 赴城轉職' : '點擊建築進入設施'}</span>
         </div>
@@ -7029,7 +7638,7 @@
               <div class="space-y-1.5">
                 <div class="bg-[#161c27] border border-[#2c3545] rounded-lg p-2 flex items-center justify-between">
                   <div><div class="text-xs font-bold">🧪 治療藥水 ×${potQty}</div><div class="text-[11px] text-[#9fa7b5]">回復 ${Math.round(180*dStats.skillMult)} HP 與 +40 MP</div></div>
-                  ${state.combat ? `<span class="text-[11px] text-[#9fa7b5]">請於戰鬥介面飲用</span>` : `<button onclick="if((state.inv['治療藥水']||0)>0){state.inv['治療藥水']--;state.hp=Math.min(getDerivedStats().maxHp,state.hp+Math.round(180*getDerivedStats().skillMult));state.mp=Math.min(getDerivedStats().maxMp,state.mp+40);showToast('🧪 回復生命與魔力！');renderAll();}" ${potQty<=0?'disabled':''} class="px-2.5 py-1 rounded gilded-btn text-xs">立即飲用</button>`}
+                  ${state.combat ? `<span class="text-[11px] text-[#9fa7b5]">請於戰鬥介面飲用</span>` : `<button onclick="openPotionTargetModal(false)" ${potQty<=0?'disabled':''} class="px-2.5 py-1 rounded gilded-btn text-xs">選擇對象飲用</button>`}
                 </div>
                 <div class="bg-[#161c27] border border-[#2c3545] rounded-lg p-2 flex items-center justify-between">
                   <div><div class="text-xs font-bold">🍖 行軍口糧 ×${ratQty}</div><div class="text-[11px] text-[#9fa7b5]">於營火休整點回滿全隊 HP 與 MP</div></div>
@@ -7179,7 +7788,7 @@
               <div class="grid grid-cols-4 gap-1.5 pt-0.5">
                 <button onclick="executePlayerAction('basic_attack')" ${dis} class="py-2 rounded-lg gilded-btn text-[11px] font-bold">⚔️ 普攻<span class="text-[#60a5fa]">+14</span></button>
                 <button onclick="executePlayerAction('basic_guard')" ${dis} class="py-2 rounded-lg gilded-btn text-[11px] font-bold">🛡️ 防禦<span class="text-[#60a5fa]">+18</span></button>
-                <button onclick="executePlayerAction('use_potion')" ${dis || potionQty <= 0 ? 'disabled' : ''} class="py-2 rounded-lg gilded-btn text-[11px] font-bold">🧪 藥水(${potionQty})</button>
+                <button onclick="openPotionTargetModal(true)" ${dis || potionQty <= 0 ? 'disabled' : ''} class="py-2 rounded-lg gilded-btn text-[11px] font-bold">🧪 藥水(${potionQty})</button>
                 ${(cb.isDummy || cb.isSkirmish)
                   ? `<button onclick="exitCombat()" ${dis} class="py-2 rounded-lg gilded-btn-danger text-[11px]">${cb.isDummy ? '離場' : '撤回'}</button>`
                   : `<button onclick="retreatFromDungeon(false)" ${dis || smokeQty <= 0 ? 'disabled' : ''} class="py-2 rounded-lg gilded-btn-danger text-[11px]">💨 煙霧(${smokeQty})</button>`
@@ -7648,7 +8257,7 @@
                     <button onclick="state.gatherJob='${k}'; saveGame(); renderAll();" class="p-2 rounded-lg border text-center ${state.gatherJob===k ? 'bg-[#262014] border-[#f0cf85] text-[#f0cf85]' : 'bg-[#151a23] border-[#2c3545] text-[#cfd7e6]'}">
                       <div class="text-lg leading-none">${j.icon}</div>
                       <div class="text-xs font-bold mt-1">${j.name}</div>
-                      <div class="text-[10px] text-[#9fa7b5]">熟練 ${state.gatherProf[k]}%</div>
+                      <div class="text-[10px] font-mono text-[#93c5fd]">Lv.${getGatherProgress(k).lv}</div>
                     </button>
                   `).join("")}
                 </div>
@@ -7854,6 +8463,7 @@
         const activeCodexBonuses = state.codex.filter(c => c.effect && Object.keys(c.effect).length > 0);
         const curW = state.equippedWeapon && EQUIPMENT_DB[state.equippedWeapon];
         const curA = state.equippedArmor && EQUIPMENT_DB[state.equippedArmor];
+        const curAcc = state.equippedAccessory && EQUIPMENT_DB[state.equippedAccessory];
 
         const renderAbilityOverview = () => `
           <div class="space-y-2.5">
@@ -8179,6 +8789,12 @@
                         <button onclick="resetPendingStats(false); resetBuild();" class="text-[11px] px-2 py-0.5 rounded gilded-btn">🔄 重置配點(${resetCost}G)</button>
                       </div>
                     </div>
+                    ${pendTotal > 0 ? `
+                      <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="resetPendingStats(true)" class="py-1.5 rounded-lg gilded-btn text-xs">↩️ 取消</button>
+                        <button onclick="confirmAllocateStats()" class="col-span-2 py-1.5 rounded-lg gilded-btn-primary text-xs font-bold animate-pulse">✅ 確認提升能力 (+${pendTotal} 點)</button>
+                      </div>
+                    ` : ''}
                     <div class="space-y-1.5">
                       ${Object.entries(STAT_META).map(([sk, m]) => {
                         const add = pendingStats[sk] || 0;
@@ -8203,12 +8819,6 @@
                       <div><span class="text-[9px] text-[#9fa7b5] block">DEF</span>${diffSpan(dStats.def, previewStats.def)}</div>
                       <div><span class="text-[9px] text-[#9fa7b5] block">MP</span>${diffSpan(dStats.maxMp, previewStats.maxMp)}</div>
                     </div>
-                    ${pendTotal > 0 ? `
-                      <div class="grid grid-cols-3 gap-1.5 pt-0.5">
-                        <button onclick="resetPendingStats(true)" class="py-1.5 rounded-lg gilded-btn text-xs">↩️ 取消</button>
-                        <button onclick="confirmAllocateStats()" class="col-span-2 py-1.5 rounded-lg gilded-btn-primary text-xs font-bold">✅ 確認提升能力 (+${pendTotal} 點)</button>
-                      </div>
-                    ` : ''}
                   </div>
                 `;
               })() : state.profileSubTab === "trees" ? renderSkillTreeView() : (() => {
@@ -8238,7 +8848,7 @@
                           ${ownedEq.map(eqId => {
                             const eq = EQUIPMENT_DB[eqId];
                             if (!eq) return "";
-                            const isEq = state.equippedWeapon === eqId || state.equippedArmor === eqId;
+                            const isEq = state.equippedWeapon === eqId || state.equippedArmor === eqId || state.equippedAccessory === eqId;
                             return `<button onclick="equipGearItem('${eqId}')" class="text-[10px] px-2 py-0.5 rounded border ${isEq ? 'bg-[#14532d] border-[#4ade80] text-[#bbf7d0]' : 'bg-[#0e1219] border-[#2c3545] text-[#cfd7e6] hover:border-[#cfa654]'}">${eq.icon} ${eq.name}${isEq ? ' ✓' : ''}</button>`;
                           }).join("")}
                         </div>
@@ -8255,6 +8865,7 @@
                         <div class="space-y-1">
                           ${bagBooks.map(([id, qty]) => {
                             const bk = RARE_BOOKS[id];
+                            if (!bk) return "";
                             return `
                               <div class="flex items-center justify-between gap-2 bg-[#0e1219] border border-[#2c3545] rounded px-2 py-1 text-xs">
                                 <span class="truncate text-[#e9d5ff]">${bk.slotTitle} ×${qty} <span class="text-[10px] text-[#9fa7b5]">(${bk.classLabel})</span></span>
@@ -8445,6 +9056,7 @@
       const dStats = getDerivedStats();
       const curW = state.equippedWeapon && EQUIPMENT_DB[state.equippedWeapon];
       const curA = state.equippedArmor && EQUIPMENT_DB[state.equippedArmor];
+      const curAcc = state.equippedAccessory && EQUIPMENT_DB[state.equippedAccessory];
       el.innerHTML = `
         <div class="gilded-frame rounded-xl p-3 space-y-2">
           <div class="flex items-center gap-3">
@@ -8463,8 +9075,9 @@
             <div class="font-bold text-[#f0cf85]">${cls.mechanicTitle}</div>
             <p class="text-[11px] text-[#cfd7e6] mt-1 leading-snug">${cls.mechanicDesc}</p>
             <div class="mt-1.5 pt-1.5 border-t border-[#1e2636] text-[10px] text-[#9fa7b5] flex justify-between">
-              <span>⚔️ ${curW ? curW.name : '無武器'}</span>
-              <span>🛡️ ${curA ? curA.name : '無防具'}</span>
+              <span class="truncate">⚔️ ${curW ? curW.name : '無武器'}</span>
+              <span class="truncate">🛡️ ${curA ? curA.name : '無防具'}</span>
+              <span class="truncate">💍 ${curAcc ? curAcc.name : '無飾品'}</span>
             </div>
           </div>
         </div>
@@ -8515,7 +9128,7 @@
         const cp = getCP();
         const heroCnt = (state.ownedHeroIds || []).length;
         statusEl.textContent = hasSave
-          ? `📜 繼續冒險：Lv.${cp.level} ${cls.name} ・ 英靈 ${heroCnt}/${HISTORICAL_HEROES.length}`
+          ? `📜 繼續冒險：Lv.${cp.level} ${cls.name} ・ 英靈 ${heroCnt}/${Object.keys(HISTORICAL_HEROES).length}`
           : `✨ 全新征程・Lv.${cp.level} ${cls.name}（北境新手村）`;
       }
     }
