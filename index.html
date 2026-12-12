@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.8</title>
+  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.9</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0f14'/%3E%3Cpath d='M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z' fill='%231b222e' stroke='%23cfa654' stroke-width='4'/%3E%3Cpath d='M32 16 V48 M22 28 H42' stroke='%23f0cf85' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -489,7 +489,7 @@
         <span class="text-[11px] font-bold tracking-[0.2em] text-[#f0cf85] bg-[#0c1018]/75 border border-[rgba(207,166,84,0.5)] px-2.5 py-1 rounded-full backdrop-blur-sm">北境鐵壁領</span>
         <div class="flex items-center gap-1.5">
           <button id="cover-audio-btn" onclick="event.stopPropagation(); SoundEngine.playTitleBGM();" class="text-[11px] font-bold text-[#fde047] bg-[#0c1018]/80 border border-[rgba(240,207,133,0.55)] px-2.5 py-1 rounded-full backdrop-blur-sm hover:bg-[#2a2315]">🔊 開場配樂</button>
-          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.8</span>
+          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.9</span>
         </div>
       </div>
 
@@ -563,7 +563,7 @@
               <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 探索中</span>
             </div>
           </div>
-          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.8</span>
+          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.9</span>
         </div>
       </header>
 
@@ -2184,45 +2184,57 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
         hidden: true,
         name: "屋宇署阿標",
         archetype: "屋宇署阿標・樓宇安全巡察員",
-        shortTag: "全裝備・平衡",
+        shortTag: "運氣・全裝備",
         icon: "🏗️",
         portrait: ART.bd_inspector,
         initStats: { str: 6, int: 6, agi: 6, vit: 6, luk: 6 },
         baseHp: 220, baseAtk: 38, baseDef: 44, baseAgi: 24,
-        mechanicTitle: "均衡巡察・全裝通配",
-        mechanicDesc: "五維均衡發展，不拘泥任何專職流派——可自由穿戴全職業的武器與防具（只需符合等級與能力值），惟不可學習各職業專屬技能書；深入地下城時亦會觸發專屬建築安全巡察考驗。",
+        mechanicTitle: "天命巡察・運氣至上",
+        mechanicDesc: "五維均衡、全職業武器防具通配（只需符合等級與能力值），惟不可學習各職業專屬技能書。三本巡察本職戰技一路進階至傳說神話級，極度仰賴【運氣 LUK】觸發高倍隨機爆發、連環抽查與天降奇蹟！",
         books: [
           {
             slotTitle: "《實地勘察》",
-            theme: "均衡基礎戰技",
+            theme: "運氣抽驗・隨機爆發書",
             nodes: {
-              t1:  { id: "bd1_t1",  tier: "T1",  name: "勘察叩擊", reqLv: 10, reqStats: {}, desc: "以安全錘穩健叩擊目標弱點，造成 ATK×1.45 物理傷害。" },
-              t2a: { id: "bd1_t2a", tier: "T2A", name: "結構測震", reqLv: 11, reqStats: { str: 8 }, desc: "穩健重擊造成 ATK×1.75 傷害，並附加【破甲】2 回合。", parent: "t1", exclusive: "t2b" },
-              t3a: { id: "bd1_t3a", tier: "T3A", name: "精準鑿驗", reqLv: 14, reqStats: { str: 11, agi: 9 }, desc: "精準叩擊承重節點造成 ATK×2.15 傷害並附加【破甲】2 回合。", parent: "t2a" },
-              t2b: { id: "bd1_t2b", tier: "T2B", name: "隱患標記", reqLv: 11, reqStats: { agi: 8 }, desc: "靈活勘驗造成 ATK×1.65 傷害（暴擊率 +22%），附加【緩速】2 回合。", parent: "t1", exclusive: "t2a" },
-              t3b: { id: "bd1_t3b", tier: "T3B", name: "全面檢核", reqLv: 14, reqStats: { agi: 11, luk: 9 }, desc: "全面掃描目標弱點造成 ATK×2.05 傷害（暴擊率 +30%）並回復 18 MP。", parent: "t2b" }
+              t1:  { id: "bd1_t1",  tier: "T1",  name: "安全錘抽驗", reqLv: 10, reqStats: {}, desc: "以安全錘隨機叩擊構件，造成 ATK×(1.15–1.85) + LUK×1.2 傷害，運氣越高越易擲出高倍！" },
+              t2a: { id: "bd1_t2a", tier: "T2A", name: "強制驗窗抽檢", reqLv: 13, reqStats: { luk: 10 }, desc: "【連擊線】隨機發動 1–2 次抽檢叩擊（每次 ATK×1.10 + LUK×1.5），高 LUK 易觸發連擊並附【破甲】。", parent: "t1", exclusive: "t2b" },
+              t3a: { id: "bd1_t3a", tier: "T3A", name: "強制驗樓覆核", reqLv: 20, reqStats: { luk: 17 }, desc: "【連擊線】隨機發動 2–3 次覆核重擊（每次 ATK×1.15 + LUK×2.0），高 LUK 易觸發 3 連擊與【破甲】！", parent: "t2a" },
+              t4a: { id: "bd1_t4a", tier: "T4A", name: "小型工程全檢", reqLv: 28, reqStats: { luk: 25 }, desc: "【史詩連擊】隨機觸發 2–4 次 I/II/III 級連環抽驗（每次 ATK×1.25 + LUK×2.6），大吉額外回 18 MP！", parent: "t3a" },
+              t5a: { id: "bd1_t5a", tier: "T5",  name: "神話・全港大巡查連擊", reqLv: 36, reqStats: { luk: 34 }, desc: "【神話絕技】天命連抽 3–6 次巡查重擊（每次 ATK×1.35 + LUK×3.4），每擊獨立暴擊並附【破甲】【緩速】！", parent: "t4a" },
+              t2b: { id: "bd1_t2b", tier: "T2B", name: "滲水色水測試", reqLv: 13, reqStats: { luk: 10 }, desc: "【豪賭線】隨機倍率打擊 ATK×(1.20–2.30) + LUK×1.8（暴擊率 +25%），有機率附加【緩速】。", parent: "t1", exclusive: "t2a" },
+              t3b: { id: "bd1_t3b", tier: "T3B", name: "紅外線熱像勘察", reqLv: 20, reqStats: { luk: 17 }, desc: "【豪賭線】隨機倍率 ATK×(1.30–2.90) + LUK×2.5（暴擊率 +35%），擲出大吉無視 45% 防禦！", parent: "t2b" },
+              t4b: { id: "bd1_t4b", tier: "T4B", name: "招牌結構急檢", reqLv: 28, reqStats: { luk: 25 }, desc: "【史詩豪賭】隨機倍率 ATK×(1.50–3.80) + LUK×3.5（暴擊率 +45%），大吉強制必暴並獲 +60G 津貼！", parent: "t3b" },
+              t5b: { id: "bd1_t5b", tier: "T5",  name: "神話・一錘定音奇蹟驗收", reqLv: 36, reqStats: { luk: 34 }, desc: "【神話絕技】純靠天命擲出 1.6×–5.2× 狂暴倍率（+ LUK×4.8），觸發【天選大吉】必暴轉 2.2× 真實傷害！", parent: "t4b" }
             }
           },
           {
-            slotTitle: "《結構加固》",
-            theme: "均衡防禦整備",
+            slotTitle: "《樓宇守護》",
+            theme: "運氣避險・奇蹟支援書",
             nodes: {
-              t1:  { id: "bd2_t1",  tier: "T1",  name: "臨時支撐", reqLv: 10, reqStats: {}, desc: "架設臨時支撐護盾（DEF×1.55），並回復自身 15% 最大生命。" },
-              t2a: { id: "bd2_t2a", tier: "T2A", name: "護欄圍封", reqLv: 11, reqStats: { vit: 8 }, desc: "獲得 DEF×1.95 護盾、回復 20% HP，本回合受擊減傷 20%。", parent: "t1", exclusive: "t2b" },
-              t3a: { id: "bd2_t3a", tier: "T3A", name: "鋼架加固", reqLv: 14, reqStats: { vit: 11, str: 9 }, desc: "構築 DEF×2.35 堅實護盾、回復全隊 18% HP 並減傷 25%（1 回合）。", parent: "t2a" },
-              t2b: { id: "bd2_t2b", tier: "T2B", name: "圖則整備", reqLv: 11, reqStats: { int: 8 }, desc: "獲得 DEF×1.70 護盾、回復 18% HP 與 26 MP。", parent: "t1", exclusive: "t2a" },
-              t3b: { id: "bd2_t3b", tier: "T3B", name: "安全認證", reqLv: 14, reqStats: { int: 11, vit: 9 }, desc: "獲得 DEF×2.05 護盾、回復全隊 20% HP 與 34 MP。", parent: "t2b" }
+              t1:  { id: "bd2_t1",  tier: "T1",  name: "臨時圍封支撐", reqLv: 10, reqStats: {}, desc: "構築 DEF×1.40 + LUK×2.2 護盾並回復 15% HP，依 LUK 有機率觸發雙倍護盾！" },
+              t2a: { id: "bd2_t2a", tier: "T2A", name: "防煙門常關護壁", reqLv: 14, reqStats: { luk: 11 }, desc: "【避險線】獲 DEF×1.70 + LUK×3.0 護盾、回 20% HP，依 LUK 獲得 25%–55% 本回合幸運閃避！", parent: "t1", exclusive: "t2b" },
+              t3a: { id: "bd2_t3a", tier: "T3A", name: "合格棚架防護網", reqLv: 21, reqStats: { luk: 18 }, desc: "【避險線】獲 DEF×2.10 + LUK×4.2 護盾、減傷 25% 與 35%–70% 閃避，大吉時全隊回血 25%！", parent: "t2a" },
+              t4a: { id: "bd2_t4a", tier: "T4A", name: "結構安全合格證", reqLv: 29, reqStats: { luk: 26 }, desc: "【史詩避險】獲 DEF×2.60 + LUK×5.8 巨盾、減傷 35% 與 45%–85% 閃避，大吉全隊回 35% HP 及 30 MP！", parent: "t3a" },
+              t5a: { id: "bd2_t5a", tier: "T5",  name: "神話・全城零意外金鐘罩", reqLv: 37, reqStats: { luk: 35 }, desc: "【神話守護】獲 DEF×3.20 + LUK×7.5 傳說巨盾、全隊回 35% HP、減傷 45% 與 60%–95% 閃避，大吉復活倒地英靈！", parent: "t4a" },
+              t2b: { id: "bd2_t2b", tier: "T2B", name: "入伙紙核發整備", reqLv: 14, reqStats: { luk: 11 }, desc: "【鴻運線】獲 DEF×1.50 + LUK×2.8 護盾、回 18% HP 與 25 MP，運氣觸發額外 +40G 津貼！", parent: "t1", exclusive: "t2a" },
+              t3b: { id: "bd2_t3b", tier: "T3B", name: "樓宇安全貸款支援", reqLv: 21, reqStats: { luk: 18 }, desc: "【鴻運線】獲 DEF×1.80 + LUK×3.8 護盾、全隊回 22% HP 與 32 MP，依 LUK 隨機獲 +50–120G 並減傷 20%！", parent: "t2b" },
+              t4b: { id: "bd2_t4b", tier: "T4B", name: "斜坡去水疏通術", reqLv: 29, reqStats: { luk: 26 }, desc: "【史詩鴻運】獲 DEF×2.20 + LUK×5.2 護盾、全隊回 28% HP 與 40 MP，高 LUK 有機率直接重置全技能冷卻！", parent: "t3b" },
+              t5b: { id: "bd2_t5b", tier: "T5",  name: "神話・屋宇署緊急專項撥款", reqLv: 37, reqStats: { luk: 35 }, desc: "【神話鴻運】獲 DEF×2.80 + LUK×6.8 巨盾、全隊回 40% HP 與 55 MP、+150G，大吉重置全部冷卻並賜予下擊必暴！", parent: "t4b" }
             }
           },
           {
             slotTitle: "《法定指令》",
-            theme: "均衡奧義打擊",
+            theme: "天命輪盤・終極執法書",
             nodes: {
-              t1:  { id: "bd3_t1",  tier: "T1",  name: "清拆指令", reqLv: 10, reqStats: {}, ultimate: true, desc: "【奧義】宣讀法定指令全力一擊，造成 (ATK+DEF)×1.45 均衡傷害。" },
-              t2a: { id: "bd3_t2a", tier: "T2A", name: "強制修葺", reqLv: 12, reqStats: { str: 9, vit: 9 }, ultimate: true, desc: "【奧義】造成 (ATK+DEF)×1.75 傷害，並獲得 DEF×1.2 護盾。", parent: "t1", exclusive: "t2b" },
-              t3a: { id: "bd3_t3a", tier: "T3A", name: "全面合規", reqLv: 15, reqStats: { str: 12, vit: 12 }, ultimate: true, desc: "【奧義】造成 (ATK+DEF)×2.10 傷害、附加【破甲】2 回合併獲 DEF×1.4 護盾。", parent: "t2a" },
-              t2b: { id: "bd3_t2b", tier: "T2B", name: "即時封閉", reqLv: 12, reqStats: { int: 9, luk: 9 }, ultimate: true, desc: "【奧義】造成 ATK×2.30 無視部分防禦的均衡打擊，並回復 15% 全隊 HP。", parent: "t1", exclusive: "t2a" },
-              t3b: { id: "bd3_t3b", tier: "T3B", name: "終極巡察令", reqLv: 15, reqStats: { int: 12, luk: 12 }, ultimate: true, desc: "【奧義】造成 (ATK+DEF)×1.95 真實傷害並回復全隊 22% HP 與 25 MP！", parent: "t2b" }
+              t1:  { id: "bd3_t1",  tier: "T1",  name: "清拆令宣讀", reqLv: 10, reqStats: {}, ultimate: true, desc: "【奧義】擲出運氣判定！造成 (ATK+DEF)×(1.10–2.00) + LUK×3.0 傷害。" },
+              t2a: { id: "bd3_t2a", tier: "T2A", name: "法定修葺令", reqLv: 15, reqStats: { luk: 12 }, ultimate: true, desc: "【奧義・雷霆】造成 (ATK+DEF)×(1.30–2.50) + LUK×4.5 傷害，大吉附加【破甲】並獲 DEF×1.4 護盾！", parent: "t1", exclusive: "t2b" },
+              t3a: { id: "bd3_t3a", tier: "T3A", name: "緊急封閉令", reqLv: 23, reqStats: { luk: 20 }, ultimate: true, desc: "【奧義・雷霆】隨機倍率 (1.50–3.40)×(ATK+DEF) + LUK×6.5，大吉無視 60% 防禦並附【破甲】【緩速】！", parent: "t2a" },
+              t4a: { id: "bd3_t4a", tier: "T4A", name: "釘契執法大制裁", reqLv: 31, reqStats: { luk: 28 }, ultimate: true, desc: "【史詩奧義】隨機倍率 (1.80–4.40)×(ATK+DEF) + LUK×9.0，高 LUK 易中「釘契特等獎」轉為 100% 真實傷害！", parent: "t3a" },
+              t5a: { id: "bd3_t5a", tier: "T5",  name: "神話・第123章終極清拆審判", reqLv: 38, reqStats: { luk: 36 }, ultimate: true, desc: "【神話奧義】終極天命豪賭！擲出 2.2×–6.5× 毀滅倍率（+ LUK×14），觸發【天命大滿貫】全額真傷並補滿護盾！", parent: "t4a" },
+              t2b: { id: "bd3_t2b", tier: "T2B", name: "即場檢控抽獎", reqLv: 15, reqStats: { luk: 12 }, ultimate: true, desc: "【奧義・大獎】造成 ATK×(1.50–2.80) + LUK×5.0 傷害，並隨機抽出 1–2 項幸運大禮（回血／金幣／護盾）！", parent: "t1", exclusive: "t2a" },
+              t3b: { id: "bd3_t3b", tier: "T3B", name: "聯合辦事處大行動", reqLv: 23, reqStats: { luk: 20 }, ultimate: true, desc: "【奧義・大獎】造成 (ATK+DEF)×(1.50–3.20) + LUK×7.0 傷害，隨機觸發 2 項天降奇蹟（全隊回血／+100G／破甲／回魔）！", parent: "t2b" },
+              t4b: { id: "bd3_t4b", tier: "T4B", name: "全港驗樓黃金特赦", reqLv: 31, reqStats: { luk: 28 }, ultimate: true, desc: "【史詩奧義】造成 (ATK+DEF)×(1.90–4.00) + LUK×10.5 真實傷害，依 LUK 連抽 2–3 項超級大獎！", parent: "t3b" },
+              t5b: { id: "bd3_t5b", tier: "T5",  name: "神話・建築事務監督天命大滿貫", reqLv: 38, reqStats: { luk: 36 }, ultimate: true, desc: "【神話奧義】運氣之王終極大輪盤！造成 (ATK+DEF)×(2.40–5.80) + LUK×16 真實傷害，高 LUK 觸發【四喜臨門】全隊大補＋巨盾＋250G＋50 MP！", parent: "t4b" }
             }
           }
         ]
@@ -5288,7 +5300,7 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
         if (!cp.equippedNodes) cp.equippedNodes = { 0: "t1", 1: "t1", 2: "t1" };
         eq = cp.equippedNodes[bookIdx];
         if (!eq || !unlocked.includes(eq)) {
-          const order = ["t3a", "t3b", "t2a", "t2b", "t1"];
+          const order = ["t5a", "t5b", "t4a", "t4b", "t3a", "t3b", "t2a", "t2b", "t1"];
           eq = order.find(k => unlocked.includes(k)) || "t1";
           cp.equippedNodes[bookIdx] = eq;
         }
@@ -7187,81 +7199,232 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
           pushBattleLog(`⚡ 《${sk.name}》爆發！轟出 ${dmg} 傷害！`);
         }
 
-        // ==== BALANCED INSPECTOR SKILLS ====
+        // ==== LUK-DRIVEN INSPECTOR T1-T5 SKILLS ====
         else if (id.startsWith("bd1_")) {
-          const multMap = { bd1_t1: 1.45, bd1_t2a: 1.75, bd1_t3a: 2.15, bd1_t2b: 1.65, bd1_t3b: 2.05 };
-          const bonusCrit = id === "bd1_t3b" ? 30 : (id === "bd1_t2b" ? 22 : 0);
-          const crit = rollCrit(bonusCrit) ? 1.55 : 1.0;
-          const dmg = dmgMit(dStats.atk * (multMap[id] || 1.45) * dStats.skillMult * crit);
-          en.hp = Math.max(0, en.hp - dmg);
-          if (id === "bd1_t2a" || id === "bd1_t3a") en.debuffs["破甲"] = 2;
-          if (id === "bd1_t2b") en.debuffs["緩速"] = 2;
-          if (id === "bd1_t3b") {
-            state.mp = Math.min(dStats.maxMp, state.mp + 18);
-            spawnFloatText("💧 +18 MP", "hero", "shield");
+          const luk = (getCP().stats && getCP().stats.luk) || 6;
+          const luckBias = Math.max(0.32, 1 - luk * 0.014);
+          const luckRoll = () => Math.min(1, Math.pow(Math.random(), luckBias));
+          const jackpotChance = Math.min(0.88, 0.16 + luk * 0.015);
+          const forceCrit = !!cb.bdGuaranteedCrit;
+          if (forceCrit) cb.bdGuaranteedCrit = false;
+
+          if (id === "bd1_t2a" || id === "bd1_t3a" || id === "bd1_t4a" || id === "bd1_t5a") {
+            const cfg = {
+              bd1_t2a: { minH: 1, maxH: 2, mult: 1.10, lukK: 1.5 },
+              bd1_t3a: { minH: 2, maxH: 3, mult: 1.15, lukK: 2.0 },
+              bd1_t4a: { minH: 2, maxH: 4, mult: 1.25, lukK: 2.6 },
+              bd1_t5a: { minH: 3, maxH: 6, mult: 1.35, lukK: 3.4 }
+            }[id];
+            const hits = cfg.minH + Math.floor(luckRoll() * (cfg.maxH - cfg.minH + 0.999));
+            let totalDmg = 0;
+            let critCnt = 0;
+            for (let h = 0; h < hits; h++) {
+              const isCr = forceCrit || rollCrit(Math.min(35, luk * 0.6));
+              if (isCr) critCnt++;
+              totalDmg += dmgMit((dStats.atk * cfg.mult + luk * cfg.lukK) * dStats.skillMult * (isCr ? 1.55 : 1.0));
+            }
+            en.hp = Math.max(0, en.hp - totalDmg);
+            const isMaxHit = hits === cfg.maxH;
+            if (isMaxHit || Math.random() < jackpotChance) en.debuffs["破甲"] = 2;
+            if (id === "bd1_t5a") en.debuffs["緩速"] = 2;
+            if (id === "bd1_t4a" && isMaxHit) {
+              state.mp = Math.min(dStats.maxMp, state.mp + 18);
+              spawnFloatText("💧 +18 MP", "hero", "shield");
+            }
+            if (id === "bd1_t5a") showCutIn(`🎰 《${sk.name}》`, `天命連抽 ${hits} 連擊！總傷 ${totalDmg}！`, cls.portrait);
+            animEl("hero-combat-portrait", "hero-lunge");
+            animEl("enemy-art", "enemy-hit");
+            playSkillFX("slash");
+            spawnFloatText(`🎰 ${hits}連 -${totalDmg}`, "enemy", (critCnt > 0 || isMaxHit) ? "crit" : "dmg");
+            pushBattleLog(`🏗️ 《${sk.name}》運氣連抽 ${hits} 擊（暴擊 ${critCnt} 次）造成 ${totalDmg} 傷害${isMaxHit ? "【🎰 大吉滿貫！】" : ""}！`);
+          } else {
+            const cfg = {
+              bd1_t1:  { lo: 1.15, hi: 1.85, lukK: 1.2, crBonus: 8 },
+              bd1_t2b: { lo: 1.20, hi: 2.30, lukK: 1.8, crBonus: 25 },
+              bd1_t3b: { lo: 1.30, hi: 2.90, lukK: 2.5, crBonus: 35 },
+              bd1_t4b: { lo: 1.50, hi: 3.80, lukK: 3.5, crBonus: 45 },
+              bd1_t5b: { lo: 1.60, hi: 5.20, lukK: 4.8, crBonus: 55 }
+            }[id] || { lo: 1.15, hi: 1.85, lukK: 1.2, crBonus: 8 };
+            const r = luckRoll();
+            const mult = Number((cfg.lo + r * (cfg.hi - cfg.lo)).toFixed(2));
+            const isJackpot = r >= 0.72 || Math.random() < jackpotChance * 0.65;
+            const isCr = forceCrit || (isJackpot && (id === "bd1_t4b" || id === "bd1_t5b")) || rollCrit(cfg.crBonus);
+            const rawBase = (dStats.atk * mult + luk * cfg.lukK) * dStats.skillMult;
+            let dmg = 0;
+            if (id === "bd1_t5b" && isJackpot) {
+              dmg = Math.round(rawBase * 2.2); // True damage jackpot!
+            } else if (id === "bd1_t3b" && isJackpot) {
+              dmg = dmgMit(rawBase * (isCr ? 1.6 : 1.0), 0.45);
+            } else {
+              dmg = dmgMit(rawBase * (isCr ? 1.6 : 1.0));
+            }
+            en.hp = Math.max(0, en.hp - dmg);
+            if (id === "bd1_t2b" && isJackpot) en.debuffs["緩速"] = 2;
+            if (id === "bd1_t4b" && isJackpot) {
+              state.gold += 60;
+              spawnFloatText("🪙 +60G", "hero", "heal");
+            }
+            if (id === "bd1_t5b") showCutIn(`🎰 《${sk.name}》`, `${isJackpot ? "【天選大吉真傷】" : `擲出 ${mult}× 倍率！`}造成 ${dmg} 傷害！`, cls.portrait);
+            animEl("hero-combat-portrait", "hero-lunge");
+            animEl("enemy-art", "enemy-hit");
+            playSkillFX("slash");
+            spawnFloatText(`${isJackpot ? "🎰大吉" : "🔨"} -${dmg}`, "enemy", (isCr || isJackpot) ? "crit" : "dmg");
+            pushBattleLog(`🏗️ 《${sk.name}》擲出 ${mult}× 倍率${isJackpot ? "【🎰 大吉！】" : ""}造成 ${dmg} 傷害${isCr ? "（暴擊！）" : ""}！`);
           }
-          animEl("hero-combat-portrait", "hero-lunge");
-          animEl("enemy-art", "enemy-hit");
-          playSkillFX("slash");
-          spawnFloatText(`🔨 -${dmg}`, "enemy", crit > 1 ? "crit" : "dmg");
-          pushBattleLog(`🏗️ 《${sk.name}》精準叩擊造成 ${dmg} 傷害${crit > 1 ? "（暴擊！）" : ""}！`);
         } else if (id.startsWith("bd2_")) {
-          const shMap = { bd2_t1: 1.55, bd2_t2a: 1.95, bd2_t3a: 2.35, bd2_t2b: 1.70, bd2_t3b: 2.05 };
-          const gain = Math.round(dStats.def * (shMap[id] || 1.55) * dStats.skillMult);
+          const luk = (getCP().stats && getCP().stats.luk) || 6;
+          const jackpotChance = Math.min(0.88, 0.16 + luk * 0.015);
+          const isJackpot = Math.random() < jackpotChance;
+          const cfg = {
+            bd2_t1:  { defM: 1.40, lukK: 2.2, hpPct: 0.15, team: false },
+            bd2_t2a: { defM: 1.70, lukK: 3.0, hpPct: 0.20, team: false, evLo: 25, evHi: 55 },
+            bd2_t3a: { defM: 2.10, lukK: 4.2, hpPct: 0.25, team: true,  evLo: 35, evHi: 70, ward: 0.25 },
+            bd2_t4a: { defM: 2.60, lukK: 5.8, hpPct: 0.35, team: true,  evLo: 45, evHi: 85, ward: 0.35, mp: 30 },
+            bd2_t5a: { defM: 3.20, lukK: 7.5, hpPct: 0.35, team: true,  evLo: 60, evHi: 95, ward: 0.45, revive: true },
+            bd2_t2b: { defM: 1.50, lukK: 2.8, hpPct: 0.18, team: false, mp: 25, gold: 40 },
+            bd2_t3b: { defM: 1.80, lukK: 3.8, hpPct: 0.22, team: true,  mp: 32, goldLo: 50, goldHi: 120, ward: 0.20 },
+            bd2_t4b: { defM: 2.20, lukK: 5.2, hpPct: 0.28, team: true,  mp: 40, resetCd: true },
+            bd2_t5b: { defM: 2.80, lukK: 6.8, hpPct: 0.40, team: true,  mp: 55, gold: 150, resetCd: true, grantCrit: true }
+          }[id] || { defM: 1.40, lukK: 2.2, hpPct: 0.15, team: false };
+
+          let gain = Math.round((dStats.def * cfg.defM + luk * cfg.lukK) * dStats.skillMult);
+          if (id === "bd2_t1" && isJackpot) gain *= 2;
           cb.shield += gain;
-          const healPct = (id === "bd2_t2a" || id === "bd2_t3b") ? 0.20 : ((id === "bd2_t3a" || id === "bd2_t2b") ? 0.18 : 0.15);
-          const hAmt = Math.round(dStats.maxHp * healPct);
+
+          const doTeamHeal = cfg.team && (id !== "bd2_t3a" && id !== "bd2_t4a" ? true : isJackpot);
+          const hAmt = Math.round(dStats.maxHp * cfg.hpPct);
           state.hp = Math.min(dStats.maxHp, state.hp + hAmt);
-          if (id === "bd2_t3a" || id === "bd2_t3b") {
+          if (doTeamHeal) {
             (state.mercs || []).forEach(m => {
-              if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * healPct));
+              if (cfg.revive && isJackpot && m.hp <= 0) m.hp = Math.round(m.maxHp * 0.65);
+              else if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * cfg.hpPct));
             });
           }
-          if (id === "bd2_t2a") { cb.wardPct = 0.20; cb.wardTurns = 1; }
-          if (id === "bd2_t3a") { cb.wardPct = 0.25; cb.wardTurns = 1; }
-          if (id === "bd2_t2b" || id === "bd2_t3b") {
-            const mpGain = id === "bd2_t3b" ? 34 : 26;
-            state.mp = Math.min(dStats.maxMp, state.mp + mpGain);
-            spawnFloatText(`💧 +${mpGain} MP`, "hero", "shield");
+          if (cfg.ward) { cb.wardPct = Math.max(cb.wardPct || 0, cfg.ward); cb.wardTurns = Math.max(cb.wardTurns || 0, 1); }
+          const extraNotes = [];
+          if (cfg.evLo) {
+            const ev = Math.min(cfg.evHi, Math.round(cfg.evLo + (cfg.evHi - cfg.evLo) * Math.min(1, luk / 42)));
+            cb.evadeChance = Math.max(cb.evadeChance || 0, ev);
+            extraNotes.push(`幸運閃避 ${ev}%`);
           }
+          if (cfg.mp && (id !== "bd2_t4a" || isJackpot)) {
+            state.mp = Math.min(dStats.maxMp, state.mp + cfg.mp);
+            spawnFloatText(`💧 +${cfg.mp} MP`, "hero", "shield");
+            extraNotes.push(`+${cfg.mp} MP`);
+          }
+          if (cfg.gold && (id === "bd2_t5b" || isJackpot)) {
+            state.gold += cfg.gold;
+            spawnFloatText(`🪙 +${cfg.gold}G`, "hero", "heal");
+            extraNotes.push(`+${cfg.gold}G`);
+          } else if (cfg.goldLo) {
+            const gWin = cfg.goldLo + Math.round((cfg.goldHi - cfg.goldLo) * Math.min(1, Math.random() * 0.6 + luk / 60));
+            state.gold += gWin;
+            spawnFloatText(`🪙 +${gWin}G`, "hero", "heal");
+            extraNotes.push(`+${gWin}G`);
+          }
+          if (cfg.resetCd && isJackpot) {
+            cb.cooldowns = [0, 0, 0];
+            extraNotes.push("🎰全冷卻重置");
+          }
+          if (cfg.grantCrit && isJackpot) {
+            cb.bdGuaranteedCrit = true;
+            extraNotes.push("下擊必暴");
+          }
+          if (cfg.revive && isJackpot) extraNotes.push("🎰英靈復甦");
+          if (id === "bd2_t5a" || id === "bd2_t5b") showCutIn(`🎰 《${sk.name}》`, `巨盾 +${gain}${isJackpot ? "・【天命大吉】觸發！" : ""}`, cls.portrait);
           animEl("hero-combat-portrait", "hero-aura", 500);
           spawnFloatText(`🛡️ +${gain}`, "hero", "shield");
           spawnFloatText(`+${hAmt} HP`, "hero", "heal");
-          pushBattleLog(`🛡️ 《${sk.name}》構築 ${gain} 護盾並回復 ${hAmt} HP！`);
+          pushBattleLog(`🛡️ 《${sk.name}》構築 ${gain} 護盾、回復 ${hAmt} HP${extraNotes.length ? `（${extraNotes.join("・")}）` : ""}${isJackpot ? "【🎰 大吉！】" : ""}！`);
         } else if (id.startsWith("bd3_")) {
+          const luk = (getCP().stats && getCP().stats.luk) || 6;
+          const luckBias = Math.max(0.30, 1 - luk * 0.015);
+          const luckRoll = () => Math.min(1, Math.pow(Math.random(), luckBias));
+          const jackpotChance = Math.min(0.90, 0.18 + luk * 0.015);
+          const forceCrit = !!cb.bdGuaranteedCrit;
+          if (forceCrit) cb.bdGuaranteedCrit = false;
+
+          const cfg = {
+            bd3_t1:  { lo: 1.10, hi: 2.00, lukK: 3.0,  useSum: true },
+            bd3_t2a: { lo: 1.30, hi: 2.50, lukK: 4.5,  useSum: true, shM: 1.4, breakDef: true },
+            bd3_t3a: { lo: 1.50, hi: 3.40, lukK: 6.5,  useSum: true, pen: 0.60, breakDef: true, slow: true },
+            bd3_t4a: { lo: 1.80, hi: 4.40, lukK: 9.0,  useSum: true, trueOnJackpot: true },
+            bd3_t5a: { lo: 2.20, hi: 6.50, lukK: 14.0, useSum: true, trueOnJackpot: true, fullShield: true },
+            bd3_t2b: { lo: 1.50, hi: 2.80, lukK: 5.0,  useSum: false, prizes: 1, prizeTier: 1 },
+            bd3_t3b: { lo: 1.50, hi: 3.20, lukK: 7.0,  useSum: true,  prizes: 2, prizeTier: 2 },
+            bd3_t4b: { lo: 1.90, hi: 4.00, lukK: 10.5, useSum: true,  alwaysTrue: true, prizes: 2, prizeTier: 3 },
+            bd3_t5b: { lo: 2.40, hi: 5.80, lukK: 16.0, useSum: true,  alwaysTrue: true, prizes: 4, prizeTier: 4 }
+          }[id] || { lo: 1.10, hi: 2.00, lukK: 3.0, useSum: true };
+
+          const r = luckRoll();
+          const mult = Number((cfg.lo + r * (cfg.hi - cfg.lo)).toFixed(2));
+          const isJackpot = r >= 0.70 || Math.random() < jackpotChance * 0.7;
+          const isCr = forceCrit || rollCrit(Math.min(45, 10 + luk * 0.8));
+          const baseStat = cfg.useSum ? (dStats.atk + dStats.def) : dStats.atk;
+          const rawVal = (baseStat * mult + luk * cfg.lukK) * dStats.skillMult * (isCr ? 1.45 : 1.0);
           let dmg = 0;
-          if (id === "bd3_t3b") {
-            dmg = Math.round((dStats.atk + dStats.def) * 1.95 * dStats.skillMult); // True damage
-          } else if (id === "bd3_t2b") {
-            dmg = Math.round(dmgMit(dStats.atk * 1.55 * dStats.skillMult) + dStats.atk * 0.75 * dStats.skillMult);
+          if (cfg.alwaysTrue || (cfg.trueOnJackpot && isJackpot)) {
+            dmg = Math.round(rawVal);
+          } else if (cfg.pen && isJackpot) {
+            dmg = dmgMit(rawVal, cfg.pen);
           } else {
-            const m = id === "bd3_t3a" ? 2.10 : (id === "bd3_t2a" ? 1.75 : 1.45);
-            dmg = dmgMit((dStats.atk + dStats.def) * m * dStats.skillMult);
+            dmg = dmgMit(rawVal);
           }
           en.hp = Math.max(0, en.hp - dmg);
-          if (id === "bd3_t2a" || id === "bd3_t3a") {
-            const shAdd = Math.round(dStats.def * (id === "bd3_t3a" ? 1.4 : 1.2) * dStats.skillMult);
+
+          const bonusLogs = [];
+          if (cfg.breakDef && isJackpot) { en.debuffs["破甲"] = 2; bonusLogs.push("破甲"); }
+          if (cfg.slow && isJackpot) { en.debuffs["緩速"] = 2; bonusLogs.push("緩速"); }
+          if (cfg.shM && isJackpot) {
+            const shAdd = Math.round(dStats.def * cfg.shM * dStats.skillMult);
             cb.shield += shAdd;
             spawnFloatText(`🛡️ +${shAdd}`, "hero", "shield");
+            bonusLogs.push(`護盾+${shAdd}`);
           }
-          if (id === "bd3_t3a") en.debuffs["破甲"] = 2;
-          if (id === "bd3_t2b" || id === "bd3_t3b") {
-            const hpPct = id === "bd3_t3b" ? 0.22 : 0.15;
-            const hAmt = Math.round(dStats.maxHp * hpPct);
-            state.hp = Math.min(dStats.maxHp, state.hp + hAmt);
-            (state.mercs || []).forEach(m => {
-              if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * hpPct));
+          if (cfg.fullShield && isJackpot) {
+            const shAdd = Math.round(dStats.def * 2.8 * dStats.skillMult);
+            cb.shield += shAdd;
+            spawnFloatText(`🛡️ +${shAdd}`, "hero", "shield");
+            bonusLogs.push(`天命巨盾+${shAdd}`);
+          }
+          if (cfg.prizes) {
+            const drawCnt = cfg.prizeTier === 4 ? (isJackpot ? 4 : 3) : (cfg.prizes + (isJackpot ? 1 : 0));
+            const allPrizes = ["heal", "gold", "shield", "mp"];
+            const picked = drawCnt >= 4 ? allPrizes : allPrizes.sort(() => Math.random() - 0.5).slice(0, Math.min(4, drawCnt));
+            picked.forEach(pk => {
+              if (pk === "heal") {
+                const pct = [0, 0.18, 0.25, 0.35, 0.45][cfg.prizeTier] || 0.2;
+                const ha = Math.round(dStats.maxHp * pct);
+                state.hp = Math.min(dStats.maxHp, state.hp + ha);
+                (state.mercs || []).forEach(m => { if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + Math.round(m.maxHp * pct)); });
+                spawnFloatText(`+${ha} HP`, "hero", "heal");
+                bonusLogs.push(`全隊回血+${ha}`);
+              } else if (pk === "gold") {
+                const g = [0, 60, 100, 180, 250][cfg.prizeTier] || 60;
+                state.gold += g;
+                spawnFloatText(`🪙 +${g}G`, "hero", "heal");
+                bonusLogs.push(`+${g}G`);
+              } else if (pk === "shield") {
+                const sh = Math.round(dStats.def * ([0, 1.2, 1.6, 2.2, 2.8][cfg.prizeTier] || 1.4));
+                cb.shield += sh;
+                spawnFloatText(`🛡️ +${sh}`, "hero", "shield");
+                bonusLogs.push(`護盾+${sh}`);
+              } else if (pk === "mp") {
+                const mpAdd = [0, 22, 35, 45, 50][cfg.prizeTier] || 25;
+                state.mp = Math.min(dStats.maxMp, state.mp + mpAdd);
+                spawnFloatText(`💧 +${mpAdd} MP`, "hero", "shield");
+                bonusLogs.push(`+${mpAdd}MP`);
+              }
             });
-            if (id === "bd3_t3b") state.mp = Math.min(dStats.maxMp, state.mp + 25);
-            spawnFloatText(`+${hAmt} HP`, "hero", "heal");
           }
-          showCutIn(`《${sk.name}》`, `法定指令全力執行！造成 ${dmg} 傷害！`, cls.portrait);
+
+          showCutIn(`🎰 《${sk.name}》`, `擲出 ${mult}×${isJackpot ? "【天命大吉】" : ""}！轟出 ${dmg} 傷害！`, cls.portrait);
           animEl("hero-combat-portrait", "hero-lunge");
           animEl("enemy-art", "enemy-hit");
           animEl("visual-stage", "heavy-shake", 460);
           playSkillFX("slash");
-          spawnFloatText(`💥 -${dmg}!`, "enemy", "crit");
-          pushBattleLog(`🏗️ 《${sk.name}》執行！對目標轟出 ${dmg} 傷害！`);
+          spawnFloatText(`🎰 -${dmg}!`, "enemy", "crit");
+          pushBattleLog(`🏗️ 《${sk.name}》運氣輪盤擲出 ${mult}×${isJackpot ? "【🎰 天命大吉！】" : ""}轟出 ${dmg} 傷害${bonusLogs.length ? `（大獎：${bonusLogs.join("・")}）` : ""}！`);
         }
 
         // ==== 6 RARE / GAME-BUG-STYLE SKILL BOOKS ====
