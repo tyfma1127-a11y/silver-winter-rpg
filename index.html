@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.3</title>
+  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.4</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0f14'/%3E%3Cpath d='M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z' fill='%231b222e' stroke='%23cfa654' stroke-width='4'/%3E%3Cpath d='M32 16 V48 M22 28 H42' stroke='%23f0cf85' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -487,7 +487,7 @@
         <span class="text-[11px] font-bold tracking-[0.2em] text-[#f0cf85] bg-[#0c1018]/75 border border-[rgba(207,166,84,0.5)] px-2.5 py-1 rounded-full backdrop-blur-sm">北境鐵壁領</span>
         <div class="flex items-center gap-1.5">
           <button id="cover-audio-btn" onclick="event.stopPropagation(); SoundEngine.playTitleBGM();" class="text-[11px] font-bold text-[#fde047] bg-[#0c1018]/80 border border-[rgba(240,207,133,0.55)] px-2.5 py-1 rounded-full backdrop-blur-sm hover:bg-[#2a2315]">🔊 開場配樂</button>
-          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.3</span>
+          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.4</span>
         </div>
       </div>
 
@@ -550,7 +550,7 @@
         </div>
         <div class="flex flex-col items-end shrink-0 gap-0.5">
           <div class="flex items-center gap-1">
-            <button id="hdr-audio-btn" onclick="SoundEngine.toggle()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#f0cf85] hover:border-[#f0cf85]" title="切換背景音樂與戰鬥音效">🔊</button>
+            <button id="hdr-audio-btn" onclick="openAudioSettingsModal()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#f0cf85] hover:border-[#f0cf85]" title="音樂與音效音量設定">🔊</button>
             <div id="hdr-town-actions" class="flex items-center gap-1 shrink-0">
               <button id="hdr-stam-refill-btn" onclick="testRefillStamina()" class="hidden text-xs px-1.5 py-1 rounded bg-[#2a2315] border border-[#f0cf85] text-[#f0cf85] font-bold animate-pulse" title="緊急補充體力">⚡滿體</button>
               <button id="hdr-idle-pill" onclick="openIdleCollectModal()" class="text-xs px-1.5 py-1 rounded bg-[#1a2230] border border-[rgba(207,166,84,0.5)] text-[#f0cf85] hover:bg-[#253042] flex items-center gap-1 font-mono" title="點擊收取掛機採集">
@@ -561,7 +561,7 @@
               <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 探索中</span>
             </div>
           </div>
-          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.3</span>
+          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.4</span>
         </div>
       </header>
 
@@ -597,6 +597,7 @@
     // PROCEDURAL WEB AUDIO ENGINE (6 ADAPTIVE SCENE BGMs + 12 INDIVIDUAL SFXs)
     // =========================================================================
     const SoundEngine = (() => {
+      const AUDIO_PREF_KEY = "silver_winter_audio_v1";
       let ctx = null;
       let masterComp = null;
       let bgmBus = null;
@@ -611,241 +612,325 @@
       let bgmTimer = null;
       let stepIdx = 0;
 
-      const BGM_BASE_GAIN = 0.36;
+      // User-adjustable volumes (0.0 to 1.0), persisted in localStorage
+      let bgmVolume = 0.56;
+      let sfxVolume = 0.92;
+      try {
+        const savedAudio = JSON.parse(localStorage.getItem(AUDIO_PREF_KEY) || "null");
+        if (savedAudio && typeof savedAudio === "object") {
+          if (typeof savedAudio.bgm === "number") bgmVolume = Math.max(0, Math.min(1, savedAudio.bgm));
+          if (typeof savedAudio.sfx === "number") sfxVolume = Math.max(0, Math.min(1, savedAudio.sfx));
+          if (typeof savedAudio.muted === "boolean") muted = savedAudio.muted;
+        }
+      } catch (e) {}
+
+      function saveAudioPrefs() {
+        try {
+          localStorage.setItem(AUDIO_PREF_KEY, JSON.stringify({ bgm: bgmVolume, sfx: sfxVolume, muted }));
+        } catch (e) {}
+      }
+
+      function getTargetBgmGain() {
+        return muted ? 0.0001 : Math.max(0.0001, bgmVolume * 0.92);
+      }
+
+      function getTargetSfxGain() {
+        return muted ? 0.0001 : Math.max(0.0001, sfxVolume);
+      }
 
       const N = {
         C2:65.41, D2:73.42, Eb2:77.78, E2:82.41, F2:87.31, Fs2:92.50, G2:98.00, Ab2:103.83, A2:110.00, Bb2:116.54, B2:123.47,
         C3:130.81, Cs3:138.59, D3:146.83, Eb3:155.56, E3:164.81, F3:174.61, Fs3:185.00, G3:196.00, Ab3:207.65, A3:220.00, Bb3:233.08, B3:246.94,
         C4:261.63, Cs4:277.18, D4:293.66, Eb4:311.13, E4:329.63, F4:349.23, Fs4:369.99, G4:392.00, Ab4:415.30, A4:440.00, Bb4:466.16, B4:493.88,
-        C5:523.25, Cs5:554.37, D5:587.33, Eb5:622.25, E5:659.25, F5:698.46, Fs5:739.99, G5:783.99, Ab5:830.61, A5:880.00, Bb5:932.33, B5:987.77
+        C5:523.25, Cs5:554.37, D5:587.33, Eb5:622.25, E5:659.25, F5:698.46, Fs5:739.99, G5:783.99, Ab5:830.61, A5:880.00, Bb5:932.33, B5:987.77, C6:1046.50
       };
 
-      // 64-step Symphonic Wuxia SRPG themes (warm mid-register, breathing phrasing, lush orchestral bed)
+      // 64-step Heroic Symphonic + Chinese Traditional Themes (bright, energetic, exhilarating SRPG feel)
       const TRACKS = {
-        // 1. 標題封面：蒼茫北境史詩序章（弦樂群＋法國號＋溫潤洞簫＋遠景定音鼓）
+        // 1. 標題封面：英雄啟程序曲（明亮 D 大調五聲：銅管號角＋飛揚竹笛＋古箏流水＋揚琴點綴＋行軍堂鼓）
         title: {
-          label: "《北境序章》", bpm: 82, lead: "horn", subLead: "xiao", arp: "guzheng", pad: true, vol: 0.048, drumMode: "epic_slow",
+          label: "《北境序章》", bpm: 102, lead: "brass", subLead: "dizi", arp: "guzheng", spark: "yangqin", pad: true, vol: 0.056, drumMode: "epic_march",
           melody: [
-            N.D4,0,0,N.F4, N.A4,0,0,0, N.G4,0,N.F4,N.E4, N.D4,0,0,0,
-            N.A4,0,0,N.C5, N.D5,0,N.C5,N.A4, N.G4,0,N.A4,0, N.A4,0,0,0,
-            N.D5,0,0,N.C5, N.A4,0,N.G4,N.F4, N.E4,0,N.F4,N.G4, N.A4,0,0,0,
-            N.F4,0,N.G4,N.A4, N.G4,0,N.F4,N.E4, N.D4,0,0,0, 0,0,0,0
+            N.D5,0,N.E5,N.Fs5, N.A5,0,N.Fs5,N.E5, N.D5,N.E5,N.Fs5,N.A5, N.B5,0,N.A5,0,
+            N.A5,0,N.Fs5,N.E5, N.D5,0,N.B4,N.A4, N.B4,N.D5,N.E5,N.Fs5, N.E5,0,0,0,
+            N.Fs5,0,N.A5,N.B5, N.A5,0,N.Fs5,N.E5, N.D5,0,N.E5,N.Fs5, N.A5,0,N.E5,0,
+            N.D5,N.E5,N.Fs5,N.A5, N.B5,0,N.A5,N.Fs5, N.E5,0,N.Fs5,N.E5, N.D5,0,0,0
           ],
           arpSeq: [
-            N.D3,0,N.A3,0, N.F3,0,N.A3,0, N.C3,0,N.G3,0, N.D3,0,N.A3,0,
-            N.Bb2,0,N.F3,0, N.C3,0,N.G3,0, N.A2,0,N.E3,0, N.A2,0,N.E3,0,
-            N.Bb2,0,N.F3,0, N.C3,0,N.G3,0, N.G2,0,N.D3,0, N.A2,0,N.E3,0,
-            N.Bb2,0,N.F3,0, N.A2,0,N.E3,0, N.D3,0,N.A3,0, N.D3,0,0,0
+            N.D4,N.A4,N.Fs4,N.A4, N.A3,N.E4,N.A4,N.E4, N.B3,N.Fs4,N.D4,N.Fs4, N.G3,N.D4,N.B4,N.D4,
+            N.D4,N.A4,N.Fs4,N.A4, N.G3,N.D4,N.B4,N.D4, N.E3,N.B3,N.G4,N.B3, N.A3,N.E4,N.Cs4,N.E4,
+            N.B3,N.Fs4,N.D4,N.Fs4, N.Fs3,N.Cs4,N.A4,N.Cs4, N.G3,N.D4,N.B4,N.D4, N.A3,N.E4,N.A4,N.E4,
+            N.G3,N.D4,N.B4,N.D4, N.A3,N.E4,N.Cs4,N.E4, N.D4,N.A4,N.Fs4,N.A4, N.D4,N.A4,N.D5,0
+          ],
+          sparkSeq: [
+            0,0,0,N.A5, 0,0,N.D6||N.A5,0, 0,0,0,N.Fs5, 0,0,N.B5,0,
+            0,0,0,N.A5, 0,0,N.G5,0, 0,0,0,N.E5, 0,N.A5,0,0,
+            0,0,0,N.B5, 0,0,N.A5,0, 0,0,0,N.G5, 0,0,N.A5,0,
+            0,0,0,N.B5, 0,0,N.A5,0, 0,0,N.Fs5,0, N.A5,0,0,0
           ],
           padSeq: [
-            N.D2,0,0,0, N.D2,0,0,0, N.C2,0,0,0, N.D2,0,0,0,
-            N.Bb2,0,0,0, N.C3,0,0,0, N.A2,0,0,0, N.A2,0,0,0,
-            N.Bb2,0,0,0, N.C3,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
-            N.Bb2,0,0,0, N.A2,0,0,0, N.D2,0,0,0, N.D2,0,0,0
+            N.D3,0,0,0, N.A2,0,0,0, N.B2,0,0,0, N.G2,0,0,0,
+            N.D3,0,0,0, N.G2,0,0,0, N.E2,0,0,0, N.A2,0,0,0,
+            N.B2,0,0,0, N.Fs2,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
+            N.G2,0,0,0, N.A2,0,0,0, N.D3,0,0,0, N.D3,0,0,0
           ]
         },
-        // 2. 新手村：雪村微曦（溫潤洞簫＋絲弦古箏＋大提琴柔底）
+        // 2. 新手村：雪村晨曦（明朗輕快 G 大調五聲：清亮竹笛＋清脆揚琴＋古箏＋輕木魚）
         novice: {
-          label: "《雪村晨笛》", bpm: 86, lead: "xiao", arp: "guzheng", pad: true, vol: 0.044, drumMode: "wood",
+          label: "《雪村晨笛》", bpm: 108, lead: "dizi", subLead: "yangqin", arp: "guzheng", spark: "pipa", pad: true, vol: 0.05, drumMode: "wood",
           melody: [
-            N.D4,0,N.E4,N.G4, N.A4,0,0,0, N.B4,0,N.A4,N.G4, N.E4,0,0,0,
-            N.G4,0,N.A4,N.B4, N.D5,0,N.B4,N.A4, N.G4,0,0,0, 0,0,0,0,
-            N.E4,0,N.G4,N.A4, N.B4,0,N.A4,N.G4, N.E4,0,N.D4,N.E4, N.G4,0,0,0,
-            N.A4,0,N.G4,N.E4, N.D4,0,N.E4,N.G4, N.D4,0,0,0, 0,0,0,0
+            N.G4,N.A4,N.B4,N.D5, N.E5,0,N.D5,N.B4, N.A4,N.B4,N.D5,N.B4, N.A4,0,N.G4,0,
+            N.B4,N.D5,N.E5,N.G5, N.E5,0,N.D5,N.B4, N.D5,N.E5,N.D5,N.B4, N.A4,0,0,0,
+            N.G5,0,N.E5,N.D5, N.E5,0,N.D5,N.B4, N.A4,N.B4,N.D5,N.E5, N.D5,0,N.B4,0,
+            N.G4,N.A4,N.B4,N.D5, N.E5,N.D5,N.B4,N.A4, N.B4,0,N.A4,N.G4, N.G4,0,0,0
           ],
           arpSeq: [
-            N.G3,0,N.D4,0, N.D3,0,N.A3,0, N.E3,0,N.B3,0, N.C3,0,N.G3,0,
-            N.G3,0,N.D4,0, N.E3,0,N.B3,0, N.D3,0,N.A3,0, N.D3,0,N.A3,0,
-            N.C3,0,N.G3,0, N.G3,0,N.D4,0, N.A2,0,N.E3,0, N.D3,0,N.A3,0,
-            N.C3,0,N.G3,0, N.D3,0,N.A3,0, N.G3,0,N.D4,0, N.G3,0,0,0
+            N.G3,N.D4,N.B3,N.D4, N.C4,N.G4,N.E4,N.G4, N.D4,N.A4,N.Fs4,N.A4, N.G3,N.D4,N.B3,N.D4,
+            N.E3,N.B3,N.G4,N.B3, N.C4,N.G4,N.E4,N.G4, N.G3,N.D4,N.B3,N.D4, N.D3,N.A3,N.Fs4,N.A3,
+            N.C4,N.G4,N.E4,N.G4, N.G3,N.D4,N.B3,N.D4, N.A3,N.E4,N.C4,N.E4, N.D3,N.A3,N.Fs4,N.A3,
+            N.G3,N.D4,N.B3,N.D4, N.C4,N.G4,N.E4,N.G4, N.D3,N.A3,N.Fs4,N.A3, N.G3,N.D4,N.G4,0
+          ],
+          sparkSeq: [
+            0,0,N.G5,0, 0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.B4,0,
+            0,0,N.G5,0, 0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.A4,0,
+            0,0,N.E5,0, 0,0,N.D5,0, 0,0,N.E5,0, 0,0,N.D5,0,
+            0,0,N.B4,0, 0,0,N.E5,0, 0,0,N.D5,0, N.G5,0,0,0
           ],
           padSeq: [
-            N.G2,0,0,0, N.D2,0,0,0, N.E2,0,0,0, N.C3,0,0,0,
-            N.G2,0,0,0, N.E2,0,0,0, N.D2,0,0,0, N.D2,0,0,0,
-            N.C3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D2,0,0,0,
-            N.C3,0,0,0, N.D2,0,0,0, N.G2,0,0,0, N.G2,0,0,0
+            N.G2,0,0,0, N.C3,0,0,0, N.D3,0,0,0, N.G2,0,0,0,
+            N.E2,0,0,0, N.C3,0,0,0, N.G2,0,0,0, N.D3,0,0,0,
+            N.C3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D3,0,0,0,
+            N.G2,0,0,0, N.C3,0,0,0, N.D3,0,0,0, N.G2,0,0,0
           ]
         },
-        // 3. 鐵壁領城鎮：沉穩古鎮商街（中低把位古箏＋柔和洞簫對位＋溫厚弦樂）
+        // 3. 鐵壁領城鎮：熱鬧邊城長街（明快爽朗：琵琶主奏＋歡快竹笛對位＋揚琴星點＋彈跳大提琴撥弦）
         town: {
-          label: "《鐵壁長街》", bpm: 88, lead: "guzheng", arp: "xiao", pad: true, vol: 0.045, drumMode: "wood",
+          label: "《鐵壁長街》", bpm: 106, lead: "pipa", subLead: "dizi", arp: "yangqin", spark: "pizz", pad: true, vol: 0.052, drumMode: "lively_wood",
           melody: [
-            N.E4,0,N.G4,N.A4, N.B4,0,N.A4,N.G4, N.E4,0,N.D4,0, N.E4,0,0,0,
-            N.G4,0,N.A4,N.B4, N.D5,0,N.B4,N.A4, N.B4,0,0,0, 0,0,0,0,
-            N.D5,0,N.B4,N.A4, N.G4,0,N.A4,N.B4, N.A4,0,N.G4,N.E4, N.D4,0,0,0,
-            N.E4,0,N.G4,N.A4, N.B4,0,N.A4,N.G4, N.E4,0,0,0, 0,0,0,0
+            N.D5,N.E5,N.Fs5,N.A5, N.Fs5,0,N.E5,N.D5, N.E5,N.Fs5,N.A5,N.Fs5, N.E5,0,N.D5,0,
+            N.B4,N.D5,N.E5,N.Fs5, N.A5,0,N.B5,N.A5, N.Fs5,N.E5,N.D5,N.E5, N.Fs5,0,0,0,
+            N.A5,0,N.B5,N.A5, N.Fs5,N.E5,N.D5,N.E5, N.Fs5,0,N.A5,N.Fs5, N.E5,0,N.D5,0,
+            N.B4,N.D5,N.E5,N.Fs5, N.A5,N.Fs5,N.E5,N.D5, N.E5,0,N.Fs5,N.E5, N.D5,0,0,0
           ],
           arpSeq: [
-            0,0,N.B3,0, 0,0,N.D4,0, 0,0,N.G3,0, 0,0,N.A3,0,
-            0,0,N.B3,0, 0,0,N.D4,0, 0,0,N.E4,0, 0,0,N.B3,0,
-            0,0,N.D4,0, 0,0,N.B3,0, 0,0,N.A3,0, 0,0,N.G3,0,
-            0,0,N.B3,0, 0,0,N.A3,0, 0,0,N.E4,0, 0,0,0,0
+            N.D4,0,N.A4,N.Fs4, N.G3,0,N.D4,N.B4, N.A3,0,N.E4,N.Cs4, N.D4,0,N.A4,0,
+            N.G3,0,N.D4,N.B4, N.D4,0,N.A4,N.Fs4, N.E3,0,N.B3,N.G4, N.A3,0,N.E4,N.A4,
+            N.D4,0,N.A4,N.Fs4, N.B3,0,N.Fs4,N.D4, N.G3,0,N.D4,N.B4, N.A3,0,N.E4,N.A4,
+            N.G3,0,N.D4,N.B4, N.A3,0,N.E4,N.Cs4, N.D4,0,N.A4,N.Fs4, N.D4,0,0,0
+          ],
+          sparkSeq: [
+            N.D3,0,N.A3,0, N.G2,0,N.D3,0, N.A2,0,N.E3,0, N.D3,0,N.A3,0,
+            N.G2,0,N.D3,0, N.D3,0,N.A3,0, N.E2,0,N.B2,0, N.A2,0,N.E3,0,
+            N.D3,0,N.A3,0, N.B2,0,N.Fs3,0, N.G2,0,N.D3,0, N.A2,0,N.E3,0,
+            N.G2,0,N.D3,0, N.A2,0,N.E3,0, N.D3,0,N.A3,0, N.D3,0,0,0
           ],
           padSeq: [
-            N.E2,0,0,0, N.G2,0,0,0, N.C3,0,0,0, N.D2,0,0,0,
-            N.E2,0,0,0, N.G2,0,0,0, N.B2,0,0,0, N.B2,0,0,0,
-            N.C3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D2,0,0,0,
-            N.C3,0,0,0, N.B2,0,0,0, N.E2,0,0,0, N.E2,0,0,0
+            N.D3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D3,0,0,0,
+            N.G2,0,0,0, N.D3,0,0,0, N.E2,0,0,0, N.A2,0,0,0,
+            N.D3,0,0,0, N.B2,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
+            N.G2,0,0,0, N.A2,0,0,0, N.D3,0,0,0, N.D3,0,0,0
           ]
         },
-        // 4. 英靈殿與酒館：俠骨豪情（莊重法國號＋琵琶古箏撥奏＋行軍定音鼓）
+        // 4. 英靈殿與酒館：俠骨豪歌（爽快武俠豪情：琵琶疾撥＋雄壯銅管＋高亢二胡＋行軍戰鼓）
         heroes: {
-          label: "《英靈豪歌》", bpm: 102, lead: "horn", arp: "guzheng", pad: true, vol: 0.048, drumMode: "march",
+          label: "《英靈豪歌》", bpm: 124, lead: "brass", subLead: "erhu", arp: "pipa", spark: "yangqin", pad: true, vol: 0.056, drumMode: "march",
           melody: [
-            N.A4,0,N.C5,N.D5, N.E5,0,N.D5,0, N.C5,0,N.A4,N.G4, N.A4,0,0,0,
-            N.D5,0,N.E5,N.D5, N.C5,0,N.A4,0, N.G4,0,N.A4,N.B4, N.A4,0,0,0,
-            N.E5,0,N.D5,N.C5, N.D5,0,N.C5,N.A4, N.G4,0,N.A4,N.C5, N.B4,0,0,0,
-            N.A4,0,N.C5,N.D5, N.C5,0,N.B4,N.G4, N.A4,0,0,0, 0,0,0,0
+            N.A4,N.A4,N.C5,N.D5, N.E5,0,N.G5,N.E5, N.D5,N.E5,N.G5,N.A5, N.G5,0,N.E5,0,
+            N.A4,N.C5,N.D5,N.E5, N.A5,0,N.G5,N.E5, N.D5,N.C5,N.D5,N.E5, N.E5,0,0,0,
+            N.A5,0,N.G5,N.E5, N.G5,0,N.E5,N.D5, N.C5,N.D5,N.E5,N.G5, N.E5,0,N.D5,0,
+            N.C5,N.D5,N.E5,N.G5, N.A5,0,N.G5,N.E5, N.D5,N.C5,N.B4,N.G4, N.A4,0,0,0
           ],
           arpSeq: [
-            N.A3,0,N.E4,0, N.C4,0,N.G4,0, N.D4,0,N.A4,0, N.A3,0,N.E4,0,
-            N.D4,0,N.A4,0, N.F3,0,N.C4,0, N.G3,0,N.D4,0, N.A3,0,N.E4,0,
-            N.C4,0,N.G4,0, N.G3,0,N.D4,0, N.F3,0,N.C4,0, N.E3,0,N.B3,0,
-            N.D3,0,N.A3,0, N.E3,0,N.B3,0, N.A3,0,N.E4,0, N.A3,0,0,0
+            N.A3,N.E4,N.A4,N.E4, N.C4,N.G4,N.E4,N.G4, N.D4,N.A4,N.F4,N.A4, N.E4,N.B4,N.G4,N.B4,
+            N.A3,N.E4,N.A4,N.E4, N.F3,N.C4,N.A4,N.C4, N.G3,N.D4,N.B4,N.D4, N.E3,N.B3,N.E4,N.G4,
+            N.A3,N.E4,N.C5,N.E4, N.G3,N.D4,N.B4,N.D4, N.F3,N.C4,N.A4,N.C4, N.E3,N.B3,N.G4,N.B3,
+            N.D3,N.A3,N.F4,N.A3, N.G3,N.D4,N.B4,N.D4, N.E3,N.B3,N.G4,N.E4, N.A3,N.E4,N.A4,0
+          ],
+          sparkSeq: [
+            0,0,N.A5,0, 0,0,N.G5,0, 0,0,N.A5,0, 0,0,N.E5,0,
+            0,0,N.A5,0, 0,0,N.G5,0, 0,0,N.G5,0, 0,N.E5,0,0,
+            0,0,N.A5,0, 0,0,N.G5,0, 0,0,N.E5,0, 0,0,N.E5,0,
+            0,0,N.A5,0, 0,0,N.G5,0, 0,0,N.E5,0, N.A5,0,0,0
           ],
           padSeq: [
-            N.A2,0,0,0, N.C3,0,0,0, N.D2,0,0,0, N.A2,0,0,0,
-            N.D2,0,0,0, N.F2,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
-            N.C3,0,0,0, N.G2,0,0,0, N.F2,0,0,0, N.E2,0,0,0,
-            N.D2,0,0,0, N.E2,0,0,0, N.A2,0,0,0, N.A2,0,0,0
-          ]
-        },
-        // 5. 專注採集：空山靜韻（極致舒緩洞簫＋疏落古箏＋暖弦樂，無鼓聲）
-        gather: {
-          label: "《寒林採韻》", bpm: 74, lead: "xiao", arp: "guzheng", pad: true, vol: 0.04, drumMode: "none",
-          melody: [
-            N.C4,0,0,N.Eb4, N.G4,0,0,0, N.F4,0,N.Eb4,0, N.C4,0,0,0,
-            N.G4,0,0,N.Bb4, N.C5,0,N.Bb4,0, N.G4,0,0,0, 0,0,0,0,
-            N.Eb4,0,0,N.F4, N.G4,0,N.F4,N.Eb4, N.D4,0,0,0, N.C4,0,0,0,
-            N.G4,0,N.F4,N.Eb4, N.C4,0,0,0, 0,0,0,0, 0,0,0,0
-          ],
-          arpSeq: [
-            N.C3,0,0,N.G3, 0,0,N.Eb3,0, N.F3,0,0,N.C4, 0,0,N.G3,0,
-            N.Ab2,0,0,N.Eb3, 0,0,N.Bb3,0, N.G3,0,0,N.D4, 0,0,0,0,
-            N.C3,0,0,N.G3, 0,0,N.Eb3,0, N.Bb2,0,0,N.F3, 0,0,N.C4,0,
-            N.Ab2,0,0,N.Eb3, 0,0,N.G3,0, N.C3,0,0,N.G3, 0,0,0,0
-          ],
-          padSeq: [
-            N.C3,0,0,0, N.Eb2,0,0,0, N.F2,0,0,0, N.G2,0,0,0,
-            N.Ab2,0,0,0, N.Bb2,0,0,0, N.G2,0,0,0, N.G2,0,0,0,
-            N.C3,0,0,0, N.Eb2,0,0,0, N.Bb2,0,0,0, N.C3,0,0,0,
-            N.Ab2,0,0,0, N.G2,0,0,0, N.C3,0,0,0, N.C3,0,0,0
-          ]
-        },
-        // 6. 冰封古道：戰棋行軍（低音大提琴撥弦推進＋英武法國號＆溫潤二胡＋沉穩定音鼓）
-        dungeon_1: {
-          label: "《霜途戰陣》", bpm: 112, lead: "horn", subLead: "erhu", arp: "pizz", pad: true, vol: 0.048, drumMode: "war",
-          melody: [
-            N.D4,0,N.F4,N.G4, N.A4,0,0,N.G4, N.F4,0,N.E4,N.D4, N.E4,0,0,0,
-            N.D4,0,N.F4,N.A4, N.C5,0,N.A4,N.G4, N.A4,0,0,0, 0,0,0,0,
-            N.D5,0,N.C5,N.A4, N.Bb4,0,N.A4,N.G4, N.A4,0,N.G4,N.F4, N.E4,0,0,0,
-            N.F4,0,N.G4,N.A4, N.G4,0,N.F4,N.E4, N.D4,0,0,0, 0,0,0,0
-          ],
-          arpSeq: [
-            N.D3,N.A3,N.D3,N.A3, N.C3,N.G3,N.C3,N.G3, N.Bb2,N.F3,N.Bb2,N.F3, N.A2,N.E3,N.A2,N.E3,
-            N.D3,N.A3,N.F3,N.A3, N.C3,N.G3,N.E3,N.G3, N.A2,N.E3,N.Cs3,N.E3, N.A2,N.E3,N.A3,0,
-            N.Bb2,N.F3,N.D3,N.F3, N.G2,N.D3,N.Bb2,N.D3, N.D3,N.A3,N.F3,N.A3, N.A2,N.E3,N.Cs3,N.E3,
-            N.Bb2,N.F3,N.D3,N.F3, N.A2,N.E3,N.Cs3,N.E3, N.D3,N.A3,N.D3,N.A3, N.D3,0,0,0
-          ],
-          padSeq: [
-            N.D2,0,0,0, N.C2,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
-            N.D2,0,0,0, N.C2,0,0,0, N.A2,0,0,0, N.A2,0,0,0,
-            N.Bb2,0,0,0, N.G2,0,0,0, N.D2,0,0,0, N.A2,0,0,0,
-            N.Bb2,0,0,0, N.A2,0,0,0, N.D2,0,0,0, N.D2,0,0,0
-          ]
-        },
-        // 7. 霧港下水道：暗渠迷影（玄陰低音撥弦＋清冷古箏＋幽深洞簫）
-        dungeon_2: {
-          label: "《暗渠幽行》", bpm: 106, lead: "xiao", arp: "pizz", pad: true, vol: 0.045, drumMode: "march",
-          melody: [
-            N.E4,0,N.F4,N.A4, N.G4,0,N.F4,0, N.E4,0,N.D4,N.E4, N.E4,0,0,0,
-            N.A4,0,N.B4,N.C5, N.B4,0,N.A4,N.G4, N.F4,0,N.E4,0, 0,0,0,0,
-            N.B4,0,N.A4,N.G4, N.F4,0,N.E4,N.D4, N.E4,0,N.G4,N.F4, N.E4,0,0,0,
-            N.G4,0,N.F4,N.E4, N.D4,0,N.F4,N.E4, N.E4,0,0,0, 0,0,0,0
-          ],
-          arpSeq: [
-            N.E3,0,N.B3,0, N.F3,0,N.C4,0, N.E3,0,N.B3,0, N.D3,0,N.A3,0,
-            N.C3,0,N.G3,0, N.B2,0,N.F3,0, N.D3,0,N.A3,0, N.E3,0,N.B3,0,
-            N.E3,0,N.B3,0, N.C3,0,N.G3,0, N.A2,0,N.E3,0, N.B2,0,N.F3,0,
-            N.E3,0,N.B3,0, N.F3,0,N.C4,0, N.D3,0,N.A3,0, N.E3,0,0,0
-          ],
-          padSeq: [
-            N.E2,0,0,0, N.F2,0,0,0, N.E2,0,0,0, N.D2,0,0,0,
-            N.C2,0,0,0, N.B2,0,0,0, N.A2,0,0,0, N.E2,0,0,0,
-            N.E2,0,0,0, N.C2,0,0,0, N.A2,0,0,0, N.B2,0,0,0,
-            N.E2,0,0,0, N.F2,0,0,0, N.D2,0,0,0, N.E2,0,0,0
-          ]
-        },
-        // 8. 聖瑪麗修道院：古院悲歌（莊嚴悲壯弦樂＋深沉二胡＋低音古箏）
-        dungeon_3: {
-          label: "《古院悲歌》", bpm: 92, lead: "erhu", arp: "guzheng", pad: true, vol: 0.046, drumMode: "epic_slow",
-          melody: [
-            N.C4,0,N.Eb4,N.G4, N.Ab4,0,N.G4,0, N.F4,0,N.Eb4,N.D4, N.C4,0,0,0,
-            N.G4,0,N.Ab4,N.Bb4, N.G4,0,N.F4,N.Eb4, N.D4,0,0,0, 0,0,0,0,
-            N.Eb4,0,N.F4,N.G4, N.Ab4,0,N.G4,N.F4, N.Eb4,0,N.D4,N.C4, N.G4,0,0,0,
-            N.F4,0,N.Eb4,N.D4, N.C4,0,N.B3,N.D4, N.C4,0,0,0, 0,0,0,0
-          ],
-          arpSeq: [
-            N.C3,0,N.G3,0, N.Ab2,0,N.Eb3,0, N.F2,0,N.C3,0, N.G2,0,N.D3,0,
-            N.C3,0,N.G3,0, N.Eb3,0,N.Bb3,0, N.G2,0,N.D3,0, N.G2,0,N.D3,0,
-            N.Eb3,0,N.Bb3,0, N.Ab2,0,N.Eb3,0, N.F2,0,N.C3,0, N.G2,0,N.D3,0,
-            N.Ab2,0,N.Eb3,0, N.G2,0,N.D3,0, N.C3,0,N.G3,0, N.C3,0,0,0
-          ],
-          padSeq: [
-            N.C2,0,0,0, N.Ab2,0,0,0, N.F2,0,0,0, N.G2,0,0,0,
-            N.C2,0,0,0, N.Eb2,0,0,0, N.G2,0,0,0, N.G2,0,0,0,
-            N.Eb2,0,0,0, N.Ab2,0,0,0, N.F2,0,0,0, N.G2,0,0,0,
-            N.Ab2,0,0,0, N.G2,0,0,0, N.C2,0,0,0, N.C2,0,0,0
-          ]
-        },
-        // 9. 高階地下城（4–6）：深淵劫陣（疾速戰棋交響＋法國號＆二胡交替＋大提琴急弦）
-        dungeon_high: {
-          label: "《深淵劫陣》", bpm: 122, lead: "horn", subLead: "erhu", arp: "pizz", pad: true, vol: 0.05, drumMode: "war",
-          melody: [
-            N.A4,0,N.C5,N.E5, N.D5,0,N.C5,N.B4, N.A4,0,N.G4,N.A4, N.B4,0,0,0,
-            N.C5,0,N.D5,N.E5, N.F5,0,N.E5,N.D5, N.E5,0,0,0, 0,0,0,0,
-            N.E5,0,N.D5,N.C5, N.B4,0,N.A4,N.G4, N.A4,0,N.B4,N.C5, N.B4,0,0,0,
-            N.C5,0,N.B4,N.A4, N.G4,0,N.Ab4,N.B4, N.A4,0,0,0, 0,0,0,0
-          ],
-          arpSeq: [
-            N.A2,N.E3,N.A3,N.E3, N.G2,N.D3,N.G3,N.D3, N.F2,N.C3,N.F3,N.C3, N.E2,N.B2,N.E3,N.B2,
-            N.A2,N.E3,N.C3,N.E3, N.D2,N.A2,N.F3,N.A2, N.E2,N.B2,N.Ab3,N.B2, N.E2,N.B2,N.E3,0,
-            N.C3,N.G3,N.E3,N.G3, N.G2,N.D3,N.B2,N.D3, N.F2,N.C3,N.A3,N.C3, N.E2,N.B2,N.Ab3,N.B2,
-            N.D2,N.A2,N.F3,N.A2, N.E2,N.B2,N.Ab3,N.B2, N.A2,N.E3,N.A3,N.E3, N.A2,0,0,0
-          ],
-          padSeq: [
+            N.A2,0,0,0, N.C3,0,0,0, N.D3,0,0,0, N.E2,0,0,0,
+            N.A2,0,0,0, N.F2,0,0,0, N.G2,0,0,0, N.E2,0,0,0,
             N.A2,0,0,0, N.G2,0,0,0, N.F2,0,0,0, N.E2,0,0,0,
-            N.A2,0,0,0, N.D2,0,0,0, N.E2,0,0,0, N.E2,0,0,0,
-            N.C2,0,0,0, N.G2,0,0,0, N.F2,0,0,0, N.E2,0,0,0,
-            N.D2,0,0,0, N.E2,0,0,0, N.A2,0,0,0, N.A2,0,0,0
+            N.D2,0,0,0, N.G2,0,0,0, N.E2,0,0,0, N.A2,0,0,0
           ]
         },
-        // 10. Boss / 稀有怪終焉決戰：134 BPM 宏大交響決戰（法國號號角＋深沉二胡＋急弦撥奏＋定音鼓＆銅鑼）
-        boss: {
-          label: "《終焉決戰》", bpm: 134, lead: "horn", subLead: "erhu", arp: "pizz", pad: true, vol: 0.054, drumMode: "boss",
+        // 5. 專注採集：清風採韻（清爽明快 G 大調：清越竹笛＋古箏流水＋揚琴晶韻，無鼓聲但開朗不陰沉）
+        gather: {
+          label: "《寒林採韻》", bpm: 94, lead: "dizi", subLead: "guzheng", arp: "guzheng", spark: "yangqin", pad: true, vol: 0.046, drumMode: "none",
           melody: [
-            N.D4,N.D4,N.F4,N.A4, N.Bb4,0,N.A4,N.G4, N.F4,0,N.G4,N.A4, N.E4,0,0,0,
-            N.D4,N.F4,N.A4,N.D5, N.Cs5,0,N.D5,N.E5, N.F5,0,N.E5,N.D5, N.Cs5,0,0,0,
-            N.D5,0,N.C5,N.Bb4, N.A4,0,N.G4,N.F4, N.G4,0,N.A4,N.Bb4, N.A4,0,0,0,
-            N.Bb4,0,N.A4,N.G4, N.F4,0,N.E4,N.Cs4, N.D4,0,N.E4,N.F4, N.D4,0,0,0
+            N.B4,0,N.D5,N.E5, N.G5,0,N.E5,0, N.D5,0,N.B4,N.A4, N.B4,0,0,0,
+            N.D5,0,N.E5,N.G5, N.A5,0,N.G5,N.E5, N.D5,0,N.B4,0, N.D5,0,0,0,
+            N.E5,0,N.G5,N.E5, N.D5,0,N.B4,N.A4, N.G4,0,N.A4,N.B4, N.D5,0,0,0,
+            N.G5,0,N.E5,N.D5, N.B4,0,N.A4,N.G4, N.A4,0,N.B4,0, N.G4,0,0,0
           ],
           arpSeq: [
-            N.D3,N.A3,N.F3,N.A3, N.Bb2,N.F3,N.D3,N.F3, N.G2,N.D3,N.Bb2,N.D3, N.A2,N.E3,N.Cs3,N.E3,
-            N.D3,N.A3,N.F3,N.A3, N.A2,N.E3,N.Cs3,N.E3, N.Bb2,N.F3,N.D3,N.F3, N.A2,N.E3,N.Cs3,N.A3,
-            N.Bb2,N.F3,N.D3,N.F3, N.C3,N.G3,N.E3,N.G3, N.D3,N.A3,N.F3,N.A3, N.A2,N.E3,N.Cs3,N.E3,
-            N.Bb2,N.F3,N.D3,N.F3, N.G2,N.D3,N.Bb2,N.D3, N.A2,N.E3,N.Cs3,N.E3, N.D3,N.A3,N.D3,0
+            N.G3,0,N.D4,N.B4, N.C4,0,N.G4,N.E4, N.D4,0,N.A4,N.Fs4, N.G3,0,N.D4,0,
+            N.E3,0,N.B3,N.G4, N.C4,0,N.G4,N.E4, N.G3,0,N.D4,N.B4, N.D3,0,N.A3,0,
+            N.C4,0,N.G4,N.E4, N.G3,0,N.D4,N.B4, N.A3,0,N.E4,N.C4, N.D3,0,N.A3,0,
+            N.C4,0,N.G4,N.E4, N.D3,0,N.A3,N.Fs4, N.G3,0,N.D4,N.B4, N.G3,0,0,0
+          ],
+          sparkSeq: [
+            0,0,0,N.G5, 0,0,0,N.E5, 0,0,0,N.D5, 0,0,N.B4,0,
+            0,0,0,N.A5, 0,0,0,N.G5, 0,0,0,N.D5, 0,0,0,0,
+            0,0,0,N.G5, 0,0,0,N.D5, 0,0,0,N.E5, 0,0,N.D5,0,
+            0,0,0,N.G5, 0,0,0,N.D5, 0,0,0,N.B4, N.G5,0,0,0
           ],
           padSeq: [
-            N.D2,0,0,0, N.Bb2,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
-            N.D2,0,0,0, N.A2,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
-            N.Bb2,0,0,0, N.C2,0,0,0, N.D2,0,0,0, N.A2,0,0,0,
+            N.G2,0,0,0, N.C3,0,0,0, N.D3,0,0,0, N.G2,0,0,0,
+            N.E2,0,0,0, N.C3,0,0,0, N.G2,0,0,0, N.D3,0,0,0,
+            N.C3,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D3,0,0,0,
+            N.C3,0,0,0, N.D3,0,0,0, N.G2,0,0,0, N.G2,0,0,0
+          ]
+        },
+        // 6. 冰封古道：神魔戰棋疾行（132 BPM 爽快熱血！疾速琵琶＋二胡／銅管齊鳴＋揚琴閃音＋中國戰鼓＆鈸）
+        dungeon_1: {
+          label: "《霜途戰陣》", bpm: 132, lead: "erhu", subLead: "brass", arp: "pipa", spark: "yangqin", pad: true, vol: 0.056, drumMode: "war",
+          melody: [
+            N.A4,N.C5,N.D5,N.E5, N.A5,0,N.G5,N.E5, N.D5,N.E5,N.G5,N.E5, N.D5,0,N.C5,0,
+            N.A4,N.C5,N.D5,N.E5, N.G5,N.A5,N.G5,N.E5, N.D5,N.C5,N.B4,N.G4, N.A4,0,N.E5,0,
+            N.A5,N.A5,N.G5,N.E5, N.G5,0,N.E5,N.D5, N.C5,N.D5,N.E5,N.G5, N.A5,0,N.E5,0,
+            N.G5,N.A5,N.G5,N.E5, N.D5,N.E5,N.D5,N.C5, N.B4,N.C5,N.D5,N.B4, N.A4,0,0,0
+          ],
+          arpSeq: [
+            N.A3,N.E4,N.A4,N.E4, N.A3,N.E4,N.C5,N.E4, N.G3,N.D4,N.B4,N.D4, N.F3,N.C4,N.A4,N.C4,
+            N.D3,N.A3,N.F4,N.A3, N.G3,N.D4,N.B4,N.D4, N.E3,N.B3,N.G4,N.B3, N.A3,N.E4,N.A4,N.E4,
+            N.F3,N.C4,N.A4,N.C4, N.G3,N.D4,N.B4,N.D4, N.C4,N.G4,N.E4,N.G4, N.A3,N.E4,N.C5,N.E4,
+            N.D3,N.A3,N.F4,N.A3, N.E3,N.B3,N.G4,N.B3, N.E3,N.B3,N.Ab4,N.E4, N.A3,N.E4,N.A4,0
+          ],
+          sparkSeq: [
+            N.A5,0,0,N.E5, 0,0,N.A5,0, N.G5,0,0,N.D5, 0,0,N.F5,0,
+            N.D5,0,0,N.A5, 0,0,N.G5,0, N.E5,0,0,N.B4, N.A5,0,N.E5,0,
+            N.A5,0,0,N.C5, N.G5,0,0,N.D5, N.E5,0,0,N.G5, N.A5,0,0,0,
+            N.F5,0,0,N.D5, N.E5,0,0,N.B4, N.E5,0,N.Ab5,0, N.A5,0,0,0
+          ],
+          padSeq: [
+            N.A2,0,0,0, N.A2,0,0,0, N.G2,0,0,0, N.F2,0,0,0,
+            N.D2,0,0,0, N.G2,0,0,0, N.E2,0,0,0, N.A2,0,0,0,
+            N.F2,0,0,0, N.G2,0,0,0, N.C3,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.E2,0,0,0, N.E2,0,0,0, N.A2,0,0,0
+          ]
+        },
+        // 7. 霧港下水道：暗渠疾影（128 BPM 俐落爽快俠客夜戰：急促琵琶＋靈動竹笛＋大提琴撥弦＋清脆梆子／小鼓）
+        dungeon_2: {
+          label: "《暗渠幽行》", bpm: 128, lead: "dizi", subLead: "pipa", arp: "pipa", spark: "pizz", pad: true, vol: 0.054, drumMode: "agile",
+          melody: [
+            N.E5,N.E5,N.G5,N.A5, N.B5,0,N.A5,N.G5, N.Fs5,N.G5,N.A5,N.Fs5, N.E5,0,N.B4,0,
+            N.E5,N.G5,N.A5,N.B5, N.A5,0,N.G5,N.Fs5, N.E5,N.D5,N.E5,N.G5, N.Fs5,0,0,0,
+            N.B5,0,N.A5,N.G5, N.A5,0,N.G5,N.Fs5, N.E5,N.Fs5,N.G5,N.A5, N.B5,0,N.Fs5,0,
+            N.G5,N.A5,N.G5,N.Fs5, N.E5,N.D5,N.B4,N.D5, N.E5,N.Fs5,N.G5,N.Fs5, N.E5,0,0,0
+          ],
+          arpSeq: [
+            N.E4,N.B4,N.G4,N.B4, N.C4,N.G4,N.E4,N.G4, N.D4,N.A4,N.Fs4,N.A4, N.E4,N.B4,N.G4,N.B4,
+            N.C4,N.G4,N.E4,N.G4, N.A3,N.E4,N.C4,N.E4, N.B3,N.Fs4,N.D4,N.Fs4, N.B3,N.Fs4,N.B4,0,
+            N.E4,N.B4,N.G4,N.B4, N.D4,N.A4,N.Fs4,N.A4, N.C4,N.G4,N.E4,N.G4, N.B3,N.Fs4,N.D4,N.Fs4,
+            N.C4,N.G4,N.E4,N.G4, N.D4,N.A4,N.Fs4,N.A4, N.B3,N.Fs4,N.Ds4||N.D4,N.Fs4, N.E4,N.B4,N.E5,0
+          ],
+          sparkSeq: [
+            N.E3,0,N.B3,0, N.C3,0,N.G3,0, N.D3,0,N.A3,0, N.E3,0,N.B3,0,
+            N.C3,0,N.G3,0, N.A2,0,N.E3,0, N.B2,0,N.Fs3,0, N.B2,0,N.Fs3,0,
+            N.E3,0,N.B3,0, N.D3,0,N.A3,0, N.C3,0,N.G3,0, N.B2,0,N.Fs3,0,
+            N.C3,0,N.G3,0, N.D3,0,N.A3,0, N.B2,0,N.Fs3,0, N.E3,0,0,0
+          ],
+          padSeq: [
+            N.E2,0,0,0, N.C3,0,0,0, N.D3,0,0,0, N.E2,0,0,0,
+            N.C3,0,0,0, N.A2,0,0,0, N.B2,0,0,0, N.B2,0,0,0,
+            N.E2,0,0,0, N.D3,0,0,0, N.C3,0,0,0, N.B2,0,0,0,
+            N.C3,0,0,0, N.D3,0,0,0, N.B2,0,0,0, N.E2,0,0,0
+          ]
+        },
+        // 8. 聖瑪麗修道院：聖院征途（120 BPM 激昂交響：雄壯銅管＋高亢二胡＋古箏奔流＋大提琴＋行軍戰鼓）
+        dungeon_3: {
+          label: "《古院征歌》", bpm: 120, lead: "brass", subLead: "erhu", arp: "guzheng", spark: "yangqin", pad: true, vol: 0.056, drumMode: "epic_march",
+          melody: [
+            N.D5,0,N.F5,N.G5, N.A5,0,N.G5,N.F5, N.E5,N.F5,N.G5,N.E5, N.D5,0,N.A4,0,
+            N.D5,N.E5,N.F5,N.A5, N.Bb5,0,N.A5,N.G5, N.A5,0,N.G5,N.F5, N.E5,0,0,0,
+            N.A5,0,N.Bb5,N.A5, N.G5,0,N.F5,N.E5, N.F5,N.G5,N.A5,N.F5, N.E5,0,N.D5,0,
+            N.F5,N.G5,N.A5,N.G5, N.F5,N.E5,N.D5,N.C5, N.D5,0,N.E5,N.Cs5, N.D5,0,0,0
+          ],
+          arpSeq: [
+            N.D4,N.A4,N.F4,N.A4, N.C4,N.G4,N.E4,N.G4, N.Bb3,N.F4,N.D4,N.F4, N.A3,N.E4,N.Cs4,N.E4,
+            N.D4,N.A4,N.F4,N.A4, N.G3,N.D4,N.Bb4,N.D4, N.C4,N.G4,N.E4,N.G4, N.A3,N.E4,N.Cs4,N.A4,
+            N.Bb3,N.F4,N.D4,N.Bb4, N.C4,N.G4,N.E4,N.C5, N.D4,N.A4,N.F4,N.D5, N.A3,N.E4,N.Cs4,N.A4,
+            N.Bb3,N.F4,N.D4,N.F4, N.G3,N.D4,N.Bb3,N.D4, N.A3,N.E4,N.Cs4,N.E4, N.D4,N.A4,N.D5,0
+          ],
+          sparkSeq: [
+            0,0,N.A5,0, 0,0,N.G5,0, 0,0,N.F5,0, 0,0,N.E5,0,
+            0,0,N.A5,0, 0,0,N.Bb5,0, 0,0,N.A5,0, 0,N.E5,0,0,
+            0,0,N.Bb5,0, 0,0,N.G5,0, 0,0,N.A5,0, 0,0,N.E5,0,
+            0,0,N.A5,0, 0,0,N.G5,0, 0,0,N.E5,0, N.D5,0,0,0
+          ],
+          padSeq: [
+            N.D2,0,0,0, N.C3,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.G2,0,0,0, N.C3,0,0,0, N.A2,0,0,0,
+            N.Bb2,0,0,0, N.C3,0,0,0, N.D2,0,0,0, N.A2,0,0,0,
+            N.Bb2,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D2,0,0,0
+          ]
+        },
+        // 9. 高階地下城（4–6）：深淵劫陣（140 BPM 疾風交響武俠：熾熱銅管＋飛馳二胡＋急促琵琶＋揚琴碎玉＋重戰鼓）
+        dungeon_high: {
+          label: "《深淵劫陣》", bpm: 140, lead: "erhu", subLead: "brass", arp: "pipa", spark: "yangqin", pad: true, vol: 0.058, drumMode: "war",
+          melody: [
+            N.E5,N.E5,N.G5,N.B5, N.A5,0,N.G5,N.Fs5, N.E5,N.Fs5,N.G5,N.A5, N.B5,0,N.G5,0,
+            N.E5,N.G5,N.A5,N.B5, N.C6,0,N.B5,N.A5, N.G5,N.Fs5,N.E5,N.Fs5, N.B5,0,0,0,
+            N.B5,N.B5,N.A5,N.G5, N.A5,0,N.G5,N.Fs5, N.G5,N.A5,N.B5,N.A5, N.G5,0,N.Fs5,0,
+            N.E5,N.Fs5,N.G5,N.A5, N.B5,N.A5,N.G5,N.Fs5, N.E5,N.G5,N.Fs5,N.E5, N.E5,0,0,0
+          ],
+          arpSeq: [
+            N.E4,N.B4,N.G4,N.B4, N.D4,N.A4,N.Fs4,N.A4, N.C4,N.G4,N.E4,N.G4, N.B3,N.Fs4,N.D4,N.Fs4,
+            N.E4,N.B4,N.G4,N.E5, N.A3,N.E4,N.C5,N.E4, N.B3,N.Fs4,N.D4,N.B4, N.B3,N.Fs4,N.B4,N.Fs4,
+            N.G3,N.D4,N.B4,N.D4, N.D4,N.A4,N.Fs4,N.A4, N.C4,N.G4,N.E4,N.G4, N.B3,N.Fs4,N.D4,N.Fs4,
+            N.A3,N.E4,N.C5,N.E4, N.G3,N.D4,N.B4,N.D4, N.B3,N.Fs4,N.B4,N.Fs4, N.E4,N.B4,N.E5,0
+          ],
+          sparkSeq: [
+            N.E5,0,N.B5,0, N.A5,0,N.Fs5,0, N.G5,0,N.E5,0, N.B5,0,N.Fs5,0,
+            N.E5,0,N.G5,0, N.C6,0,N.A5,0, N.B5,0,N.Fs5,0, N.B5,0,0,0,
+            N.B5,0,N.G5,0, N.A5,0,N.Fs5,0, N.G5,0,N.E5,0, N.B5,0,N.Fs5,0,
+            N.C6,0,N.A5,0, N.B5,0,N.G5,0, N.B5,0,N.Fs5,0, N.E5,0,0,0
+          ],
+          padSeq: [
+            N.E2,0,0,0, N.D2,0,0,0, N.C3,0,0,0, N.B2,0,0,0,
+            N.E2,0,0,0, N.A2,0,0,0, N.B2,0,0,0, N.B2,0,0,0,
+            N.G2,0,0,0, N.D2,0,0,0, N.C3,0,0,0, N.B2,0,0,0,
+            N.A2,0,0,0, N.G2,0,0,0, N.B2,0,0,0, N.E2,0,0,0
+          ]
+        },
+        // 10. Boss / 稀有怪終焉決戰：152 BPM 燃爆神魔決戰（全編制交響銅管＋竹笛／二胡雙飆＋狂風琵琶＋揚琴＋雙倍戰鼓＋銅鑼鈸）
+        boss: {
+          label: "《終焉決戰》", bpm: 152, lead: "brass", subLead: "dizi", arp: "pipa", spark: "yangqin", pad: true, vol: 0.062, drumMode: "boss",
+          melody: [
+            N.D5,N.D5,N.F5,N.A5, N.C6,0,N.Bb5,N.A5, N.G5,N.A5,N.Bb5,N.A5, N.G5,N.F5,N.E5,N.Cs5,
+            N.D5,N.E5,N.F5,N.G5, N.A5,N.Bb5,N.C6,N.A5, N.G5,N.F5,N.E5,N.D5, N.E5,0,N.A5,0,
+            N.D5,N.F5,N.A5,N.Bb5, N.C6,0,N.Bb5,N.A5, N.G5,N.A5,N.Bb5,N.C6, N.A5,0,N.E5,0,
+            N.F5,N.G5,N.A5,N.Bb5, N.A5,N.G5,N.F5,N.E5, N.D5,N.F5,N.E5,N.Cs5, N.D5,0,0,0
+          ],
+          arpSeq: [
+            N.D4,N.A4,N.F4,N.D5, N.D4,N.A4,N.F4,N.D5, N.Bb3,N.F4,N.D4,N.Bb4, N.A3,N.E4,N.Cs4,N.A4,
+            N.D4,N.A4,N.F4,N.D5, N.G3,N.D4,N.Bb4,N.G4, N.C4,N.G4,N.E4,N.C5, N.A3,N.E4,N.Cs4,N.A4,
+            N.Bb3,N.F4,N.D4,N.Bb4, N.C4,N.G4,N.E4,N.C5, N.D4,N.A4,N.F4,N.D5, N.A3,N.E4,N.Cs4,N.A4,
+            N.Bb3,N.F4,N.D4,N.Bb4, N.G3,N.D4,N.Bb3,N.G4, N.A3,N.E4,N.Cs4,N.E4, N.D4,N.A4,N.D5,0
+          ],
+          sparkSeq: [
+            N.D5,0,N.A5,0, N.C6,0,N.A5,0, N.Bb5,0,N.F5,0, N.A5,0,N.E5,0,
+            N.D5,0,N.A5,0, N.Bb5,0,N.G5,0, N.C6,0,N.G5,0, N.A5,0,N.Cs5,0,
+            N.Bb5,0,N.F5,0, N.C6,0,N.G5,0, N.D5,0,N.A5,0, N.A5,0,N.E5,0,
+            N.Bb5,0,N.F5,0, N.G5,0,N.D5,0, N.A5,0,N.Cs5,0, N.D5,0,0,0
+          ],
+          padSeq: [
+            N.D2,0,0,0, N.D2,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.G2,0,0,0, N.C3,0,0,0, N.A2,0,0,0,
+            N.Bb2,0,0,0, N.C3,0,0,0, N.D2,0,0,0, N.A2,0,0,0,
             N.Bb2,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D2,0,0,0
           ]
         }
       };
 
-      // Procedural stereo concert-hall impulse response for warm, cinematic depth
-      function createHallImpulse(c, seconds = 1.85, decay = 2.6) {
+      // Tight, clear stereo concert-hall impulse response (brilliant without muddiness)
+      function createHallImpulse(c, seconds = 1.15, decay = 3.1) {
         const len = Math.floor(c.sampleRate * seconds);
         const buf = c.createBuffer(2, len, c.sampleRate);
         for (let ch = 0; ch < 2; ch++) {
@@ -854,7 +939,7 @@
           for (let i = 0; i < len; i++) {
             const env = Math.pow(1 - i / len, decay);
             const raw = (Math.random() * 2 - 1) * env;
-            lp = lp * 0.62 + raw * 0.38; // dark, warm hall tail
+            lp = lp * 0.42 + raw * 0.58;
             data[i] = lp;
           }
         }
@@ -867,33 +952,33 @@
           if (!AC) return null;
           ctx = new AC();
           masterComp = ctx.createDynamicsCompressor();
-          masterComp.threshold.setValueAtTime(-16, ctx.currentTime);
-          masterComp.ratio.setValueAtTime(3.5, ctx.currentTime);
+          masterComp.threshold.setValueAtTime(-14, ctx.currentTime);
+          masterComp.ratio.setValueAtTime(3.2, ctx.currentTime);
           masterComp.connect(ctx.destination);
 
-          // BGM Bus -> Warm Lowpass + Presence Dip -> Dry/Wet Stereo Hall Reverb -> Master
+          // BGM Bus -> Bright Orchestral EQ -> Crisp Stereo Hall Reverb -> Master
           bgmBus = ctx.createGain();
-          bgmBus.gain.setValueAtTime(BGM_BASE_GAIN, ctx.currentTime);
+          bgmBus.gain.setValueAtTime(getTargetBgmGain(), ctx.currentTime);
 
           bgmPresDip = ctx.createBiquadFilter();
           bgmPresDip.type = "peaking";
-          bgmPresDip.frequency.setValueAtTime(2200, ctx.currentTime);
-          bgmPresDip.Q.setValueAtTime(1.1, ctx.currentTime);
-          bgmPresDip.gain.setValueAtTime(-4.5, ctx.currentTime);
+          bgmPresDip.frequency.setValueAtTime(2400, ctx.currentTime);
+          bgmPresDip.Q.setValueAtTime(1.0, ctx.currentTime);
+          bgmPresDip.gain.setValueAtTime(-1.2, ctx.currentTime);
 
           bgmToneEq = ctx.createBiquadFilter();
           bgmToneEq.type = "lowpass";
-          bgmToneEq.frequency.setValueAtTime(2600, ctx.currentTime);
-          bgmToneEq.Q.setValueAtTime(0.6, ctx.currentTime);
+          bgmToneEq.frequency.setValueAtTime(5200, ctx.currentTime);
+          bgmToneEq.Q.setValueAtTime(0.55, ctx.currentTime);
 
           bgmDry = ctx.createGain();
-          bgmDry.gain.setValueAtTime(0.70, ctx.currentTime);
+          bgmDry.gain.setValueAtTime(0.82, ctx.currentTime);
 
           bgmWet = ctx.createGain();
-          bgmWet.gain.setValueAtTime(0.44, ctx.currentTime);
+          bgmWet.gain.setValueAtTime(0.26, ctx.currentTime);
 
           bgmReverb = ctx.createConvolver();
-          bgmReverb.buffer = createHallImpulse(ctx, 1.85, 2.6);
+          bgmReverb.buffer = createHallImpulse(ctx, 1.15, 3.1);
 
           bgmBus.connect(bgmPresDip);
           bgmPresDip.connect(bgmToneEq);
@@ -905,25 +990,59 @@
 
           // Crisp SFX Bus layered cleanly ON TOP of BGM
           sfxBus = ctx.createGain();
-          sfxBus.gain.setValueAtTime(0.95, ctx.currentTime);
+          sfxBus.gain.setValueAtTime(getTargetSfxGain(), ctx.currentTime);
           sfxBus.connect(masterComp);
         }
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
         return ctx;
       }
 
-      // Gently duck BGM for a moment when major combat/skill SFX hit
-      function duckBGM(amount = 0.24, holdSec = 0.36) {
-        if (!ctx || !bgmBus) return;
+      // Gently duck BGM proportionally when major combat/skill SFX hit
+      function duckBGM(ratio = 0.65, holdSec = 0.34) {
+        if (!ctx || !bgmBus || muted || bgmVolume <= 0.01) return;
+        const target = getTargetBgmGain();
         const now = ctx.currentTime;
         bgmBus.gain.cancelScheduledValues(now);
         bgmBus.gain.setValueAtTime(bgmBus.gain.value, now);
-        bgmBus.gain.linearRampToValueAtTime(amount, now + 0.035);
-        bgmBus.gain.linearRampToValueAtTime(BGM_BASE_GAIN, now + holdSec);
+        bgmBus.gain.linearRampToValueAtTime(Math.max(0.0001, target * ratio), now + 0.03);
+        bgmBus.gain.linearRampToValueAtTime(target, now + holdSec);
+      }
+
+      function setBgmVolume(v) {
+        bgmVolume = Math.max(0, Math.min(1, Number(v) || 0));
+        if (bgmVolume > 0 && muted) {
+          muted = false;
+          const btn = document.getElementById("hdr-audio-btn");
+          if (btn) btn.textContent = "🔊";
+        }
+        saveAudioPrefs();
+        const c = ensureCtx();
+        if (c && bgmBus) {
+          bgmBus.gain.cancelScheduledValues(c.currentTime);
+          bgmBus.gain.setTargetAtTime(getTargetBgmGain(), c.currentTime, 0.04);
+        }
+        if (!muted && !bgmTimer) syncSceneBGM();
+      }
+
+      function setSfxVolume(v) {
+        sfxVolume = Math.max(0, Math.min(1, Number(v) || 0));
+        if (sfxVolume > 0 && muted) {
+          muted = false;
+          const btn = document.getElementById("hdr-audio-btn");
+          if (btn) btn.textContent = "🔊";
+        }
+        saveAudioPrefs();
+        const c = ensureCtx();
+        if (c && sfxBus) {
+          sfxBus.gain.cancelScheduledValues(c.currentTime);
+          sfxBus.gain.setTargetAtTime(getTargetSfxGain(), c.currentTime, 0.03);
+        }
       }
 
       function playTone(freq, dur, type = "triangle", vol = 0.08, delay = 0, freqEnd = null, isBgm = false) {
         if (muted || !freq) return;
+        if (isBgm && bgmVolume <= 0.001) return;
+        if (!isBgm && sfxVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime + delay;
@@ -931,12 +1050,12 @@
         const gain = c.createGain();
         const filt = c.createBiquadFilter();
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(isBgm ? 1200 : (type === "sawtooth" || type === "square" ? 1450 : 2800), now);
+        filt.frequency.setValueAtTime(isBgm ? 2200 : (type === "sawtooth" || type === "square" ? 1600 : 3200), now);
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
         if (freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + dur);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + (isBgm ? 0.035 : 0.015));
+        gain.gain.linearRampToValueAtTime(vol, now + (isBgm ? 0.02 : 0.012));
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(filt);
         filt.connect(gain);
@@ -945,52 +1064,56 @@
         osc.stop(now + dur + 0.03);
       }
 
-      // Lush orchestral cello/viola string pad (warm low-mid carpet)
-      function playStringEnsemble(freq, dur, vol = 0.032) {
-        if (muted || !freq) return;
+      // 1. Bright Symphonic String Ensemble (Violins + Violas + Cellos)
+      function playStringEnsemble(freq, dur, vol = 0.036) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime;
         const filt = c.createBiquadFilter();
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(720, now);
-        filt.Q.setValueAtTime(0.7, now);
+        filt.frequency.setValueAtTime(1900, now);
+        filt.Q.setValueAtTime(0.6, now);
         const gain = c.createGain();
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.28, dur * 0.30));
-        gain.gain.setValueAtTime(vol * 0.85, now + dur * 0.72);
+        gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.18, dur * 0.22));
+        gain.gain.setValueAtTime(vol * 0.88, now + dur * 0.72);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        [-5, 0, 5].forEach((det, idx) => {
+        [
+          { mult: 1, det: -4.5, t: "sawtooth" },
+          { mult: 1, det: 4.5, t: "sawtooth" },
+          { mult: 2, det: 2.0, t: "triangle" }
+        ].forEach(v => {
           const osc = c.createOscillator();
-          osc.type = idx === 1 ? "triangle" : "sawtooth";
-          osc.frequency.setValueAtTime(idx === 1 ? freq * 2 : freq, now);
-          osc.detune.setValueAtTime(det, now);
+          osc.type = v.t;
+          osc.frequency.setValueAtTime(freq * v.mult, now);
+          osc.detune.setValueAtTime(v.det, now);
           osc.connect(filt);
           osc.start(now);
-          osc.stop(now + dur + 0.05);
+          osc.stop(now + dur + 0.04);
         });
         filt.connect(gain);
         gain.connect(bgmBus);
       }
 
-      // Noble Orchestral French Horn (signature heroic SRPG brass lead)
-      function playFrenchHorn(freq, dur, vol = 0.048, delay = 0) {
-        if (muted || !freq) return;
+      // 2. Heroic Orchestral Brass Fanfare (French Horn + Trumpet punch)
+      function playBrassFanfare(freq, dur, vol = 0.052, delay = 0) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime + delay;
         const filt = c.createBiquadFilter();
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(Math.max(260, freq * 0.9), now);
-        filt.frequency.linearRampToValueAtTime(Math.min(1350, freq * 2.5), now + Math.min(0.14, dur * 0.3));
-        filt.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.4), now + dur);
-        filt.Q.setValueAtTime(0.9, now);
+        filt.frequency.setValueAtTime(Math.max(420, freq * 1.1), now);
+        filt.frequency.linearRampToValueAtTime(Math.min(2800, freq * 3.8), now + Math.min(0.08, dur * 0.25));
+        filt.frequency.exponentialRampToValueAtTime(Math.max(550, freq * 1.9), now + dur);
+        filt.Q.setValueAtTime(1.1, now);
         const gain = c.createGain();
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.075);
-        gain.gain.setValueAtTime(vol * 0.86, now + Math.max(0.09, dur * 0.72));
+        gain.gain.linearRampToValueAtTime(vol, now + 0.032);
+        gain.gain.setValueAtTime(vol * 0.88, now + Math.max(0.06, dur * 0.72));
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        [-3.5, 3.5].forEach(det => {
+        [-4.0, 4.0].forEach(det => {
           const osc = c.createOscillator();
           osc.type = "sawtooth";
           osc.frequency.setValueAtTime(freq, now);
@@ -1003,23 +1126,94 @@
         gain.connect(bgmBus);
       }
 
-      // Warm Plucked Cello / Contrabass Pizzicato (tactical SRPG ostinato)
-      function playPizzicato(freq, dur, vol = 0.036, delay = 0) {
-        if (muted || !freq) return;
+      // 3. Snappy Martial Pipa (琵琶：清脆俐落武俠撥弦靈魂)
+      function playPipa(freq, dur, vol = 0.048, delay = 0) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime + delay;
-        const d = Math.min(dur, 0.24);
+        const d = Math.min(dur, 0.26);
+        const osc = c.createOscillator();
+        const osc2 = c.createOscillator();
+        const g2 = c.createGain();
+        const filt = c.createBiquadFilter();
+        const gain = c.createGain();
+        osc.type = "sawtooth";
+        osc2.type = "triangle";
+        osc.frequency.setValueAtTime(freq * 1.006, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.018);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        g2.gain.setValueAtTime(0.28, now);
+        filt.type = "bandpass";
+        filt.frequency.setValueAtTime(Math.min(4400, freq * 4.5), now);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(550, freq * 1.5), now + d);
+        filt.Q.setValueAtTime(1.4, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        osc.connect(filt);
+        osc2.connect(g2);
+        g2.connect(filt);
+        filt.connect(gain);
+        gain.connect(bgmBus);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + d + 0.02);
+        osc2.stop(now + d + 0.02);
+      }
+
+      // 4. Sparkling Yangqin / Hammered Dulcimer (揚琴：清越晶瑩擊弦點綴)
+      function playYangqin(freq, dur, vol = 0.038, delay = 0) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const d = Math.min(dur, 0.36);
+        const osc1 = c.createOscillator();
+        const osc2 = c.createOscillator();
+        const g2 = c.createGain();
+        const filt = c.createBiquadFilter();
+        const gain = c.createGain();
+        osc1.type = "triangle";
+        osc2.type = "sine";
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 3.0, now);
+        osc2.detune.setValueAtTime(5, now);
+        g2.gain.setValueAtTime(0.18, now);
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(Math.min(5400, freq * 6.0), now);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(800, freq * 1.6), now + d);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        osc1.connect(filt);
+        osc2.connect(g2);
+        g2.connect(filt);
+        filt.connect(gain);
+        gain.connect(bgmBus);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + d + 0.02);
+        osc2.stop(now + d + 0.02);
+      }
+
+      // 5. Crisp Bouncy Cello / Bass Pizzicato
+      function playPizzicato(freq, dur, vol = 0.044, delay = 0) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const d = Math.min(dur, 0.22);
         const osc = c.createOscillator();
         const filt = c.createBiquadFilter();
         const gain = c.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, now);
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(Math.min(1400, freq * 4.0), now);
-        filt.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 1.2), now + d);
+        filt.frequency.setValueAtTime(Math.min(2000, freq * 5.0), now);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(220, freq * 1.3), now + d);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.007);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.006);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + d);
         osc.connect(filt);
         filt.connect(gain);
@@ -1028,9 +1222,11 @@
         osc.stop(now + d + 0.02);
       }
 
-      // Silk-string Plucked Guzheng / Pipa (warmed filter, gentle overtone)
-      function playGuzheng(freq, dur, vol = 0.042, delay = 0, isBgm = true) {
+      // 6. Bright Silk-string Guzheng (古箏：開闊明快撥弦)
+      function playGuzheng(freq, dur, vol = 0.046, delay = 0, isBgm = true) {
         if (muted || !freq) return;
+        if (isBgm && bgmVolume <= 0.001) return;
+        if (!isBgm && sfxVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime + delay;
@@ -1039,17 +1235,17 @@
         const filt = c.createBiquadFilter();
         const gain = c.createGain();
         osc.type = "triangle";
-        osc2.type = "sine";
+        osc2.type = "sawtooth";
         osc.frequency.setValueAtTime(freq, now);
         osc2.frequency.setValueAtTime(freq * 2, now);
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(isBgm ? Math.min(2400, freq * 4.5) : Math.min(4800, freq * 6.5), now);
-        filt.frequency.exponentialRampToValueAtTime(Math.max(260, freq * 1.25), now + dur);
+        filt.frequency.setValueAtTime(isBgm ? Math.min(4200, freq * 6.0) : Math.min(5000, freq * 7.0), now);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(360, freq * 1.35), now + dur);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.006);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         const g2 = c.createGain();
-        g2.gain.setValueAtTime(isBgm ? 0.14 : 0.22, now);
+        g2.gain.setValueAtTime(0.18, now);
         osc.connect(filt);
         osc2.connect(g2);
         g2.connect(filt);
@@ -1061,9 +1257,9 @@
         osc2.stop(now + dur + 0.03);
       }
 
-      // Warm Expressive Erhu / Bowed String (controlled glide, mellow tone)
-      function playErhu(freq, dur, vol = 0.042, delay = 0) {
-        if (muted || !freq) return;
+      // 7. Heroic Expressive Erhu (二胡：剛柔並濟，英武拉弦)
+      function playErhu(freq, dur, vol = 0.048, delay = 0) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime + delay;
@@ -1073,22 +1269,22 @@
         const filt = c.createBiquadFilter();
         const gain = c.createGain();
         osc.type = "sawtooth";
-        if (dur >= 0.42) {
+        if (dur >= 0.34) {
           osc.frequency.setValueAtTime(freq * 0.985, now);
-          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.065);
+          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.045);
         } else {
           osc.frequency.setValueAtTime(freq, now);
         }
-        lfo.frequency.setValueAtTime(5.0, now);
-        lfoGain.gain.setValueAtTime(freq * 0.006, now);
+        lfo.frequency.setValueAtTime(5.4, now);
+        lfoGain.gain.setValueAtTime(freq * 0.007, now);
         lfo.connect(lfoGain);
         lfoGain.connect(osc.frequency);
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(Math.min(1550, freq * 2.1), now);
-        filt.Q.setValueAtTime(1.1, now);
+        filt.frequency.setValueAtTime(Math.min(2600, freq * 2.8), now);
+        filt.Q.setValueAtTime(1.2, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.075);
-        gain.gain.setValueAtTime(vol * 0.85, now + Math.max(0.09, dur * 0.72));
+        gain.gain.linearRampToValueAtTime(vol, now + 0.045);
+        gain.gain.setValueAtTime(vol * 0.88, now + Math.max(0.06, dur * 0.72));
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(filt);
         filt.connect(gain);
@@ -1099,9 +1295,11 @@
         lfo.stop(now + dur + 0.03);
       }
 
-      // Warm Bamboo Xiao / Mellow Dizi (never shrill)
-      function playXiao(freq, dur, vol = 0.042, delay = 0, isBgm = true) {
+      // 8. Bright Singing Chinese Dizi (竹笛：清越飛揚，明快不悶)
+      function playDizi(freq, dur, vol = 0.048, delay = 0, isBgm = true) {
         if (muted || !freq) return;
+        if (isBgm && bgmVolume <= 0.001) return;
+        if (!isBgm && sfxVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime + delay;
@@ -1114,18 +1312,19 @@
         const gain = c.createGain();
         osc.type = "sine";
         osc2.type = "triangle";
-        osc.frequency.setValueAtTime(freq * 0.994, now);
-        osc.frequency.linearRampToValueAtTime(freq, now + 0.055);
-        osc2.frequency.setValueAtTime(freq, now);
-        g2.gain.setValueAtTime(0.16, now);
-        lfo.frequency.setValueAtTime(4.8, now);
-        lfoG.gain.setValueAtTime(freq * 0.005, now);
+        osc.frequency.setValueAtTime(freq * 0.992, now);
+        osc.frequency.linearRampToValueAtTime(freq, now + 0.032);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        g2.gain.setValueAtTime(0.14, now);
+        lfo.frequency.setValueAtTime(5.4, now);
+        lfoG.gain.setValueAtTime(freq * 0.006, now);
         lfo.connect(lfoG);
         lfoG.connect(osc.frequency);
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(isBgm ? 1850 : 3200, now);
+        filt.frequency.setValueAtTime(3800, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.07);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.036);
+        gain.gain.setValueAtTime(vol * 0.85, now + Math.max(0.05, dur * 0.72));
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(filt);
         osc2.connect(g2);
@@ -1140,14 +1339,9 @@
         lfo.stop(now + dur + 0.03);
       }
 
-      // Keep playDizi alias for SFX compatibility
-      function playDizi(freq, dur, vol = 0.05, delay = 0, isBgm = true) {
-        playXiao(freq, dur, vol, delay, isBgm);
-      }
-
-      // Deep Warm Orchestral Timpani (replaces loud boomy raw kicks)
-      function playTimpani(freq = 78, dur = 0.30, vol = 0.052) {
-        if (muted) return;
+      // 9. Punchy Chinese War Drum / Da-Gu (中國堂鼓／戰鼓：爽快有力！)
+      function playWarDrum(freq = 104, dur = 0.22, vol = 0.082) {
+        if (muted || bgmVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime;
@@ -1155,13 +1349,12 @@
         const filt = c.createBiquadFilter();
         const gain = c.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq * 1.25, now);
-        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.06);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(36, freq * 0.86), now + dur);
+        osc.frequency.setValueAtTime(freq * 1.55, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.62, now + dur);
         filt.type = "lowpass";
-        filt.frequency.setValueAtTime(260, now);
+        filt.frequency.setValueAtTime(380, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.006);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(filt);
         filt.connect(gain);
@@ -1170,8 +1363,11 @@
         osc.stop(now + dur + 0.03);
       }
 
+      // 10. Crisp Percussion: Woodblock / Snare / Cymbal / Bronze Gong
       function playNoise(dur, vol = 0.09, filterFreq = 1200, delay = 0, isBgm = false) {
         if (muted) return;
+        if (isBgm && bgmVolume <= 0.001) return;
+        if (!isBgm && sfxVolume <= 0.001) return;
         const c = ensureCtx();
         if (!c) return;
         const now = c.currentTime + delay;
@@ -1195,10 +1391,12 @@
 
       function playInstrument(kind, freq, dur, vol) {
         if (!freq) return;
-        if (kind === "horn") playFrenchHorn(freq, dur, vol);
+        if (kind === "brass" || kind === "horn") playBrassFanfare(freq, dur, vol);
         else if (kind === "erhu") playErhu(freq, dur, vol);
+        else if (kind === "pipa") playPipa(freq, dur, vol);
+        else if (kind === "yangqin") playYangqin(freq, dur, vol);
         else if (kind === "guzheng") playGuzheng(freq, dur, vol, 0, true);
-        else if (kind === "xiao" || kind === "dizi") playXiao(freq, dur, vol, 0, true);
+        else if (kind === "dizi" || kind === "xiao") playDizi(freq, dur, vol, 0, true);
         else if (kind === "pizz") playPizzicato(freq, dur, vol);
         else playTone(freq, dur, "triangle", vol, 0, null, true);
       }
@@ -1209,55 +1407,65 @@
         if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
         const tr = TRACKS[trackName];
         if (!tr) return;
-        // Smooth gentle fade-in on scene track change
         if (ctx && bgmBus && !muted) {
           const now = ctx.currentTime;
           bgmBus.gain.cancelScheduledValues(now);
-          bgmBus.gain.setValueAtTime(0.06, now);
-          bgmBus.gain.linearRampToValueAtTime(BGM_BASE_GAIN, now + 0.45);
+          bgmBus.gain.setValueAtTime(Math.max(0.0001, getTargetBgmGain() * 0.25), now);
+          bgmBus.gain.linearRampToValueAtTime(getTargetBgmGain(), now + 0.30);
         }
         stepIdx = 0;
         const stepMs = Math.round((60 / tr.bpm / 2) * 1000);
         const stepSec = stepMs / 1000;
         bgmTimer = setInterval(() => {
-          if (muted || !ctx || ctx.state !== "running") return;
+          if (muted || bgmVolume <= 0.001 || !ctx || ctx.state !== "running") return;
           const idx = stepIdx % tr.melody.length;
           const m = tr.melody[idx];
           const a = tr.arpSeq ? tr.arpSeq[stepIdx % tr.arpSeq.length] : 0;
+          const sp = tr.sparkSeq ? tr.sparkSeq[stepIdx % tr.sparkSeq.length] : 0;
           const p = tr.padSeq ? tr.padSeq[stepIdx % tr.padSeq.length] : 0;
 
-          // Alternate between lead and subLead across B/D phrases for symphonic variety
+          // Alternate lead and subLead across phrases for rich orchestral+Chinese interplay
           const phrase = Math.floor(idx / 16);
           const leadVoice = (tr.subLead && (phrase === 1 || phrase === 3)) ? tr.subLead : tr.lead;
-          if (m) playInstrument(leadVoice, m, stepSec * 2.4, tr.vol);
-          if (a) playInstrument(tr.arp || "guzheng", a, stepSec * 1.35, tr.vol * 0.52);
+          if (m) playInstrument(leadVoice, m, stepSec * 2.1, tr.vol);
+          if (a) playInstrument(tr.arp || "pipa", a, stepSec * 1.2, tr.vol * 0.62);
+          if (sp) playInstrument(tr.spark || "yangqin", sp, stepSec * 1.4, tr.vol * 0.48);
           if (p) {
-            if (tr.pad) playStringEnsemble(p, stepSec * 4.3, tr.vol * 0.62);
-            playTone(p, stepSec * 3.4, "sine", tr.vol * 0.48, 0, null, true);
+            if (tr.pad) playStringEnsemble(p, stepSec * 4.1, tr.vol * 0.52);
+            playPizzicato(p * 2, stepSec * 1.5, tr.vol * 0.45);
           }
 
           const s = stepIdx % 16;
           if (tr.drumMode === "wood") {
-            if (s === 0 || s === 8) playTone(360, 0.045, "sine", 0.015, 0, 260, true);
-          } else if (tr.drumMode === "epic_slow") {
-            if (s === 0) playTimpani(74, 0.36, 0.048);
-            if (s === 8) playTimpani(66, 0.30, 0.036);
-            if (s === 12) playNoise(0.09, 0.014, 1100, 0, true);
+            if (s % 4 === 0) playTone(620, 0.035, "sine", 0.022, 0, 420, true);
+            if (s === 6 || s === 14) playTone(760, 0.028, "sine", 0.015, 0, 540, true);
+          } else if (tr.drumMode === "lively_wood") {
+            if (s % 4 === 0) playWarDrum(118, 0.12, 0.045);
+            if (s % 4 === 2) playTone(680, 0.032, "sine", 0.024, 0, 480, true);
+            if (s === 15) playTone(820, 0.028, "sine", 0.018, 0, 600, true);
+          } else if (tr.drumMode === "epic_march") {
+            if (s === 0 || s === 8 || s === 10) playWarDrum(98, 0.24, 0.075);
+            if (s === 4 || s === 12) playNoise(0.06, 0.032, 2400, 0, true);
+            if (stepIdx % 32 === 0) playNoise(0.32, 0.028, 3800, 0, true);
           } else if (tr.drumMode === "march") {
-            if (s === 0 || s === 8) playTimpani(82, 0.24, 0.048);
-            if (s === 4 || s === 12) playNoise(0.055, 0.016, 1300, 0, true);
-            if (s === 14) playTimpani(96, 0.14, 0.034);
+            if (s % 4 === 0 || s === 14) playWarDrum(106, 0.18, 0.078);
+            if (s % 4 === 2) playNoise(0.055, 0.034, 2600, 0, true);
+            if (stepIdx % 32 === 0) playNoise(0.28, 0.026, 3600, 0, true);
+          } else if (tr.drumMode === "agile") {
+            if (s === 0 || s === 6 || s === 10) playWarDrum(114, 0.14, 0.068);
+            if (s === 4 || s === 12) playNoise(0.05, 0.036, 2800, 0, true);
+            if (s === 2 || s === 14) playTone(740, 0.028, "sine", 0.022, 0, 520, true);
           } else if (tr.drumMode === "war") {
-            if (s === 0 || s === 6 || s === 10) playTimpani(80, 0.22, 0.052);
-            if (s === 4 || s === 12) playNoise(0.06, 0.020, 1450, 0, true);
-            if (stepIdx % 32 === 0) playNoise(0.32, 0.018, 720, 0, true);
+            if (s === 0 || s === 4 || s === 10 || s === 14) playWarDrum(104, 0.18, 0.085);
+            if (s === 2 || s === 6 || s === 12) playNoise(0.055, 0.042, 2700, 0, true);
+            if (stepIdx % 32 === 0) playNoise(0.34, 0.036, 3800, 0, true);
           } else if (tr.drumMode === "boss") {
-            if (s === 0 || s === 4 || s === 8 || s === 12) playTimpani(78, 0.20, 0.058);
-            if (s === 14 || s === 15) playTimpani(94, 0.12, 0.040);
-            if (s === 2 || s === 10) playNoise(0.06, 0.024, 1600, 0, true);
+            if (s % 2 === 0 || s === 15) playWarDrum(108, 0.16, 0.092);
+            if (s === 2 || s === 6 || s === 10 || s === 14) playNoise(0.055, 0.048, 2900, 0, true);
             if (stepIdx % 32 === 0) {
-              playNoise(0.55, 0.028, 620, 0, true);
-              playTone(146.8, 0.55, "sine", 0.032, 0, 132, true);
+              playNoise(0.52, 0.045, 920, 0, true);
+              playNoise(0.38, 0.038, 4200, 0, true);
+              playTone(196, 0.45, "triangle", 0.042, 0, 174, true);
             }
           }
           stepIdx++;
@@ -1266,7 +1474,7 @@
 
       function playNoiseSweep(dur, vol, freqStart, freqEnd, filterType = "bandpass", delay = 0) {
         const c = ensureCtx();
-        if (!c || muted || c.state !== "running") return;
+        if (!c || muted || sfxVolume <= 0.001 || c.state !== "running") return;
         const now = c.currentTime + delay;
         const buf = c.createBuffer(1, Math.max(1, Math.floor(c.sampleRate * dur)), c.sampleRate);
         const data = buf.getChannelData(0);
@@ -1293,10 +1501,10 @@
 
       // All SFX route through sfxBus so they cleanly layer ON TOP of BGM!
       function playSFX(name) {
-        if (muted) return;
+        if (muted || sfxVolume <= 0.001) return;
         ensureCtx();
         if (name !== "ui_click" && !name.startsWith("gather_")) {
-          duckBGM(0.22, 0.42);
+          duckBGM(0.65, 0.36);
         }
         if (name === "player_attack") {
           playNoiseSweep(0.075, 0.16, 3400, 1100, "bandpass", 0);
@@ -1395,7 +1603,9 @@
 
       function playTitleBGM() {
         muted = false;
+        saveAudioPrefs();
         ensureCtx();
+        if (ctx && bgmBus) bgmBus.gain.setTargetAtTime(getTargetBgmGain(), ctx.currentTime, 0.04);
         startBGM("title");
         const cBtn = document.getElementById("cover-audio-btn");
         if (cBtn) cBtn.textContent = "🎵 播放中";
@@ -1403,7 +1613,10 @@
 
       function toggle() {
         muted = !muted;
+        saveAudioPrefs();
         if (!muted) { ensureCtx(); syncSceneBGM(); }
+        if (ctx && bgmBus) bgmBus.gain.setTargetAtTime(getTargetBgmGain(), ctx.currentTime, 0.04);
+        if (ctx && sfxBus) sfxBus.gain.setTargetAtTime(getTargetSfxGain(), ctx.currentTime, 0.03);
         const btn = document.getElementById("hdr-audio-btn");
         if (btn) btn.textContent = muted ? "🔇" : "🔊";
         const curLabel = TRACKS[currentTrack] ? TRACKS[currentTrack].label : "";
@@ -1411,6 +1624,8 @@
       }
 
       document.addEventListener("pointerdown", () => {
+        const btn = document.getElementById("hdr-audio-btn");
+        if (btn) btn.textContent = muted ? "🔇" : "🔊";
         if (!muted) { ensureCtx(); syncSceneBGM(); }
       }, { once: true });
 
@@ -1421,7 +1636,14 @@
         playSFX("ui_click");
       });
 
-      return { playSFX, syncSceneBGM, playTitleBGM, toggle, isMuted: () => muted, getTrackLabel: () => (TRACKS[currentTrack] ? TRACKS[currentTrack].label : "") };
+      return {
+        playSFX, syncSceneBGM, playTitleBGM, toggle,
+        setBgmVolume, setSfxVolume,
+        getBgmVolume: () => bgmVolume,
+        getSfxVolume: () => sfxVolume,
+        isMuted: () => muted,
+        getTrackLabel: () => (TRACKS[currentTrack] ? TRACKS[currentTrack].label : "")
+      };
     })();
 
     // =========================================================================
@@ -3316,6 +3538,55 @@
         return;
       }
       _devTapTimer = setTimeout(() => { _devTapCount = 0; }, 2500);
+    }
+
+    function openAudioSettingsModal() {
+      const root = document.getElementById("modal-root");
+      if (!root) return;
+      const bgmPct = Math.round(SoundEngine.getBgmVolume() * 100);
+      const sfxPct = Math.round(SoundEngine.getSfxVolume() * 100);
+      const isMuted = SoundEngine.isMuted();
+      const trackLabel = SoundEngine.getTrackLabel() || "《鐵壁長街》";
+      root.classList.remove("hidden");
+      root.innerHTML = `
+        <div class="gilded-frame rounded-xl w-full max-w-[380px] p-4 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-[rgba(207,166,84,0.35)] pb-2">
+            <div>
+              <h2 class="text-base font-bold text-[#f0cf85]">🔊 音樂與音效設定</h2>
+              <p class="text-[11px] text-[#9fa7b5]">現正播放：<span class="text-[#fde047]">${trackLabel}</span></p>
+            </div>
+            <button onclick="closeModal()" class="text-[#9fa7b5] hover:text-white px-2">✕</button>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-[#121722] border border-[#2c3545] rounded-lg p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[#e7dfd0]">🎵 背景音樂音量（BGM）</span>
+                <span id="audio-bgm-pct" class="font-mono text-[#f0cf85] font-bold">${bgmPct}%</span>
+              </div>
+              <input id="audio-bgm-slider" type="range" min="0" max="100" step="2" value="${bgmPct}"
+                oninput="const v=Number(this.value); document.getElementById('audio-bgm-pct').textContent=v+'%'; SoundEngine.setBgmVolume(v/100);"
+                class="w-full accent-[#cfa654] cursor-pointer" />
+            </div>
+            <div class="bg-[#121722] border border-[#2c3545] rounded-lg p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[#e7dfd0]">⚔️ 特效音效音量（SFX）</span>
+                <span id="audio-sfx-pct" class="font-mono text-[#93c5fd] font-bold">${sfxPct}%</span>
+              </div>
+              <input id="audio-sfx-slider" type="range" min="0" max="100" step="2" value="${sfxPct}"
+                oninput="const v=Number(this.value); document.getElementById('audio-sfx-pct').textContent=v+'%'; SoundEngine.setSfxVolume(v/100);"
+                onchange="SoundEngine.playSFX('skill_cast');"
+                class="w-full accent-[#60a5fa] cursor-pointer" />
+              <div class="flex justify-end pt-0.5">
+                <button onclick="SoundEngine.playSFX('player_attack');" class="text-[11px] px-2.5 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#93c5fd] hover:border-[#93c5fd]">⚔️ 試聽戰鬥特效</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="SoundEngine.toggle(); openAudioSettingsModal();" class="flex-1 py-2 rounded-lg gilded-btn text-xs font-bold">${isMuted ? '🔊 恢復聲音' : '🔇 一鍵靜音'}</button>
+            <button onclick="closeModal()" class="flex-1 py-2 rounded-lg gilded-btn-primary text-xs font-bold">完成</button>
+          </div>
+        </div>
+      `;
     }
 
     function resetGameSave() {
@@ -9077,7 +9348,10 @@
                       </div>
                     </div>
 
-                    <button onclick="openRestartGameModal()" class="w-full py-1.5 rounded gilded-btn-danger text-xs">🔄 重新開始新遊戲（重置本地存檔）</button>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button onclick="openAudioSettingsModal()" class="w-full py-1.5 rounded gilded-btn text-xs">🔊 音量設定（背景／特效）</button>
+                      <button onclick="openRestartGameModal()" class="w-full py-1.5 rounded gilded-btn-danger text-xs">🔄 重新開始新遊戲</button>
+                    </div>
                   </div>
                 `;
               })()}
@@ -9228,7 +9502,8 @@
                 </div>
               </div>
             `}
-            <div class="pt-2 border-t border-[rgba(207,166,84,0.22)]">
+            <div class="pt-2 border-t border-[rgba(207,166,84,0.22)] grid grid-cols-2 gap-2">
+              <button onclick="openAudioSettingsModal()" class="w-full py-2 rounded-lg gilded-btn text-xs">🔊 音量設定</button>
               <button onclick="openRestartGameModal()" class="w-full py-2 rounded-lg gilded-btn-danger text-xs">🔄 重新開始新遊戲</button>
             </div>
           </div>
