@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.9</title>
+  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v3.0</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0f14'/%3E%3Cpath d='M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z' fill='%231b222e' stroke='%23cfa654' stroke-width='4'/%3E%3Cpath d='M32 16 V48 M22 28 H42' stroke='%23f0cf85' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -489,7 +489,7 @@
         <span class="text-[11px] font-bold tracking-[0.2em] text-[#f0cf85] bg-[#0c1018]/75 border border-[rgba(207,166,84,0.5)] px-2.5 py-1 rounded-full backdrop-blur-sm">北境鐵壁領</span>
         <div class="flex items-center gap-1.5">
           <button id="cover-audio-btn" onclick="event.stopPropagation(); SoundEngine.playTitleBGM();" class="text-[11px] font-bold text-[#fde047] bg-[#0c1018]/80 border border-[rgba(240,207,133,0.55)] px-2.5 py-1 rounded-full backdrop-blur-sm hover:bg-[#2a2315]">🔊 開場配樂</button>
-          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.9</span>
+          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v3.0</span>
         </div>
       </div>
 
@@ -563,7 +563,7 @@
               <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 探索中</span>
             </div>
           </div>
-          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.9</span>
+          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v3.0</span>
         </div>
       </header>
 
@@ -3202,7 +3202,27 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
       ["斜坡安全", "私人樓宇旁若有護土牆或人造斜坡，牆身常見一排整齊的「去水孔（排水孔／Weep Holes）」，業主保養時應如何處理？", "保持去水孔暢通切勿封堵，以便排走坡內地下水減低水壓", "用水泥將去水孔全數封死以免雨水流出", "將植物根系塞滿去水孔作綠化裝飾", "封堵去水孔會令暴雨時坡內地下水位急升，大幅增加擋土牆推力並誘發山泥傾瀉或護土牆倒塌。"],
       ["施工安全", "大廈外牆搭建竹棚或金屬棚架進行維修工程時，以下哪項屬於保障路人與工友安全的重要措施？", "加設合規格的保護網／阻燃圍網、斜柵（安全擋板）及穩固連牆器", "為減輕重量拆走所有連牆器與保護網", "只在夜間拆棚而不設任何圍封警示", "合格棚架須配置穩固連牆器、安全斜柵及阻燃防護網，防止工具、碎石或物料高空墮下危及行人安全。"],
       ["分間單位", "將住宅單位違規分間成多個細小單位（不當劏房）時，在建築結構與消防安全上最常見的兩大隱患是什麼？", "加建厚磚牆及升高地台造成樓板超荷載，且改動出入口阻礙火警逃生", "僅會令屋內 Wi-Fi 訊號稍弱", "會令全幢大廈水壓過高而無法關水龍頭", "不當分間工程常因過度加建磚牆或升高地台導致結構超載，同時亦容易破壞耐火間牆及縮窄逃生走道。"],
-      ["天台安全", "在私人大廈天台或平台擅自搭建密封式鐵皮屋或玻璃屋（天台僭建物），最直接違反哪兩項樓宇安全原則？", "阻礙火警發生時住戶前往天台庇護／逃生，並容易破壞天台防水層導致頂層滲水", "只會令天台太陽能變多", "完全合法且能替全幢大廈擋風遮雨", "天台常作為緊急庇護及逃生空間，僭建物不僅封死逃生路線、增加額外結構荷載，鑽孔固定亦會刺穿防水層引致嚴重滲水。"]
+      ["天台安全", "在私人大廈天台或平台擅自搭建密封式鐵皮屋或玻璃屋（天台僭建物），最直接違反哪兩項樓宇安全原則？", "阻礙火警發生時住戶前往天台庇護／逃生，並容易破壞天台防水層導致頂層滲水", "只會令天台太陽能變多", "完全合法且能替全幢大廈擋風遮雨", "天台常作為緊急庇護及逃生空間，僭建物不僅封死逃生路線、增加額外結構荷載，鑽孔固定亦會刺穿防水層引致嚴重滲水。"],
+      ["豁免工程", "根據《建築物條例》第 41(3) 條，以下哪類室內裝修工程屬於「豁免管制建築工程」，無須事先獲屋宇署批准圖則？", "不涉及建築物結構及消防逃生的室內油漆、鋪設地磚或更換非結構廚櫃", "拆除單位內的主力結構牆以打通相鄰單位", "在大廈外牆加建密封式伸出金屬露台", "第 41(3) 條豁免不涉及樓宇結構的純室內裝修工程，但任何影響結構、耐火構造或外牆伸出物的工程均不可豁免。"],
+      ["法定命令", "當一幢私人樓宇出現嚴重結構危險或即將倒塌風險時，屋宇署可根據《建築物條例》第 27 條向區域法院申請哪項緊急命令以疏散住戶並圍封樓宇？", "封閉令（Closure Order）", "寬限期延長令", "免稅通行證", "封閉令賦權即時疏散受影響住戶及封閉危險建築物，以便進行緊急支撐、修葺或清拆工程保障人命安全。"],
+      ["法定命令", "如屋宇署懷疑某私人樓宇結構出現欠妥或鄰近私人斜坡有潛在失穩風險，可發出哪類法定命令要求業主委任註冊專業人士查明成因並提交補救方案？", "勘測令（Investigation Order）", "物業拍賣令", "停車場加價令", "根據《建築物條例》第 26A 或 27A 條，勘測令要求業主先由專業人士詳細檢測結構或斜坡狀況，再按報告進行所需修葺。"],
+      ["法定命令", "當私人樓宇公用部分或外牆失修變得危險（或可變得危險）時，屋宇署會根據《建築物條例》第 26 條向業主發出哪項法定命令？", "修葺令（Repair Order）", "裝修嘉許狀", "租金管制令", "第 26 條修葺令規定業主須於指定限期內委任專業人士或承建商修葺危險構件，確保樓宇回復安全狀態。"],
+      ["渠務安全", "若私人大廈公用排水渠或外牆污水管破損、滲漏或嚴重淤塞構成衞生或安全隱患，屋宇署可根據《建築物條例》第 28 條發出什麼命令？", "渠務修葺令（Drainage Repair Order）", "水費減免通知", "海港航道指引", "第 28 條賦權建築事務監督命令業主檢查、修葺或更換破損滲漏的私人排水系統，防止污水外洩及結構受潮。"],
+      ["緊急執法", "若樓宇外牆石屎嚴重鬆脫或招牌瀕臨墮下構成即時公眾危險，而業主未能即時處理，屋宇署會採取什麼執法行動？", "先委聘政府承建商進行緊急清拆或支撐工程，事後向業主追討工程費及附加費", "等待三個月開會表決後再決定", "只派人貼一張告示便離開現場", "根據《建築物條例》，遇即時危險時屋宇署可果斷先行代辦緊急工程消除威脅，再依法向有關業主收回全部費用及附加費。"],
+      ["土地註冊", "屋宇署發出的法定清拆令或修葺令在土地註冊處登記（俗稱「釘契」）後，業主須完成什麼程序方可正式撤銷該項登記？", "遵從命令完成所需工程並獲屋宇署發出「滿意紙（遵從命令證明書）」", "只要將物業出租予親戚即可自動取消", "等待滿一年後系統會自動刪除紀錄", "法定命令一旦釘契會影響物業按揭與買賣，業主必須妥善完成清拆或修葺並經屋宇署核實發出滿意紙，方可申請註銷登記。"],
+      ["審批程序", "根據《建築物條例》第 14 條，展開一般私人建築工程（非豁免及非小型工程）前，除須獲屋宇署批准建築圖則外，還須取得哪份文件方可合法動工？", "展開工程同意書（Consent to Commence Works）", "大廈住戶口頭同意書", "銀行開戶確認信", "《建築物條例》第 14 條採「先審批圖則、後發出開工同意書」雙重把關機制，兩者齊備後方可正式展開建築工程。"],
+      ["建築規劃", "《建築物（規劃）規例》透過限制「地積比率（Plot Ratio）」與「上蓋面積（Site Coverage）」，主要達致哪項城市與樓宇設計目標？", "合理控制建築物發展密度與體積，保障周遭通風、採光及基礎設施負荷", "規定全港所有住宅外牆必須塗成同一種顏色", "限制每幢大廈內部的升降機速度上限", "地積比率規範總樓面面積與地盤面積之比，上蓋面積限制建築物佔地比例，兩者共同維持健康宜居的建築環境。"],
+      ["採光通風", "根據《建築物（規劃）規例》第 30 條，住宅內供人居住的房間須設有足夠面積的訂明窗戶，其法定基本標準為何？", "窗戶玻璃總面積不少於房間樓面面積十分之一，且可開啟部分不少於十六分之一", "只需安裝一盞 LED 天花燈即可完全不設窗戶", "窗戶面積越大越好，法例無任何下限規定", "法定採光與通風窗面積標準（1/10 透光玻璃、1/16 可開啟面積）確保居室具備基本天然照明及空氣流通，保障住戶健康。"],
+      ["無障礙設施", "香港新建私人樓宇及大幅改建工程須遵從屋宇署頒布的《設計手冊：暢通無阻的通道》，以下哪項屬於常見的法定無障礙建築設施？", "合規格坡度的斜道、暢通易達洗手間、觸覺引路帶及設有凸字按鈕的升降機", "將大堂門檻加高至 30 厘米以防雨水", "只在大廈天台設置斜道", "無障礙通道規範確保長者、輪椅使用者及視障或聽障人士均可安全平等地進出及使用建築物設施。"],
+      ["消防耐火", "在建築消防安全標準中，防煙門及逃生樓梯圍牆均須符合訂明的「抗火時效（FRP）」，這項指標代表什麼？", "建築構件在標準火警測試下能維持結構穩定、隔絕火焰及阻擋高溫蔓延的最短時間", "消防車從消防局駛抵大廈門口所需時間", "滅火筒在陽光下曝曬的保質期限", "符合法定抗火時效的耐火牆與防煙門能在火警中為住戶爭取關鍵逃生時間，並防止火勢迅速跨層蔓延。"],
+      ["防火封堵", "大廈水管、冷氣喉或電線槽貫穿防火牆或樓板時，周邊留下的孔洞與縫隙按建築消防規例須如何處理？", "使用合規格防火泥或耐火封堵材料（Fire Stopping）嚴密封堵", "留空不理以便日後穿過更多電線", "塞入舊報紙或發泡膠填滿即可", "未封堵的貫穿孔洞會成為火警時的「煙囪通道」，令致命濃煙與烈火瞬間穿越防火分區，必須採用認可耐火材料封堵。"],
+      ["圖則查閱", "市民、業主或建築專業人士如欲網上查閱並申請複製私人樓宇的核准建築圖則及入伙紙紀錄，可使用屋宇署哪個電子資訊系統？", "百樓圖網（BRAVO）", "天文台氣象雷達網", "交通快拍監察網", "屋宇署「百樓圖網（BRAVO）」提供全港私人樓宇核准圖則、小型工程紀錄及入伙紙等公開電子紀錄查閱與複印服務。"],
+      ["小型工程", "業主按「小型工程監管制度」進行第 I、II 或 III 級別小型工程時，在聘請承建商及呈報方面須遵守什麼規定？", "須聘請已向屋宇署註冊的相應級別「註冊小型工程承建商（RMWC）」施工並呈交完工證明", "只要找任何懂得用電鑽的朋友代工即可", "所有小型工程均無須通知屋宇署或保留任何紀錄", "不同級別小型工程對應不同註冊資格的承建商，完工後須在法定期限內向屋宇署呈交完工證明及照片紀錄。"],
+      ["冷氣安全", "在私人大廈外牆安裝分體式冷氣機金屬支架時，以下哪項做法符合《建築物條例》及小型工程安全要求？", "由合資格註冊小型工程承建商按規格以防鏽支架妥善安裝並呈報，避免鏽蝕墮街", "直接用普通鐵線將冷氣機綁在鋁窗框上", "將冷氣機隨意懸掛於違例僭建花籠之上", "安裝外牆冷氣機支架屬第 III 級小型工程，須符合尺寸及承重標準並採用防鏽膨脹螺絲與支架，防範高空墮物意外。"],
+      ["晾衣架", "於私人住宅外牆安裝伸出式晾衣架時，業主須留意哪項屋宇署安全規範？", "須符合第 III 級小型工程訂明的伸出長度、高度及承重規格，切勿改裝作大型儲物花籠", "晾衣架可以無限向外伸出兩米兼擺放重型花盆", "安裝外牆晾衣架屬於絕對豁免，完全沒有尺寸限制", "合規格外牆晾衣架（伸出不超過 750 毫米等要求）可經小型工程制度安全安裝；違規改裝成花籠堆放雜物則屬僭建物且易引發墮物危險。"],
+      ["業主責任", "根據香港《建築物條例》及樓宇管理原則，妥善檢查、保養及維修私人樓宇的最終法律責任歸屬於誰？", "樓宇業主（公用部分由全體業主／業主立案法團共同承擔）", "完全由政府屋宇署免費全權代為維修", "只由該大廈的租客自行負責大廈外牆結構維修", "業主對其物業及大廈公用部分負有法定保養及維修責任；屋宇署則負責監管執法並透過支援計劃協助有需要業主。"],
+      ["更改用途", "根據《建築物條例》第 25 條，若業主打算將工業大廈單位大幅更改作住宅用途（更改用途），為何必須事先通知建築事務監督並受嚴格規管？", "工廈與住宅在消防逃生、天然採光通風、荷載及危險品毗鄰標準截然不同，違規改作住用極度危險", "只因為工廈電梯按鍵字體較大", "工廈改作住宅只需自行更換大門鎖即可合法入住", "工廈內常存易燃物且缺乏住宅級逃生與通風設計，違規改作住宅違反第 25 條並構成嚴重火警奪命風險。"],
+      ["專業資格", "在「強制驗樓計劃（MBIS）」與「強制驗窗計劃（MWIS）」中，兩者對業主所委任的檢驗人士資格有何主要分別？", "強制驗樓須委任「註冊檢驗人員（RI）」；強制驗窗則可委任「合資格人士（QP）」（涵蓋 RI、AP、RSE 及相關註冊承建商）", "兩項計劃皆可由業主自行目測拍照簽署了事", "強制驗窗比強制驗樓要求更高學歷，只限大學校長簽發", "強制驗樓涉及整幢大廈結構、外牆及消防公用部分，故須由具備高階專業資歷的註冊檢驗人員（RI）負責；驗窗則由較廣泛的合資格人士（QP）處理。"]
     ];
 
     const BD_LEGACY_QUIZ_IDS = new Set([
@@ -3245,17 +3265,19 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
       if (typeof state.quizStreak !== "number") state.quizStreak = 0;
       if (typeof state.quizBestStreak !== "number") state.quizBestStreak = 0;
       let isNew = false;
+      let milestoneTicket = false;
       if (correct) {
         if (!state.bdQuizSolved.includes(idx)) {
           state.bdQuizSolved.push(idx);
           isNew = true;
+          if (state.bdQuizSolved.length % 10 === 0) milestoneTicket = true;
         }
         state.quizStreak += 1;
         state.quizBestStreak = Math.max(state.quizBestStreak, state.quizStreak);
       } else {
         state.quizStreak = 0;
       }
-      return { isNew, milestoneTicket: false, solvedCount: state.bdQuizSolved.length, streak: state.quizStreak };
+      return { isNew, milestoneTicket, solvedCount: state.bdQuizSolved.length, streak: state.quizStreak };
     }
 
     function escQuizHtml(s) {
@@ -4638,10 +4660,11 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
     }
 
     function equipGearItem(equipId) {
-      if (state.dungeon || state.combat) {
+      if (state.dungeon || (state.combat && !state.combat.finished)) {
         showToast("🔒 進入地下城／戰鬥中無法更換裝備！");
         return;
       }
+      if (state.combat && state.combat.finished) state.combat = null;
       const eq = EQUIPMENT_DB[equipId];
       if (!eq || !(state.ownedEquip || []).includes(equipId)) return;
       const chk = canEquipGear(eq, state.classId);
@@ -4665,10 +4688,11 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
     }
 
     function unequipGearSlot(slot) {
-      if (state.dungeon || state.combat) {
+      if (state.dungeon || (state.combat && !state.combat.finished)) {
         showToast("🔒 進入地下城／戰鬥中無法卸下裝備！");
         return;
       }
+      if (state.combat && state.combat.finished) state.combat = null;
       if (slot === "weapon") state.equippedWeapon = null;
       else if (slot === "armor") state.equippedArmor = null;
       else if (slot === "accessory") state.equippedAccessory = null;
@@ -5368,7 +5392,7 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
         shortTip: "白／藍／紫／金／紅金五階稀有度",
         speech: "上陣殺敵豈能赤手空拳？我已將一把新手佩劍放進你的裝備庫！進入「裝備」分頁可以看到武器、防具與飾品，圖示邊框顏色代表白→藍→紫→金→紅金稀有度。快去穿上這把劍試試手感吧！",
         btn: "🛡️ 前往裝備頁面",
-        act: "if(!state.ownedEquip.includes('wpn_novice_blade')) state.ownedEquip.push('wpn_novice_blade'); state.profileSubTab='equip'; safeNavSwitch('profile');"
+        act: "if(!Array.isArray(state.ownedEquip)) state.ownedEquip=[]; if(!state.ownedEquip.includes('wpn_novice_blade')) state.ownedEquip.push('wpn_novice_blade'); state.equipSlotFilter='all'; state.profileSubTab='equip'; if(state.equippedWeapon && !state.tutorialSteps.equip){ completeTutorialStep('equip', 105, '🎓 完成【裝備穿戴教學】！獎勵 +105 XP！'); } safeNavSwitch('profile');"
       },
       {
         key: "hero",
@@ -5887,6 +5911,7 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
         showToast("⚠️ 戰鬥進行中無法切換分頁，請先完成戰鬥或撤退！");
         return;
       }
+      if (state.combat && state.combat.finished) state.combat = null;
       switchMainTab(tab);
     }
 
@@ -6243,7 +6268,14 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
           addLog(`✨ ${g.winMsg}`, true);
           applyHeal(g.winHealPct, !!g.winRevive);
           applyReward(g.winReward);
-          if (g.winEquip) grantRandomDungeonEquip("事件密寶");
+          if (g.winEquip) {
+            if (Math.random() < 0.10) grantRandomDungeonEquip("事件密寶");
+            else {
+              state.inv["精良鐵礦"] = (state.inv["精良鐵礦"] || 0) + 2;
+              state.dungeon.lootItems.push("精良鐵礦 ×2");
+              addLog("⛏️ 密寶箱中取得鍛造素材【精良鐵礦 ×2】！", true);
+            }
+          }
         } else {
           SoundEngine.playSFX("enemy_attack");
           addLog(`💥 ${g.loseMsg}`, true);
@@ -6266,7 +6298,14 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
           state.gachaTickets = (state.gachaTickets || 0) + ch.grantTicket;
           state.dungeon.lootItems.push(`🎴英靈招募券 ×${ch.grantTicket}`);
         }
-        if (ch.grantEquip) grantRandomDungeonEquip("事件密寶");
+        if (ch.grantEquip) {
+          if (Math.random() < 0.10) grantRandomDungeonEquip("事件密寶");
+          else {
+            state.inv["隕鐵碎片"] = (state.inv["隕鐵碎片"] || 0) + 1;
+            state.dungeon.lootItems.push("隕鐵碎片 ×1");
+            addLog("⛏️ 秘境遺物中取得高階鍛造素材【隕鐵碎片 ×1】！", true);
+          }
+        }
         if (ch.grantBook) grantRandomRareBook("古老典籍", true);
         if (ch.codex && !state.codex.find(x => x.id === ch.codex.id)) {
           state.codex.push(ch.codex);
@@ -7424,7 +7463,7 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
           animEl("visual-stage", "heavy-shake", 460);
           playSkillFX("slash");
           spawnFloatText(`🎰 -${dmg}!`, "enemy", "crit");
-          pushBattleLog(`🏗️ 《${sk.name}》運氣輪盤擲出 ${mult}×${isJackpot ? "【🎰 天命大吉！】" : ""}轟出 ${dmg} 傷害${bonusLogs.length ? `（大獎：${bonusLogs.join("・")}）` : ""}！`);
+          pushBattleLog(`🏗️ 《${sk.name}》運氣輪盤擲出 ${mult}×${isJackpot ? "【🎰 天命大吉！】" : ""}轟出 ${dmg} 傷害${isCr ? "（暴擊！）" : ""}${bonusLogs.length ? `（大獎：${bonusLogs.join("・")}）` : ""}！`);
         }
 
         // ==== 6 RARE / GAME-BUG-STYLE SKILL BOOKS ====
@@ -8360,16 +8399,16 @@ ART.bd_inspector = "data:image/webp;base64,UklGRub2AABXRUJQVlA4INr2AAAQZAKdASp8A
               state.activeQuestId = null;
             }
           }
-          // Skill Book & Equipment drops: Rare Monster (100%), Boss (75%/80%), Normal Dungeon Monster (40%/18%)
+          // Skill Book & ultra-rare Equipment drops: Rare Monster (book 100% / equip 12%), Boss (book 75% / equip 8%), Normal Dungeon Monster (book 40% / equip 2%)
           if (cb.enemy.isRare) {
             grantRandomRareBook("稀有怪必掉", false);
-            grantRandomDungeonEquip("稀有怪寶箱");
+            if (Math.random() < 0.12) grantRandomDungeonEquip("稀有怪秘寶");
           } else if (cb.enemy.isBoss) {
             if (Math.random() < 0.75) grantRandomRareBook("首領戰利品", false);
-            if (Math.random() < 0.80) grantRandomDungeonEquip("首領寶箱");
+            if (Math.random() < 0.08) grantRandomDungeonEquip("首領秘寶");
           } else if (state.dungeon) {
             if (Math.random() < 0.40) grantRandomRareBook("地下城怪物掉落", true);
-            if (Math.random() < 0.18) grantRandomDungeonEquip("地下城戰利品");
+            if (Math.random() < 0.02) grantRandomDungeonEquip("地下城稀世戰利品");
           }
         }
         saveGame();
