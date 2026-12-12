@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.5</title>
+  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v2.6</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0f14'/%3E%3Cpath d='M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z' fill='%231b222e' stroke='%23cfa654' stroke-width='4'/%3E%3Cpath d='M32 16 V48 M22 28 H42' stroke='%23f0cf85' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -489,7 +489,7 @@
         <span class="text-[11px] font-bold tracking-[0.2em] text-[#f0cf85] bg-[#0c1018]/75 border border-[rgba(207,166,84,0.5)] px-2.5 py-1 rounded-full backdrop-blur-sm">北境鐵壁領</span>
         <div class="flex items-center gap-1.5">
           <button id="cover-audio-btn" onclick="event.stopPropagation(); SoundEngine.playTitleBGM();" class="text-[11px] font-bold text-[#fde047] bg-[#0c1018]/80 border border-[rgba(240,207,133,0.55)] px-2.5 py-1 rounded-full backdrop-blur-sm hover:bg-[#2a2315]">🔊 開場配樂</button>
-          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.5</span>
+          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v2.6</span>
         </div>
       </div>
 
@@ -563,7 +563,7 @@
               <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 探索中</span>
             </div>
           </div>
-          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.5</span>
+          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v2.6</span>
         </div>
       </header>
 
@@ -809,7 +809,52 @@
             N.C3,0,0,0, N.D3,0,0,0, N.G2,0,0,0, N.G2,0,0,0
           ]
         },
-        // 6. 冰封古道：神魔戰棋疾行（132 BPM 爽快熱血！疾速琵琶＋二胡／銅管齊鳴＋揚琴閃音＋中國戰鼓＆鈸）
+        // 6b. 全新提琴主調地下城曲《霜原奔行》（致敬緊湊疾行戰棋曲風：獨奏／第一小提琴主奏＋大提琴跳弓疾馳＋竹笛／銅管／二胡對位＋琵琶揚琴碎擊＋奔行切分戰鼓）
+        dungeon_violin: {
+          label: "《霜原奔行》", bpm: 142,
+          lead: "violin", subLead: "violin",
+          counter: "dizi", subCounter: "brass",
+          arp: "cello_spic", spark: "pipa", subSpark: "yangqin",
+          pad: true, vol: 0.060, drumMode: "gallop_pursuit",
+          melody: [
+            // Phrase A: Urgent surging violin theme in D harmonic minor
+            N.D5,0,N.E5,N.F5, N.A5,0,N.Bb5,N.A5, N.G5,N.F5,N.E5,N.F5, N.G5,0,N.E5,N.Cs5,
+            // Phrase B: Climbing tension & dramatic semitone turns
+            N.D5,N.E5,N.F5,N.G5, N.A5,0,N.C6,N.Bb5, N.A5,N.G5,N.F5,N.E5, N.F5,0,N.A5,0,
+            // Phrase C: Virtuosic high-string pursuit interplay
+            N.Bb5,0,N.A5,N.G5, N.A5,0,N.G5,N.F5, N.G5,N.A5,N.Bb5,N.G5, N.A5,0,N.E5,N.Cs5,
+            // Phrase D: Full-orchestra sprint & resolute cadence
+            N.D5,N.F5,N.A5,N.Bb5, N.A5,N.G5,N.F5,N.E5, N.F5,N.G5,N.E5,N.Cs5, N.D5,0,N.A4,0
+          ],
+          counterSeq: [
+            // Interlocking Dizi / Brass / Erhu counter-lines filling rests & harmonizing
+            0,0,0,0, 0,0,N.D5,N.F5, 0,0,N.Bb4,N.A4, 0,N.Bb4,N.A4,N.G4,
+            N.F4,0,N.A4,0, N.D5,N.F5,0,0, N.C5,0,N.Bb4,0, N.A4,N.D5,N.Cs5,N.E5,
+            0,N.D5,0,0, 0,N.C5,0,0, N.Bb4,0,N.D5,0, N.Cs5,N.E5,N.A5,0,
+            N.F4,0,N.D5,0, N.C5,0,N.Bb4,0, N.A4,0,N.G4,N.A4, N.D5,0,0,0
+          ],
+          arpSeq: [
+            // Relentless bowed Cello/Viola spiccato motor
+            N.D3,N.A3,N.D4,N.A3, N.D3,N.A3,N.F3,N.A3, N.G2,N.D3,N.Bb3,N.D3, N.A2,N.E3,N.Cs4,N.E3,
+            N.D3,N.A3,N.F3,N.D4, N.F3,N.C4,N.A3,N.C4, N.Bb2,N.F3,N.D4,N.F3, N.A2,N.E3,N.Cs4,N.A3,
+            N.Bb2,N.F3,N.D4,N.F3, N.F3,N.C4,N.A3,N.C4, N.G2,N.D3,N.Bb3,N.D3, N.A2,N.E3,N.Cs4,N.A3,
+            N.Bb2,N.F3,N.D4,N.F3, N.G2,N.D3,N.Bb3,N.D3, N.A2,N.E3,N.Cs4,N.E3, N.D3,N.A3,N.D4,N.A3
+          ],
+          sparkSeq: [
+            // Pipa & Yangqin syncopated martial accents
+            N.D5,0,0,N.A4, 0,N.F5,0,0, N.Bb4,0,0,N.D5, 0,N.E5,0,N.A4,
+            N.D5,0,N.A5,0, N.F5,0,N.C5,0, N.Bb4,0,N.D5,0, N.A5,0,N.E5,0,
+            N.Bb5,0,0,N.F5, N.A5,0,0,N.C5, N.G5,0,0,N.D5, N.A5,0,N.E5,0,
+            N.Bb4,0,N.F5,0, N.G5,0,N.D5,0, N.A5,0,N.Cs5,0, N.D5,0,0,0
+          ],
+          padSeq: [
+            N.D2,0,0,0, N.D2,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
+            N.D2,0,0,0, N.F2,0,0,0, N.Bb2,0,0,0, N.A2,0,0,0,
+            N.Bb2,0,0,0, N.F2,0,0,0, N.G2,0,0,0, N.A2,0,0,0,
+            N.Bb2,0,0,0, N.G2,0,0,0, N.A2,0,0,0, N.D2,0,0,0
+          ]
+        },
+        // 6. 黑曜古礦坑：神魔戰棋疾行（132 BPM 爽快熱血！疾速琵琶＋二胡／銅管齊鳴＋揚琴閃音＋中國戰鼓＆鈸）
         dungeon_1: {
           label: "《霜途戰陣》", bpm: 132, lead: "erhu", subLead: "brass", arp: "pipa", spark: "yangqin", pad: true, vol: 0.056, drumMode: "war",
           melody: [
@@ -1118,6 +1163,93 @@
         gain.connect(bgmBus);
       }
 
+      // 1b. Virtuosic Solo / First Violin Section (提琴主奏：木質共鳴＋松香擦弦＋延遲揉弦，緊張激昂)
+      function playSoloViolin(freq, dur, vol = 0.056, delay = 0) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const bodyEq = c.createBiquadFilter();
+        bodyEq.type = "peaking";
+        bodyEq.frequency.setValueAtTime(540, now);
+        bodyEq.Q.setValueAtTime(1.3, now);
+        bodyEq.gain.setValueAtTime(3.2, now);
+
+        const topFilt = c.createBiquadFilter();
+        topFilt.type = "lowpass";
+        topFilt.frequency.setValueAtTime(Math.min(4800, freq * 5.2), now);
+        topFilt.Q.setValueAtTime(0.85, now);
+
+        const lfo = c.createOscillator();
+        const lfoG = c.createGain();
+        lfo.frequency.setValueAtTime(6.1, now);
+        lfoG.gain.setValueAtTime(0.0001, now);
+        lfoG.gain.linearRampToValueAtTime(freq * 0.0075, now + Math.min(0.11, dur * 0.45));
+        lfo.connect(lfoG);
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.022);
+        gain.gain.setValueAtTime(vol * 0.90, now + Math.max(0.04, dur * 0.74));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        [
+          { t: "sawtooth", det: -3.8, mult: 1, g: 0.55 },
+          { t: "sawtooth", det: 3.8, mult: 1, g: 0.55 },
+          { t: "triangle", det: 0, mult: 2, g: 0.18 }
+        ].forEach(v => {
+          const osc = c.createOscillator();
+          const vg = c.createGain();
+          osc.type = v.t;
+          osc.frequency.setValueAtTime(freq * v.mult, now);
+          osc.detune.setValueAtTime(v.det, now);
+          vg.gain.setValueAtTime(v.g, now);
+          if (v.mult === 1) lfoG.connect(osc.frequency);
+          osc.connect(vg);
+          vg.connect(bodyEq);
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        });
+
+        // Subtle rosin bow attack transient
+        playNoise(0.018, vol * 0.22, 3200, delay, true);
+
+        bodyEq.connect(topFilt);
+        topFilt.connect(gain);
+        gain.connect(bgmBus);
+        lfo.start(now);
+        lfo.stop(now + dur + 0.03);
+      }
+
+      // 1c. Driving Cello / Viola Spiccato (大提琴跳弓疾馳：營造《奔行》緊湊推進感)
+      function playCelloSpiccato(freq, dur, vol = 0.048, delay = 0) {
+        if (muted || !freq || bgmVolume <= 0.001) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const d = Math.min(dur, 0.19);
+        const filt = c.createBiquadFilter();
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(Math.min(1850, freq * 5.5), now);
+        filt.frequency.exponentialRampToValueAtTime(Math.max(260, freq * 1.5), now + d);
+        filt.Q.setValueAtTime(1.0, now);
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.009);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + d);
+        [-3, 3].forEach((det, idx) => {
+          const osc = c.createOscillator();
+          osc.type = idx === 0 ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime(det, now);
+          osc.connect(filt);
+          osc.start(now);
+          osc.stop(now + d + 0.02);
+        });
+        filt.connect(gain);
+        gain.connect(bgmBus);
+      }
+
       // 2. Heroic Orchestral Brass Fanfare (French Horn + Trumpet punch)
       function playBrassFanfare(freq, dur, vol = 0.052, delay = 0) {
         if (muted || !freq || bgmVolume <= 0.001) return;
@@ -1413,7 +1545,9 @@
 
       function playInstrument(kind, freq, dur, vol) {
         if (!freq) return;
-        if (kind === "brass" || kind === "horn") playBrassFanfare(freq, dur, vol);
+        if (kind === "violin") playSoloViolin(freq, dur, vol);
+        else if (kind === "cello_spic") playCelloSpiccato(freq, dur, vol);
+        else if (kind === "brass" || kind === "horn") playBrassFanfare(freq, dur, vol);
         else if (kind === "erhu") playErhu(freq, dur, vol);
         else if (kind === "pipa") playPipa(freq, dur, vol);
         else if (kind === "yangqin") playYangqin(freq, dur, vol);
@@ -1442,16 +1576,26 @@
           if (muted || bgmVolume <= 0.001 || !ctx || ctx.state !== "running") return;
           const idx = stepIdx % tr.melody.length;
           const m = tr.melody[idx];
+          const cNote = tr.counterSeq ? tr.counterSeq[stepIdx % tr.counterSeq.length] : 0;
           const a = tr.arpSeq ? tr.arpSeq[stepIdx % tr.arpSeq.length] : 0;
           const sp = tr.sparkSeq ? tr.sparkSeq[stepIdx % tr.sparkSeq.length] : 0;
           const p = tr.padSeq ? tr.padSeq[stepIdx % tr.padSeq.length] : 0;
 
-          // Alternate lead and subLead across phrases for rich orchestral+Chinese interplay
+          // Alternate voices across phrases for rich multi-instrument interplay
           const phrase = Math.floor(idx / 16);
           const leadVoice = (tr.subLead && (phrase === 1 || phrase === 3)) ? tr.subLead : tr.lead;
-          if (m) playInstrument(leadVoice, m, stepSec * 2.1, tr.vol);
-          if (a) playInstrument(tr.arp || "pipa", a, stepSec * 1.2, tr.vol * 0.62);
-          if (sp) playInstrument(tr.spark || "yangqin", sp, stepSec * 1.4, tr.vol * 0.48);
+          const counterVoice = tr.counter ? ((tr.subCounter && (phrase === 1 || phrase === 3)) ? (phrase === 3 ? "erhu" : tr.subCounter) : tr.counter) : null;
+          const sparkVoice = (tr.subSpark && (phrase % 2 === 1)) ? tr.subSpark : (tr.spark || "yangqin");
+          if (m) {
+            playInstrument(leadVoice, m, stepSec * 2.1, tr.vol);
+            if (tr.lead === "violin" && phrase === 3 && idx % 4 === 0) {
+              // Climactic octave/fifth orchestral brass+guzheng reinforcement
+              playGuzheng(m, stepSec * 1.6, tr.vol * 0.42, 0, true);
+            }
+          }
+          if (cNote && counterVoice) playInstrument(counterVoice, cNote, stepSec * 1.85, tr.vol * 0.64);
+          if (a) playInstrument(tr.arp || "pipa", a, stepSec * 1.15, tr.vol * 0.65);
+          if (sp) playInstrument(sparkVoice, sp, stepSec * 1.35, tr.vol * 0.50);
           if (p) {
             if (tr.pad) playStringEnsemble(p, stepSec * 4.1, tr.vol * 0.52);
             playPizzicato(p * 2, stepSec * 1.5, tr.vol * 0.45);
@@ -1477,6 +1621,13 @@
             if (s === 0 || s === 6 || s === 10) playWarDrum(114, 0.14, 0.068);
             if (s === 4 || s === 12) playNoise(0.05, 0.036, 2800, 0, true);
             if (s === 2 || s === 14) playTone(740, 0.028, "sine", 0.022, 0, 520, true);
+          } else if (tr.drumMode === "gallop_pursuit") {
+            if (s === 0 || s === 3 || s === 6 || s === 8 || s === 11 || s === 14) {
+              playWarDrum(s % 8 === 0 ? 98 : 116, 0.15, s % 8 === 0 ? 0.088 : 0.064);
+            }
+            if (s === 4 || s === 12) playNoise(0.05, 0.040, 2750, 0, true);
+            if (s === 2 || s === 10 || s === 15) playTone(720, 0.025, "sine", 0.020, 0, 510, true);
+            if (stepIdx % 32 === 0) playNoise(0.36, 0.036, 4000, 0, true);
           } else if (tr.drumMode === "war") {
             if (s === 0 || s === 4 || s === 10 || s === 14) playWarDrum(104, 0.18, 0.085);
             if (s === 2 || s === 6 || s === 12) playNoise(0.055, 0.042, 2700, 0, true);
@@ -1605,10 +1756,11 @@
           target = "boss";
         } else if (state.dungeon) {
           const did = state.dungeon.id || state.dungeon.dungeonId;
-          if (did === "hansa_sewers") target = "dungeon_2";
+          if (did === "frozen_road") target = "dungeon_violin";
+          else if (did === "hansa_sewers") target = "dungeon_2";
           else if (did === "alpine_abbey") target = "dungeon_3";
-          else if (did === "obsidian_mine" || did === "frost_graveyard" || did === "eternal_throne") target = "dungeon_high";
-          else target = "dungeon_1";
+          else if (did === "obsidian_mine") target = "dungeon_1";
+          else target = "dungeon_high";
         } else if (state.combat) {
           target = "dungeon_1";
         } else if (!state.noviceDone) {
@@ -1658,8 +1810,19 @@
         playSFX("ui_click");
       });
 
+      function previewTrack(trackKey) {
+        if (!TRACKS[trackKey]) return;
+        muted = false;
+        saveAudioPrefs();
+        ensureCtx();
+        if (ctx && bgmBus) bgmBus.gain.setTargetAtTime(getTargetBgmGain(), ctx.currentTime, 0.04);
+        startBGM(trackKey);
+        const btn = document.getElementById("hdr-audio-btn");
+        if (btn) btn.textContent = "🔊";
+      }
+
       return {
-        playSFX, syncSceneBGM, playTitleBGM, toggle,
+        playSFX, syncSceneBGM, playTitleBGM, previewTrack, toggle,
         setBgmVolume, setSfxVolume,
         getBgmVolume: () => bgmVolume,
         getSfxVolume: () => sfxVolume,
@@ -1834,7 +1997,7 @@
         icon: "⚔️",
         portrait: ART.swordsman,
         initStats: { str: 10, int: 4, agi: 8, vit: 5, luk: 3 },
-        baseHp: 250, baseAtk: 48, baseDef: 42, baseAgi: 18, baseMaxWeight: 50,
+        baseHp: 250, baseAtk: 48, baseDef: 42, baseAgi: 18,
         mechanicTitle: "底層法則：幾何連擊 (×1.25ⁿ)",
         mechanicDesc: "連續命中使連擊數 n 遞增，每層傷害獨立乘算 ×1.25（8 連擊達 5.96×）；配合《捨身架勢》防禦歸零可雙倍疊層！",
         books: [
@@ -1881,9 +2044,9 @@
         icon: "🗡️",
         portrait: ART.rogue,
         initStats: { str: 5, int: 4, agi: 10, vit: 4, luk: 7 },
-        baseHp: 208, baseAtk: 33, baseDef: 26, baseAgi: 38, baseMaxWeight: 40,
+        baseHp: 208, baseAtk: 33, baseDef: 26, baseAgi: 38,
         mechanicTitle: "底層法則：極端方差蓄能",
-        mechanicDesc: "暴擊率鎖死 15%，每次『未暴擊』均把 +90%（隨 LUK 提升）暴傷存入金幣方差池（最高 8.5×）！並可免費開啟地下城上鎖密箱。",
+        mechanicDesc: "暴擊率鎖死 15%，裝備與圖鑑暴擊加成全數轉化為「方差蓄能增速」與「引爆暴傷倍率」！每次未暴擊均把暴傷存入金幣方差池，並可免費開啟地下城上鎖密箱。",
         books: [
           {
             slotTitle: "《偏鋒暗算》",
@@ -1928,7 +2091,7 @@
         icon: "🏹",
         portrait: ART.archer,
         initStats: { str: 5, int: 7, agi: 10, vit: 4, luk: 4 },
-        baseHp: 223, baseAtk: 37, baseDef: 30, baseAgi: 26, baseMaxWeight: 44,
+        baseHp: 223, baseAtk: 37, baseDef: 30, baseAgi: 26,
         mechanicTitle: "底層法則：生態崩潰 × 雙相催化",
         mechanicDesc: "敵人身上每有 1 種不同負面狀態，傷害獨立乘算 ×1.3（5 種達 3.71×）；同時存在『流血＋中毒』時，毒傷每回合 ×1.5 指數倍增！",
         books: [
@@ -1975,7 +2138,7 @@
         icon: "✝️",
         portrait: ART.cleric,
         initStats: { str: 4, int: 11, agi: 4, vit: 7, luk: 4 },
-        baseHp: 184, baseAtk: 52, baseDef: 30, baseAgi: 26, baseMaxWeight: 48,
+        baseHp: 184, baseAtk: 52, baseDef: 30, baseAgi: 26,
         mechanicTitle: "底層法則：溢流聖杯 (Overheal)",
         mechanicDesc: "治療全隊時，超過上限的『溢量治療』100% 蓄入黃金聖杯；施放治療或淨化時附帶神聖護佑減傷，再以《戒律天平》化為無視防禦的真實傷害！",
         books: [
@@ -2160,11 +2323,11 @@
           t1:  { id: "rb_kb_t1",  tier: "T1",  name: "鐵壁築壘",     reqLv: 12, reqStats: { vit: 10 }, desc: "【騎士秘傳】獲 DEF×1.8 護盾並強制嘲諷，全隊本回合減傷 25%。" },
           t2a: { id: "rb_kb_t2a", tier: "T2A", name: "聖盾護軍",     reqLv: 16, reqStats: { vit: 14 }, desc: "【守護線】獲 DEF×2.2 護盾、回復全隊 90 HP 並減傷 35% 持續 2 回合。", parent: "t1" },
           t2b: { id: "rb_kb_t2b", tier: "T2B", name: "反震壁壘",     reqLv: 16, reqStats: { vit: 13, str: 10 }, desc: "【反傷線】獲 DEF×1.7 護盾並架起逆震姿態（反傷倍率額外 +0.6×）。", parent: "t1" },
-          t3a: { id: "rb_kb_t3a", tier: "T3A", name: "不朽北境堡壘", reqLv: 24, reqStats: { vit: 20 }, ultimate: true, desc: "【T3壁壘】獲 DEF×3.0 巨盾、全隊回復 220 HP 並減傷 45% 持續 2 回合！", parent: "t2a" },
-          t3b: { id: "rb_kb_t3b", tier: "T3B", name: "絕對逆震領域", reqLv: 26, reqStats: { vit: 21, str: 14 }, ultimate: true, desc: "【T3反傷】獲 DEF×2.5 護盾、施加【破甲】，立即砸出 DEF×3.6 真實反震傷！", parent: "t2b" },
-          t4a: { id: "rb_kb_t4a", tier: "T4A", name: "永冬聖壁要塞", reqLv: 32, reqStats: { vit: 26, int: 12 }, ultimate: true, desc: "【T4守護】獲 DEF×3.8 護盾、全隊回復 360 HP 並減傷 55% 持續 2 回合！", parent: "t3a" },
-          t4b: { id: "rb_kb_t4b", tier: "T4B", name: "崩山逆震衝擊", reqLv: 32, reqStats: { vit: 26, str: 18 }, ultimate: true, desc: "【T4反傷】獲 DEF×3.2 護盾、施加【破甲】【緩速】並轟出 DEF×4.8 真實反震！", parent: "t3b" },
-          t5b: { id: "rb_kb_t5b", tier: "T5",  name: "神話・鐵壁永恆反衝", reqLv: 38, reqStats: { vit: 32, str: 20 }, ultimate: true, desc: "【T5神話】獲 DEF×4.5 巨盾、全隊回 300 HP，並轟出「DEF×6.5」毀滅真實反震傷！", parent: "t4b" }
+          t3a: { id: "rb_kb_t3a", tier: "T3A", name: "不朽北境堡壘", reqLv: 24, reqStats: { vit: 20 }, ultimate: true, desc: "【重裝壁壘】獲 DEF×3.0 巨盾、全隊回復 220 HP 並減傷 45% 持續 2 回合！", parent: "t2a" },
+          t3b: { id: "rb_kb_t3b", tier: "T3B", name: "絕對逆震領域", reqLv: 26, reqStats: { vit: 21, str: 14 }, ultimate: true, desc: "【重甲反傷】獲 DEF×2.5 護盾、施加【破甲】，立即砸出 DEF×3.6 真實反震傷！", parent: "t2b" },
+          t4a: { id: "rb_kb_t4a", tier: "T4A", name: "永冬聖壁要塞", reqLv: 32, reqStats: { vit: 26, int: 12 }, ultimate: true, desc: "【秘傳守護】獲 DEF×3.8 護盾、全隊回復 360 HP 並減傷 55% 持續 2 回合！", parent: "t3a" },
+          t4b: { id: "rb_kb_t4b", tier: "T4B", name: "崩山逆震衝擊", reqLv: 32, reqStats: { vit: 26, str: 18 }, ultimate: true, desc: "【秘傳反傷】獲 DEF×3.2 護盾、施加【破甲】【緩速】並轟出 DEF×4.8 真實反震！", parent: "t3b" },
+          t5b: { id: "rb_kb_t5b", tier: "T5",  name: "神話・鐵壁永恆反衝", reqLv: 38, reqStats: { vit: 32, str: 20 }, ultimate: true, desc: "【神話絕技】獲 DEF×4.5 巨盾、全隊回 300 HP，並轟出「DEF×6.5」毀滅真實反震傷！", parent: "t4b" }
         }
       },
       cls_sword_domain: {
@@ -2179,11 +2342,11 @@
           t1:  { id: "rb_sd_t1",  tier: "T1",  name: "疾風二連",     reqLv: 12, reqStats: { str: 10 }, desc: "【劍士秘傳】疾速斬出 2 刀並額外疊加 +2 層連擊。" },
           t2a: { id: "rb_sd_t2a", tier: "T2A", name: "殘影三連斬",   reqLv: 16, reqStats: { str: 14, agi: 12 }, desc: "【連擊線】斬出 3 刀並疊加 +3 層連擊，返還 +12 MP。", parent: "t1" },
           t2b: { id: "rb_sd_t2b", tier: "T2B", name: "破防劍意",     reqLv: 16, reqStats: { str: 15 }, desc: "【爆發線】斬擊施加【破甲】3 回合，使當前連擊倍率額外 +0.05。", parent: "t1" },
-          t3a: { id: "rb_sd_t3a", tier: "T3A", name: "幻影千刃舞",   reqLv: 24, reqStats: { str: 18, agi: 18 }, ultimate: true, desc: "【T3連擊】狂斬 5 刀並疊加 +5 層連擊，每刀按連擊倍率遞增！", parent: "t2a" },
-          t3b: { id: "rb_sd_t3b", tier: "T3B", name: "劍聖終式・破空", reqLv: 26, reqStats: { str: 22, agi: 16 }, ultimate: true, desc: "【T3破甲】無視 60% 防禦斬出「ATK×2.4 × 1.28^連擊」毀滅劍氣！", parent: "t2b" },
-          t4a: { id: "rb_sd_t4a", tier: "T4A", name: "七星極速亂舞", reqLv: 32, reqStats: { str: 25, agi: 24 }, ultimate: true, desc: "【T4連擊】極速 7 連斬並疊加 +7 層連擊、返還 +20 MP！", parent: "t3a" },
-          t4b: { id: "rb_sd_t4b", tier: "T4B", name: "斷空裂界斬",   reqLv: 32, reqStats: { str: 27, agi: 20 }, ultimate: true, desc: "【T4破甲】無視 75% 防禦斬出「ATK×3.3 × 1.30^連擊」絕殺劍氣！", parent: "t3b" },
-          t5a: { id: "rb_sd_t5a", tier: "T5",  name: "神話・無限劍域展開", reqLv: 38, reqStats: { str: 31, agi: 26 }, ultimate: true, desc: "【T5神話】狂斬 9 連劍光並疊加 +9 層連擊，每刀附帶無視防禦破甲追擊！", parent: "t4a" }
+          t3a: { id: "rb_sd_t3a", tier: "T3A", name: "幻影千刃舞",   reqLv: 24, reqStats: { str: 18, agi: 18 }, ultimate: true, desc: "【疾速連擊】狂斬 5 刀並疊加 +5 層連擊，每刀按連擊倍率遞增！", parent: "t2a" },
+          t3b: { id: "rb_sd_t3b", tier: "T3B", name: "劍聖終式・破空", reqLv: 26, reqStats: { str: 22, agi: 16 }, ultimate: true, desc: "【劍聖破甲】無視 60% 防禦斬出「ATK×2.4 × 1.28^連擊」毀滅劍氣！", parent: "t2b" },
+          t4a: { id: "rb_sd_t4a", tier: "T4A", name: "七星極速亂舞", reqLv: 32, reqStats: { str: 25, agi: 24 }, ultimate: true, desc: "【秘傳連擊】極速 7 連斬並疊加 +7 層連擊、返還 +20 MP！", parent: "t3a" },
+          t4b: { id: "rb_sd_t4b", tier: "T4B", name: "斷空裂界斬",   reqLv: 32, reqStats: { str: 27, agi: 20 }, ultimate: true, desc: "【秘傳破甲】無視 75% 防禦斬出「ATK×3.3 × 1.30^連擊」絕殺劍氣！", parent: "t3b" },
+          t5a: { id: "rb_sd_t5a", tier: "T5",  name: "神話・無限劍域展開", reqLv: 38, reqStats: { str: 31, agi: 26 }, ultimate: true, desc: "【神話絕技】狂斬 9 連劍光並疊加 +9 層連擊，每刀無視 50% 防禦破甲追擊！", parent: "t4a" }
         }
       },
       cls_rogue_phantom: {
@@ -2198,11 +2361,11 @@
           t1:  { id: "rb_rp_t1",  tier: "T1",  name: "影襲切喉",     reqLv: 12, reqStats: { agi: 10 }, desc: "【盜賊秘傳】突刺造成 ATK×1.6 並附加【流血】，方差池 +1.0×。" },
           t2a: { id: "rb_rp_t2a", tier: "T2A", name: "幽影步法",     reqLv: 16, reqStats: { agi: 15 }, desc: "【閃避線】獲得 75% 閃避 1 回合、偷取 45G 並方差池 +1.4×。", parent: "t1" },
           t2b: { id: "rb_rp_t2b", tier: "T2B", name: "毒金掠奪",     reqLv: 16, reqStats: { agi: 13, luk: 12 }, desc: "【暴富線】附加【中毒】與【流血】並掠奪 65G，按金幣附加額外傷害。", parent: "t1" },
-          t3a: { id: "rb_rp_t3a", tier: "T3A", name: "幽冥必殺一擊", reqLv: 24, reqStats: { agi: 20, luk: 14 }, ultimate: true, desc: "【T3暗殺】獲 85% 閃避並 100% 必暴引爆方差池（額外 ×1.35）！", parent: "t2a" },
-          t3b: { id: "rb_rp_t3b", tier: "T3B", name: "黃金處刑者",   reqLv: 26, reqStats: { luk: 20, agi: 18 }, ultimate: true, desc: "【T3掠金】掠奪 120G 並以 100% 必暴打出「ATK×2.2 + 持有金幣×0.4」重傷！", parent: "t2b" },
-          t4a: { id: "rb_rp_t4a", tier: "T4A", name: "無影宿命終結", reqLv: 32, reqStats: { agi: 26, luk: 20 }, ultimate: true, desc: "【T4暗殺】獲 92% 閃避並以 100% 必暴引爆方差池（額外 ×1.85）！", parent: "t3a" },
-          t4b: { id: "rb_rp_t4b", tier: "T4B", name: "萬金斷頭台",   reqLv: 32, reqStats: { luk: 26, agi: 22 }, ultimate: true, desc: "【T4掠金】掠奪 180G 並必暴打出「ATK×3.0 + 持有金幣×0.65」重創！", parent: "t3b" },
-          t5a: { id: "rb_rp_t5a", tier: "T5",  name: "神話・幽冥千影瞬殺", reqLv: 38, reqStats: { agi: 32, luk: 24 }, ultimate: true, desc: "【T5神話】獲 95% 閃避、掠奪 240G 並以 2.4× 方差池強制必暴處決且保留半數方差！", parent: "t4a" }
+          t3a: { id: "rb_rp_t3a", tier: "T3A", name: "幽冥必殺一擊", reqLv: 24, reqStats: { agi: 20, luk: 14 }, ultimate: true, desc: "【幽影暗殺】獲 85% 閃避並 100% 必暴引爆方差池（額外 ×1.35）！", parent: "t2a" },
+          t3b: { id: "rb_rp_t3b", tier: "T3B", name: "黃金處刑者",   reqLv: 26, reqStats: { luk: 20, agi: 18 }, ultimate: true, desc: "【黃金掠奪】掠奪 120G 並以 100% 必暴打出「ATK×2.2 + 持有金幣×0.4」重傷！", parent: "t2b" },
+          t4a: { id: "rb_rp_t4a", tier: "T4A", name: "無影宿命終結", reqLv: 32, reqStats: { agi: 26, luk: 20 }, ultimate: true, desc: "【秘傳暗殺】獲 92% 閃避並以 100% 必暴引爆方差池（額外 ×1.85）！", parent: "t3a" },
+          t4b: { id: "rb_rp_t4b", tier: "T4B", name: "萬金斷頭台",   reqLv: 32, reqStats: { luk: 26, agi: 22 }, ultimate: true, desc: "【秘傳掠金】掠奪 180G 並必暴打出「ATK×3.0 + 持有金幣×0.65」重創！", parent: "t3b" },
+          t5a: { id: "rb_rp_t5a", tier: "T5",  name: "神話・幽冥千影瞬殺", reqLv: 38, reqStats: { agi: 32, luk: 24 }, ultimate: true, desc: "【神話絕技】獲 95% 閃避、掠奪 240G 並以 2.4× 方差池強制必暴處決且保留半數方差！", parent: "t4a" }
         }
       },
       cls_archer_plague: {
@@ -2217,11 +2380,11 @@
           t1:  { id: "rb_ap_t1",  tier: "T1",  name: "腐蝕毒箭",     reqLv: 12, reqStats: { agi: 9, int: 8 }, desc: "【弓手秘傳】射出毒箭造成 ATK×1.4 並同時掛上【中毒】【破甲】。" },
           t2a: { id: "rb_ap_t2a", tier: "T2A", name: "裂甲穿心矢",   reqLv: 16, reqStats: { agi: 14, int: 10 }, desc: "【破甲線】掛上【流血】【破甲】【緩速】並立即觸發一次流血爆發。", parent: "t1" },
           t2b: { id: "rb_ap_t2b", tier: "T2B", name: "雙相催化箭",   reqLv: 16, reqStats: { int: 14, agi: 11 }, desc: "【劇毒線】令目標毒傷直接 ×1.8 並立即結算一次毒爆！", parent: "t1" },
-          t3a: { id: "rb_ap_t3a", tier: "T3A", name: "生態滅絕箭雨", reqLv: 24, reqStats: { agi: 18, int: 16 }, ultimate: true, desc: "【T3收割】先補滿 4 種負面狀態，再按狀態數 1.45ᵏ 轟出收割箭雨！", parent: "t2a" },
-          t3b: { id: "rb_ap_t3b", tier: "T3B", name: "極寒死神連射", reqLv: 26, reqStats: { int: 20, agi: 18 }, ultimate: true, desc: "【T3毒爆】立即遞歸結算流血與劇毒 3 次，並附加 ATK×2.4 貫穿傷！", parent: "t2b" },
-          t4a: { id: "rb_ap_t4a", tier: "T4A", name: "天災星墜箭幕", reqLv: 32, reqStats: { agi: 25, int: 22 }, ultimate: true, desc: "【T4收割】補滿 4 異常並以 1.60ᵏ 超高倍率收割轟炸敵陣！", parent: "t3a" },
-          t4b: { id: "rb_ap_t4b", tier: "T4B", name: "深淵黑死病矢", reqLv: 32, reqStats: { int: 26, agi: 22 }, ultimate: true, desc: "【T4毒爆】遞歸引爆流血與劇毒 5 次並造成 ATK×3.1 貫穿重傷！", parent: "t3b" },
-          t5b: { id: "rb_ap_t5b", tier: "T5",  name: "神話・永冬瘟疫審判", reqLv: 38, reqStats: { int: 31, agi: 26 }, ultimate: true, desc: "【T5神話】補滿 4 異常、引爆 6 次毒血遞歸並轟出 1.75ᵏ 毀滅天幕！", parent: "t4b" }
+          t3a: { id: "rb_ap_t3a", tier: "T3A", name: "生態滅絕箭雨", reqLv: 24, reqStats: { agi: 18, int: 16 }, ultimate: true, desc: "【生態收割】先補滿 4 種負面狀態，再按狀態數 1.45ᵏ 轟出收割箭雨！", parent: "t2a" },
+          t3b: { id: "rb_ap_t3b", tier: "T3B", name: "極寒死神連射", reqLv: 26, reqStats: { int: 20, agi: 18 }, ultimate: true, desc: "【劇毒引爆】立即遞歸結算流血與劇毒 3 次，並附加 ATK×2.4 貫穿傷！", parent: "t2b" },
+          t4a: { id: "rb_ap_t4a", tier: "T4A", name: "天災星墜箭幕", reqLv: 32, reqStats: { agi: 25, int: 22 }, ultimate: true, desc: "【秘傳收割】補滿 4 異常並以 1.60ᵏ 超高倍率收割轟炸敵陣！", parent: "t3a" },
+          t4b: { id: "rb_ap_t4b", tier: "T4B", name: "深淵黑死病矢", reqLv: 32, reqStats: { int: 26, agi: 22 }, ultimate: true, desc: "【秘傳毒爆】遞歸引爆流血與劇毒 5 次並造成 ATK×3.1 貫穿重傷！", parent: "t3b" },
+          t5b: { id: "rb_ap_t5b", tier: "T5",  name: "神話・永冬瘟疫審判", reqLv: 38, reqStats: { int: 31, agi: 26 }, ultimate: true, desc: "【神話絕技】補滿 4 異常、引爆 6 次毒血遞歸並轟出 1.75ᵏ 毀滅天幕！", parent: "t4b" }
         }
       },
       cls_cleric_daybreak: {
@@ -2236,11 +2399,11 @@
           t1:  { id: "rb_cd_t1",  tier: "T1",  name: "晨曦祈禱",     reqLv: 12, reqStats: { int: 10 }, desc: "【僧侶秘傳】全隊回復 160 HP 並獲 DEF×1.2 護盾，溢流 100% 注入聖杯。" },
           t2a: { id: "rb_cd_t2a", tier: "T2A", name: "大治癒聖光",   reqLv: 16, reqStats: { int: 15, vit: 10 }, desc: "【續航線】全隊回復 280 HP、回 +20 MP 並獲 25% 減傷 2 回合。", parent: "t1" },
           t2b: { id: "rb_cd_t2b", tier: "T2B", name: "聖杯懲戒",     reqLv: 16, reqStats: { int: 15 }, desc: "【審判線】聖杯儲能 +180 並降下「聖杯×1.1」神聖真實傷害（不消耗聖杯）！", parent: "t1" },
-          t3a: { id: "rb_cd_t3a", tier: "T3A", name: "奇蹟復甦禱言", reqLv: 24, reqStats: { int: 20, vit: 14 }, ultimate: true, desc: "【T3守護】全隊回復 450 HP、復活陣亡英靈並注入雙倍聖杯溢流！", parent: "t2a" },
-          t3b: { id: "rb_cd_t3b", tier: "T3B", name: "永晝審判光柱", reqLv: 26, reqStats: { int: 24 }, ultimate: true, desc: "【T3真傷】引爆聖杯造成「聖杯×2.2 + INT×18」神聖真實傷害並回滿護盾！", parent: "t2b" },
-          t4a: { id: "rb_cd_t4a", tier: "T4A", name: "天國庇護聖域", reqLv: 32, reqStats: { int: 26, vit: 20 }, ultimate: true, desc: "【T4守護】全隊回滿 720 HP、復活英靈、獲 DEF×2.6 護盾並雙倍注入聖杯！", parent: "t3a" },
-          t4b: { id: "rb_cd_t4b", tier: "T4B", name: "創世聖杯天罰", reqLv: 32, reqStats: { int: 28, vit: 14 }, ultimate: true, desc: "【T4真傷】引爆聖杯降下「聖杯×3.0 + INT×26」無視防禦審判！", parent: "t3b" },
-          t5b: { id: "rb_cd_t5b", tier: "T5",  name: "神話・永晝創世光束", reqLv: 38, reqStats: { int: 33, vit: 18 }, ultimate: true, desc: "【T5神話】全隊回 400 HP 後引爆「聖杯×4.0 + INT×36」神聖毀滅真傷！", parent: "t4b" }
+          t3a: { id: "rb_cd_t3a", tier: "T3A", name: "奇蹟復甦禱言", reqLv: 24, reqStats: { int: 20, vit: 14 }, ultimate: true, desc: "【聖光守護】全隊回復 450 HP、復活陣亡英靈並注入雙倍聖杯溢流！", parent: "t2a" },
+          t3b: { id: "rb_cd_t3b", tier: "T3B", name: "永晝審判光柱", reqLv: 26, reqStats: { int: 24 }, ultimate: true, desc: "【聖光真傷】引爆聖杯造成「聖杯×2.2 + INT×18」神聖真實傷害並回滿護盾！", parent: "t2b" },
+          t4a: { id: "rb_cd_t4a", tier: "T4A", name: "天國庇護聖域", reqLv: 32, reqStats: { int: 26, vit: 20 }, ultimate: true, desc: "【秘傳守護】全隊回滿 720 HP、復活英靈、獲 DEF×2.6 護盾並雙倍注入聖杯！", parent: "t3a" },
+          t4b: { id: "rb_cd_t4b", tier: "T4B", name: "創世聖杯天罰", reqLv: 32, reqStats: { int: 28, vit: 14 }, ultimate: true, desc: "【秘傳真傷】引爆聖杯降下「聖杯×3.0 + INT×26」無視防禦審判！", parent: "t3b" },
+          t5b: { id: "rb_cd_t5b", tier: "T5",  name: "神話・永晝創世光束", reqLv: 38, reqStats: { int: 33, vit: 18 }, ultimate: true, desc: "【神話絕技】全隊回 400 HP 後引爆「聖杯×4.0 + INT×36」神聖毀滅真傷！", parent: "t4b" }
         }
       },
       gen_tactical_break: {
@@ -2255,10 +2418,10 @@
           t1:  { id: "rb_tb_t1",  tier: "T1",  name: "弱點洞察",     reqLv: 12, reqStats: {}, desc: "【通用兵法】斬出 ATK×1.5 並施加【破甲】3 回合，回復 +16 MP。" },
           t2a: { id: "rb_tb_t2a", tier: "T2A", name: "協同總攻令",   reqLv: 18, reqStats: { int: 10 }, desc: "【團隊線】施加【破甲】【緩速】，回復 +24 MP 並獲 DEF×1.2 護盾。", parent: "t1" },
           t2b: { id: "rb_tb_t2b", tier: "T2B", name: "血債血償",     reqLv: 18, reqStats: { str: 10 }, desc: "【反殺線】依自身已損失生命值的 120% 附加無視防禦真實傷害！", parent: "t1" },
-          t3a: { id: "rb_tb_t3a", tier: "T3A", name: "鐵壁總攻指令", reqLv: 24, reqStats: { int: 14, vit: 12 }, ultimate: true, desc: "【T3協同】施加【破甲】【流血】【緩速】，回 +32 MP 並獲 DEF×1.8 護盾！", parent: "t2a" },
-          t3b: { id: "rb_tb_t3b", tier: "T3B", name: "絕境逆轉斬",   reqLv: 26, reqStats: { str: 16, vit: 14 }, ultimate: true, desc: "【T3反殺】造成 ATK×2.4 + 已損生命 180% 真實傷害並吸收 25% 回復！", parent: "t2b" },
-          t4a: { id: "rb_tb_t4a", tier: "T4A", name: "北境大元帥令", reqLv: 32, reqStats: { int: 20, vit: 18 }, ultimate: true, desc: "【T4協同】全異常破甲、回 +45 MP、獲 DEF×2.5 護盾並轟出 ATK×2.6 重擊！", parent: "t3a" },
-          t4b: { id: "rb_tb_t4b", tier: "T4B", name: "背水一戰・破釜", reqLv: 32, reqStats: { str: 24, vit: 18 }, ultimate: true, desc: "【T4反殺】造成 ATK×3.2 + 已損生命 260% 真實傷害並吸收 35% 生命！", parent: "t3b" }
+          t3a: { id: "rb_tb_t3a", tier: "T3A", name: "鐵壁總攻指令", reqLv: 24, reqStats: { int: 14, vit: 12 }, ultimate: true, desc: "【全軍協同】施加【破甲】【流血】【緩速】，回 +32 MP 並獲 DEF×1.8 護盾！", parent: "t2a" },
+          t3b: { id: "rb_tb_t3b", tier: "T3B", name: "絕境逆轉斬",   reqLv: 26, reqStats: { str: 16, vit: 14 }, ultimate: true, desc: "【絕境反殺】造成 ATK×2.4 + 已損生命 180% 真實傷害並吸收 25% 回復！", parent: "t2b" },
+          t4a: { id: "rb_tb_t4a", tier: "T4A", name: "北境大元帥令", reqLv: 32, reqStats: { int: 20, vit: 18 }, ultimate: true, desc: "【秘傳協同】全異常破甲、回 +45 MP、獲 DEF×2.5 護盾並轟出 ATK×2.6 重擊！", parent: "t3a" },
+          t4b: { id: "rb_tb_t4b", tier: "T4B", name: "背水一戰・破釜", reqLv: 32, reqStats: { str: 24, vit: 18 }, ultimate: true, desc: "【秘傳反殺】造成 ATK×3.2 + 已損生命 260% 真實傷害並吸收 35% 生命！", parent: "t3b" }
         }
       },
       // --- HIGH-TIER CLASS BASE SKILL BOOKS (Dropped in High Dungeons, Capped at T2/T3!) ---
@@ -2375,7 +2538,7 @@
         bg: ART.dungeon,
         enemies: ["wolf", "frost_boar", "knight_undead", "boss"],
         rareEnemy: "rare_silver_wolf",
-        eventIds: ["scurvy", "sluice", "caskets", "wandering_merchant", "mist_spring", "trapped_envoy"],
+        eventIds: ["wandering_merchant", "mist_spring", "trapped_envoy", "frozen_relic", "scurvy", "sluice", "caskets"],
         zones: ["外圍雪道", "深層遺跡", "核心禁區"],
         bossDropItem: "稀有技能書(待售)"
       },
@@ -2388,7 +2551,7 @@
         bg: ART.dungeon_sewers,
         enemies: ["crab", "plague_rat", "wraith", "captain"],
         rareEnemy: "rare_gilded_crab",
-        eventIds: ["herring_tax", "archimedes_lock", "eight_coins", "ghost_dice", "blood_altar", "wandering_merchant"],
+        eventIds: ["ghost_dice", "blood_altar", "wandering_merchant", "trapped_envoy", "herring_tax", "archimedes_lock", "eight_coins"],
         zones: ["港口暗渠", "走私水閘", "沉船墓穴"],
         bossDropItem: "深海黑珍珠"
       },
@@ -2401,7 +2564,7 @@
         bg: ART.dungeon_abbey,
         enemies: ["gargoyle", "abyss_cultist", "zealot", "inquisitor"],
         rareEnemy: "rare_heretic_tome",
-        eventIds: ["quarantine", "lemon_ink", "twin_doors", "mist_spring", "rune_mirror", "frozen_relic"],
+        eventIds: ["mist_spring", "rune_mirror", "frozen_relic", "blood_altar", "quarantine", "lemon_ink", "twin_doors"],
         zones: ["迴廊書庫", "煉金密室", "聖骸審判廳"],
         bossDropItem: "稀有技能書(待售)"
       },
@@ -2415,7 +2578,7 @@
         bgTint: "hue-rotate(-32deg) saturate(1.45) contrast(1.08)",
         enemies: ["obsidian_golem", "magma_drake", "mine_overseer", "boss_kalgon"],
         rareEnemy: "rare_crystal_hydra",
-        eventIds: ["mine_gas", "steel_quench", "hidden_forge", "blood_altar", "ghost_dice"],
+        eventIds: ["hidden_forge", "blood_altar", "ghost_dice", "wandering_merchant", "mine_gas", "steel_quench"],
         zones: ["黑曜豎井", "地熱熔道", "古代熔核室"],
         bossDropItem: "隕鐵碎片"
       },
@@ -2429,7 +2592,7 @@
         bgTint: "hue-rotate(24deg) saturate(1.3) brightness(0.95)",
         enemies: ["ghost_viking", "frost_valkyrie", "ice_siren", "boss_admiral"],
         rareEnemy: "rare_abyss_kraken",
-        eventIds: ["compass_mag", "frozen_relic", "mist_spring", "rune_mirror", "trapped_envoy"],
+        eventIds: ["frozen_relic", "mist_spring", "rune_mirror", "trapped_envoy", "compass_mag", "archimedes_lock"],
         zones: ["碎冰淺灘", "斷桅艦陣", "霜骨旗艦甲板"],
         bossDropItem: "深海黑珍珠"
       },
@@ -2443,7 +2606,7 @@
         bgTint: "hue-rotate(195deg) saturate(1.35) contrast(1.12)",
         enemies: ["ice_wyvern", "throne_guard", "frost_lich", "boss_nidhogg"],
         rareEnemy: "rare_void_seraph",
-        eventIds: ["astronomer_star", "blood_altar", "hidden_forge", "rune_mirror", "frozen_relic"],
+        eventIds: ["blood_altar", "hidden_forge", "rune_mirror", "frozen_relic", "astronomer_star", "twin_doors"],
         zones: ["永凍長階", "古龍迴廊", "永冬王座大殿"],
         bossDropItem: "稀有技能書(待售)"
       }
@@ -2914,7 +3077,7 @@
             reward: { gold: 310, xp: 175, item: "深海黑珍珠", qty: 1 },
             codex: {
               id: "codex_sunstone", cat: "時代檔案", title: "維京太陽石與偏振光導航",
-              bonus: "全技能傷害倍率 +6%", effect: { skillMult: 0.06 },
+              bonus: "全技能傷害倍率 +6%", effect: { skillPower: 0.06 },
               trivia: "冰洲石（方解石晶體）能將陰天雲層後的太陽偏振光分成兩道光束，當兩束亮度相等時即指向太陽真方位。"
             }
           },
@@ -3081,7 +3244,7 @@
       wpn_obsidian_reaver:   { id: "wpn_obsidian_reaver",   slot: "weapon",    reqLv: 26, reqStats: { str: 20, agi: 15 },allowedClasses: ["swordsman"], icon: "⚔️", iconType: "greatsword", buyable: false, rarity: "史詩", color: "text-[#fde047]", name: "黑曜星紋斬艦刀", atk: 98,  def: 12, hp: 90,  mp: 15, crit: 10, price: 1500, desc: "【鍛造／深淵掉落】星銀與黑曜石熔鑄的劍士重刃！" },
       wpn_s_myth:            { id: "wpn_s_myth",            slot: "weapon",    reqLv: 34, reqStats: { str: 25, agi: 20 },allowedClasses: ["swordsman"], icon: "👑", iconType: "greatsword", buyable: false, rarity: "傳說", color: "text-[#fda4af]", name: "天霜無雙神劍",   atk: 148, def: 18, hp: 140, mp: 25, crit: 15, price: 3300, desc: "【傳說神兵】劍氣如極光傾瀉的無雙聖劍！" },
 
-      arm_s_brigandine:      { id: "arm_s_brigandine",      slot: "armor",     reqLv: 10, reqStats: { str: 10, vit: 8 }, allowedClasses: ["swordsman"], icon: "🥋", iconType: "leather",    buyable: true,  rarity: "精良", color: "text-[#93c5fd]", name: "劍士鑲鐵輕鎧",   atk: 6,   def: 20, hp: 65,  mp: 0,  crit: 2,  price: 230,  desc: "兼具靈活揮劍與胸甲防護的劍士戰甲。" },
+      arm_s_brigandine:      { id: "arm_s_brigandine",      slot: "armor",     reqLv: 10, reqStats: { str: 10, vit: 6 }, allowedClasses: ["swordsman"], icon: "🥋", iconType: "leather",    buyable: true,  rarity: "精良", color: "text-[#93c5fd]", name: "劍士鑲鐵輕鎧",   atk: 6,   def: 20, hp: 65,  mp: 0,  crit: 2,  price: 230,  desc: "兼具靈活揮劍與胸甲防護的劍士戰甲。" },
       arm_silver_mail:       { id: "arm_silver_mail",       slot: "armor",     reqLv: 16, reqStats: { str: 14, agi: 11 },allowedClasses: ["swordsman"], icon: "🛡️", iconType: "plate",      buyable: true,  rarity: "稀有", color: "text-[#e9d5ff]", name: "星銀鎖子戰甲",   atk: 12,  def: 38, hp: 135, mp: 10, crit: 3,  price: 510,  desc: "星銀細環編織的劍士鎖甲，揮斬毫不滯澀。" },
       arm_s_epic:            { id: "arm_s_epic",            slot: "armor",     reqLv: 26, reqStats: { str: 19, agi: 15 },allowedClasses: ["swordsman"], icon: "❄️", iconType: "myth_armor", buyable: false, rarity: "史詩", color: "text-[#fde047]", name: "霜刃修羅戰袍",   atk: 24,  def: 68, hp: 280, mp: 20, crit: 5,  price: 1600, desc: "以極地魔獸筋腱織就的劍豪史詩戰袍。" },
       arm_s_myth:            { id: "arm_s_myth",            slot: "armor",     reqLv: 34, reqStats: { str: 24, agi: 19 },allowedClasses: ["swordsman"], icon: "👑", iconType: "myth_armor", buyable: false, rarity: "傳說", color: "text-[#fda4af]", name: "劍聖銀冬龍鎧",   atk: 38,  def: 98, hp: 440, mp: 35, crit: 8,  price: 3400, desc: "【傳說防具】龍鱗與星銀融合，為劍聖提供極致攻防！" },
@@ -3127,27 +3290,47 @@
       acc_kalpa_heart:       { id: "acc_kalpa_heart",       slot: "accessory", reqLv: 36, reqStats: { str: 14, vit: 14, int: 14 }, allowedClasses: null, icon: "💎", iconType: "relic", buyable: false, rarity: "傳說", color: "text-[#fda4af]", name: "神魔永冬之心",   atk: 50,  def: 40, hp: 220, mp: 85, crit: 14, price: 3600, desc: "【傳說秘寶】蘊含神魔之力的永冬核心，全面飛躍戰力！" }
     };
 
+    const CLASS_CRAFT_EQUIP_MAP = {
+      fine_wpn: { knight: "wpn_k_hammer", swordsman: "wpn_steel", rogue: "wpn_r_dagger", archer: "wpn_a_bow", cleric: "wpn_c_staff", novice: "wpn_steel" },
+      rare_wpn: { knight: "wpn_frost_lance", swordsman: "wpn_s_katana", rogue: "wpn_r_fang", archer: "wpn_a_frostbow", cleric: "wpn_c_mace", novice: "wpn_s_katana" },
+      rare_arm: { knight: "arm_k_bastion", swordsman: "arm_silver_mail", rogue: "arm_r_shadow", archer: "arm_a_wind", cleric: "arm_c_vestment", novice: "arm_silver_mail" },
+      epic_wpn: { knight: "wpn_meteor", swordsman: "wpn_obsidian_reaver", rogue: "wpn_r_epic", archer: "wpn_a_epic", cleric: "wpn_c_epic", novice: "wpn_obsidian_reaver" },
+      epic_arm: { knight: "arm_glacier_aegis", swordsman: "arm_s_epic", rogue: "arm_r_epic", archer: "arm_a_epic", cleric: "arm_relic", novice: "arm_glacier_aegis" },
+      myth_wpn: { knight: "wpn_eternal_sovereign", swordsman: "wpn_s_myth", rogue: "wpn_r_myth", archer: "wpn_a_myth", cleric: "wpn_c_myth", novice: "wpn_eternal_sovereign" },
+      myth_arm: { knight: "arm_ironwall_myth", swordsman: "arm_s_myth", rogue: "arm_r_myth", archer: "arm_a_myth", cleric: "arm_c_myth", novice: "arm_ironwall_myth" }
+    };
+
+    function resolveRecipeEquipId(r, cid = state.classId) {
+      if (r.classEquipTier && CLASS_CRAFT_EQUIP_MAP[r.classEquipTier]) {
+        return CLASS_CRAFT_EQUIP_MAP[r.classEquipTier][cid] || CLASS_CRAFT_EQUIP_MAP[r.classEquipTier].swordsman;
+      }
+      return r.equipId;
+    }
+
     const CRAFT_RECIPES = [
-      // Smithing (採礦 + 伐木 + 漁獵奇珍)
-      { id: "c_wpn_iron",    prof: "smith",   reqLv: 1, type: "equip", equipId: "wpn_iron",              name: "鐵鑄制式劍 (+14 ATK)",              cost: { "鐵礦": 3, "橡木": 2 },                          baseRate: 92, xp: 30 },
-      { id: "c_arm_leather", prof: "smith",   reqLv: 1, type: "equip", equipId: "arm_leather",           name: "北境厚皮甲 (+12 DEF / +35 HP)",      cost: { "鐵礦": 2, "橡木": 3 },                          baseRate: 92, xp: 30 },
-      { id: "c_key",         prof: "smith",   reqLv: 2, type: "item",  item: "稀有解鎖鎖匙",             name: "稀有解鎖鎖匙 (開密箱專用)",          cost: { "精良鐵礦": 2, "隕鐵碎片": 1 },                  baseRate: 85, xp: 45 },
-      { id: "c_wpn_steel",   prof: "smith",   reqLv: 2, type: "equip", equipId: "wpn_steel",             name: "紫杉柄精鋼刃 (+28 ATK / +4 DEF)",    cost: { "精良鐵礦": 2, "千年紫杉木": 1, "鐵礦": 3 },     baseRate: 84, xp: 55 },
-      { id: "c_arm_plate",   prof: "smith",   reqLv: 3, type: "equip", equipId: "arm_plate",             name: "鐵壁精鋼板甲 (+26 DEF / +85 HP)",    cost: { "精良鐵礦": 3, "雪狼筋腱": 1 },                  baseRate: 80, xp: 65 },
-      { id: "c_wpn_meteor",  prof: "smith",   reqLv: 3, type: "equip", equipId: "wpn_meteor",            name: "隕鐵破甲重刃 (+66 ATK / +60 HP)",    cost: { "隕鐵碎片": 2, "雪狼筋腱": 1, "千年紫杉木": 1 }, baseRate: 76, xp: 85 },
-      { id: "c_arm_relic",   prof: "smith",   reqLv: 4, type: "equip", equipId: "arm_relic",             name: "深海琥珀聖鎧 (+60 DEF / +230 HP)",   cost: { "深海黑珍珠": 1, "封存古蟲琥珀": 1, "精良鐵礦": 3 }, baseRate: 72, xp: 110 },
-      { id: "c_wpn_obsidian",prof: "smith",   reqLv: 4, type: "equip", equipId: "wpn_obsidian_reaver",   name: "黑曜星紋斬艦刀 (+96 ATK / +9%暴)",   cost: { "星銀原礦": 2, "隕鐵碎片": 2, "永冬古杉心": 1 }, baseRate: 70, xp: 130 },
-      { id: "c_wpn_sovereign",prof:"smith",   reqLv: 5, type: "equip", equipId: "wpn_eternal_sovereign", name: "【傳說】永冬君王聖裁之劍 (+140 ATK)", cost: { "北境星核結晶": 1, "星銀原礦": 2, "隕鐵碎片": 2 }, baseRate: 68, xp: 180 },
-      { id: "c_arm_myth",    prof: "smith",   reqLv: 5, type: "equip", equipId: "arm_ironwall_myth",     name: "【傳說】北境鐵壁不朽神鎧 (+122 DEF)", cost: { "神代玄冰神木": 1, "霜龍鱗片": 2, "封存古蟲琥珀": 1 }, baseRate: 68, xp: 180 },
-      { id: "c_acc_kalpa",   prof: "smith",   reqLv: 5, type: "equip", equipId: "acc_kalpa_heart",       name: "【傳說】神魔永冬之心 (+50攻/+85MP)", cost: { "深淵利維坦之淚": 1, "永生世界樹露": 1, "深海黑珍珠": 1 }, baseRate: 68, xp: 180 },
+      // Smithing (全五職自適應精良／稀有／史詩／傳說神兵戰甲 + 通用飾品鎖匙)
+      { id: "c_wpn_iron",     prof: "smith",   reqLv: 1, type: "equip", equipId: "wpn_iron",              name: "鐵鑄制式劍",                     cost: { "鐵礦": 3, "橡木": 2 },                          baseRate: 92, xp: 30 },
+      { id: "c_arm_leather",  prof: "smith",   reqLv: 1, type: "equip", equipId: "arm_leather",           name: "北境厚皮甲",                     cost: { "鐵礦": 2, "橡木": 3 },                          baseRate: 92, xp: 30 },
+      { id: "c_key",          prof: "smith",   reqLv: 2, type: "item",  item: "稀有解鎖鎖匙", qty: 1,     name: "稀有解鎖鎖匙 (開密箱專用)",       cost: { "精良鐵礦": 2, "隕鐵碎片": 1 },                  baseRate: 85, xp: 45 },
+      { id: "c_wpn_steel",    prof: "smith",   reqLv: 2, type: "equip", classEquipTier: "fine_wpn",       name: "本職精良主武鍛造",               cost: { "精良鐵礦": 2, "千年紫杉木": 1, "鐵礦": 3 },     baseRate: 84, xp: 55 },
+      { id: "c_wpn_rare_cls", prof: "smith",   reqLv: 3, type: "equip", classEquipTier: "rare_wpn",       name: "本職稀有武器鍛造",               cost: { "精良鐵礦": 3, "千年紫杉木": 2, "雪狼筋腱": 1 }, baseRate: 80, xp: 75 },
+      { id: "c_arm_rare_cls", prof: "smith",   reqLv: 3, type: "equip", classEquipTier: "rare_arm",       name: "本職稀有戰甲鍛造",               cost: { "精良鐵礦": 3, "雪狼筋腱": 1, "橡木": 3 },       baseRate: 80, xp: 75 },
+      { id: "c_wpn_obsidian", prof: "smith",   reqLv: 4, type: "equip", classEquipTier: "epic_wpn",       name: "【史詩】本職專屬神兵鍛造",       cost: { "星銀原礦": 2, "隕鐵碎片": 2, "永冬古杉心": 1 }, baseRate: 72, xp: 130 },
+      { id: "c_arm_relic",    prof: "smith",   reqLv: 4, type: "equip", classEquipTier: "epic_arm",       name: "【史詩】本職專屬戰甲鍛造",       cost: { "深海黑珍珠": 1, "封存古蟲琥珀": 1, "精良鐵礦": 3 }, baseRate: 72, xp: 125 },
+      { id: "c_acc_star",     prof: "smith",   reqLv: 4, type: "equip", equipId: "acc_star_astrolabe",    name: "【史詩】星盤秘銀吊墜",           cost: { "星銀原礦": 1, "深海黑珍珠": 1, "隕鐵碎片": 1 }, baseRate: 74, xp: 120 },
+      { id: "c_wpn_sovereign",prof: "smith",   reqLv: 5, type: "equip", classEquipTier: "myth_wpn",       name: "【傳說】本職不朽神兵鍛造",       cost: { "北境星核結晶": 1, "星銀原礦": 2, "隕鐵碎片": 2 }, baseRate: 68, xp: 185 },
+      { id: "c_arm_myth",     prof: "smith",   reqLv: 5, type: "equip", classEquipTier: "myth_arm",       name: "【傳說】本職不朽神鎧鍛造",       cost: { "神代玄冰神木": 1, "霜龍鱗片": 2, "封存古蟲琥珀": 1 }, baseRate: 68, xp: 185 },
+      { id: "c_acc_kalpa",    prof: "smith",   reqLv: 5, type: "equip", equipId: "acc_kalpa_heart",       name: "【傳說】神魔永冬之心",           cost: { "深淵利維坦之淚": 1, "永生世界樹露": 1, "深海黑珍珠": 1 }, baseRate: 68, xp: 190 },
       // Alchemy (採藥 + 採礦 + 奇珍)
-      { id: "c_potion",      prof: "alchemy", reqLv: 1, type: "item",  item: "治療藥水",                 name: "治療藥水 (戰鬥回血 +40 MP)",         cost: { "鼠尾草": 3, "北境河魚": 1 },                    baseRate: 94, xp: 28 },
-      { id: "c_smoke",       prof: "alchemy", reqLv: 2, type: "item",  item: "逃生煙霧彈",               name: "逃生煙霧彈 (地下城緊急撤退)",        cost: { "鼠尾草": 2, "橡木": 2, "鐵礦": 1 },             baseRate: 88, xp: 40 },
-      { id: "c_scroll",      prof: "alchemy", reqLv: 2, type: "item",  item: "剝離卷軸",                 name: "剝離卷軸 (安全取回槽位技能書)",      cost: { "曼德拉草": 1, "鼠尾草": 3, "鐵礦": 2 },         baseRate: 82, xp: 55 },
-      { id: "c_blood_elixir",prof: "alchemy", reqLv: 3, type: "item",  item: "治療藥水",                 name: "血月星輝秘藥 (濃縮提煉治療藥水)",    cost: { "血月靈花": 1, "曼德拉草": 1, "鼠尾草": 2 },     baseRate: 86, xp: 85 },
+      { id: "c_potion",       prof: "alchemy", reqLv: 1, type: "item",  item: "治療藥水", qty: 1,         name: "治療藥水 ×1 (戰鬥回血 +40 MP)",  cost: { "鼠尾草": 3, "北境河魚": 1 },                    baseRate: 94, xp: 28 },
+      { id: "c_smoke",        prof: "alchemy", reqLv: 2, type: "item",  item: "逃生煙霧彈", qty: 1,       name: "逃生煙霧彈 ×1 (地下城緊急撤退)", cost: { "鼠尾草": 2, "橡木": 2, "鐵礦": 1 },             baseRate: 88, xp: 40 },
+      { id: "c_scroll",       prof: "alchemy", reqLv: 2, type: "item",  item: "剝離卷軸", qty: 1,         name: "剝離卷軸 ×1 (安全取回技能書)",   cost: { "曼德拉草": 1, "鼠尾草": 3, "鐵礦": 2 },         baseRate: 82, xp: 55 },
+      { id: "c_blood_elixir", prof: "alchemy", reqLv: 3, type: "item",  item: "治療藥水", qty: 4,         name: "血月星輝秘藥 (濃縮提煉治療藥水 ×4)", cost: { "血月靈花": 1, "曼德拉草": 1, "鼠尾草": 2 }, baseRate: 86, xp: 90 },
+      { id: "c_lingzhi_dew",  prof: "alchemy", reqLv: 4, type: "item",  item: "治療藥水", qty: 6, bonusItem: "北境熱燉肉", bonusQty: 2, name: "霜雪靈芝聖露 (治療藥水 ×6＋熱燉肉 ×2)", cost: { "霜雪靈芝": 1, "曼德拉草": 2, "鼠尾草": 2 }, baseRate: 84, xp: 135 },
       // Cooking (漁獵 + 伐木 + 採藥)
-      { id: "c_ration",      prof: "cook",    reqLv: 1, type: "item",  item: "行軍口糧",                 name: "行軍口糧 (營火全隊滿血滿魔)",        cost: { "北境河魚": 2, "鼠尾草": 2 },                    baseRate: 95, xp: 28 },
-      { id: "c_stew",        prof: "cook",    reqLv: 2, type: "item",  item: "北境熱燉肉",               name: "北境熱燉肉 (背包食用 +35 體力)",     cost: { "北境河魚": 3, "橡木": 2, "鼠尾草": 2 },         baseRate: 90, xp: 45 }
+      { id: "c_ration",       prof: "cook",    reqLv: 1, type: "item",  item: "行軍口糧", qty: 1,         name: "行軍口糧 ×1 (營火全隊滿血滿魔)", cost: { "北境河魚": 2, "鼠尾草": 2 },                    baseRate: 95, xp: 28 },
+      { id: "c_stew",         prof: "cook",    reqLv: 2, type: "item",  item: "北境熱燉肉", qty: 1,       name: "北境熱燉肉 ×1 (背包食用 +35 體力)", cost: { "北境河魚": 3, "橡木": 2, "鼠尾草": 2 },      baseRate: 90, xp: 45 },
+      { id: "c_royal_feast",  prof: "cook",    reqLv: 3, type: "item",  item: "北境熱燉肉", qty: 3, bonusItem: "行軍口糧", bonusQty: 2, name: "霜狼御廚盛宴 (熱燉肉 ×3＋口糧 ×2)", cost: { "雪狼筋腱": 1, "北境河魚": 2, "鼠尾草": 2 }, baseRate: 88, xp: 95 }
     ];
 
     // =========================================================================
@@ -3249,8 +3432,15 @@
         id: "q_s_overseer", rank: "S", recLv: 31, reqDungeon: "obsidian_mine",
         title: "熔爐鎮壓戰：古代熔爐監工",
         type: "combat", enemyType: "mine_overseer", bg: ART.dungeon, stamCost: 10,
-        desc: "【重複練等】擊破失控熔爐監工，練等至 Lv.34 備戰冰海沉船墳場！",
+        desc: "【重複練等】擊破失控熔爐監工，磨練實力備戰冰海沉船墳場！",
         rewardGold: 640, rewardXp: 860, rewardItem: "精良鐵礦", rewardQty: 3
+      },
+      {
+        id: "q_s_dg4", rank: "S", recLv: 28, reqDungeon: "obsidian_mine",
+        title: "🗺️ 地下城任務：鎮壓《黑曜古礦坑》熔核領主",
+        type: "dungeon", dungeonId: "obsidian_mine", stamCost: 5,
+        desc: "深入【黑曜古礦坑】擊敗失控熔核領主・卡爾貢，贏取星銀與高額賞金！",
+        rewardGold: 1050, rewardXp: 1080, rewardItem: "星銀原礦", rewardQty: 2
       },
       {
         id: "q_ss_valkyrie", rank: "SS", recLv: 34, reqDungeon: "frost_graveyard",
@@ -3270,8 +3460,15 @@
         id: "q_sss_guard", rank: "SSS", recLv: 38, reqDungeon: "eternal_throne",
         title: "王座前哨戰：永凍禁衛長",
         type: "combat", enemyType: "throne_guard", bg: ART.dungeon_abbey, stamCost: 12,
-        desc: "【終極重複練等】挑戰永冬王座禁衛長，直衝 Lv.40 巔峰並賺取鉅額賞金！",
+        desc: "【終極重複練等】挑戰永冬王座禁衛長，磨練巔峰戰力並賺取鉅額賞金！",
         rewardGold: 1150, rewardXp: 1580, rewardItem: "剝離卷軸", rewardQty: 2
+      },
+      {
+        id: "q_sss_dg6", rank: "SSS", recLv: 40, reqDungeon: "eternal_throne",
+        title: "🗺️ 地下城任務：討伐《永冬霜龍王座》古龍",
+        type: "dungeon", dungeonId: "eternal_throne", stamCost: 5,
+        desc: "征服北境終極試煉【永冬霜龍王座】並討伐永冬古龍・尼德霍格！",
+        rewardGold: 2200, rewardXp: 2400, rewardItem: "北境星核結晶", rewardQty: 1
       }
     ];
 
@@ -3530,6 +3727,9 @@
         heroProgress: {},
         selectedHeroId: null,
         gachaPity: 0,
+        gachaSsrPity: 0,
+        heroRarityFilter: "ALL",
+        lastSaveAt: Date.now(),
         noviceDone: false,
         tutorialSteps: { combat: false, stats: false, equip: false, hero: false, life: false, trivia: false, exam: false },
         archiveTab: "codex",
@@ -3628,7 +3828,8 @@
     function saveGame() {
       try {
         const safeSubView = (state.subView === "combat" || state.subView === "dungeon") ? "hub" : state.subView;
-        const toSave = { ...state, subView: safeSubView, combat: null, dungeon: null };
+        state.lastSaveAt = Date.now();
+        const toSave = { ...state, subView: safeSubView, combat: null, dungeon: null, lastSaveAt: state.lastSaveAt };
         const payload = JSON.stringify(toSave);
         const envelope = JSON.stringify({ d: toSave, s: computeSaveSig(payload) });
         localStorage.setItem(SAVE_KEY, envelope);
@@ -3671,9 +3872,21 @@
             if (!Array.isArray(state.ownedHeroIds)) state.ownedHeroIds = [];
             if (!Array.isArray(state.activeHeroIds)) state.activeHeroIds = [];
             if (!state.heroProgress || typeof state.heroProgress !== "object") state.heroProgress = {};
+            Object.keys(state.heroProgress).forEach(hid => {
+              if (!state.heroProgress[hid] || typeof state.heroProgress[hid] !== "object") state.heroProgress[hid] = { level: 1, xp: 0, stars: 1 };
+              if (typeof state.heroProgress[hid].stars !== "number" || state.heroProgress[hid].stars < 1) state.heroProgress[hid].stars = 1;
+            });
             if (!state.storyClaimed) state.storyClaimed = {};
             if (!Array.isArray(state.gatherLogs)) state.gatherLogs = [];
             if (typeof state.gachaTickets !== "number") state.gachaTickets = 2;
+            if (typeof state.gachaSsrPity !== "number") state.gachaSsrPity = 0;
+            if (!state.heroRarityFilter) state.heroRarityFilter = "ALL";
+            if (Array.isArray(d.ownedRareBooks)) {
+              if (!state.skillBookBag || typeof state.skillBookBag !== "object") state.skillBookBag = {};
+              d.ownedRareBooks.forEach(bid => {
+                if (RARE_BOOKS[bid] && !state.skillBookBag[bid]) state.skillBookBag[bid] = 1;
+              });
+            }
             if (!state.gatherLevels || typeof state.gatherLevels !== "object") {
               const oldLv = (typeof state.gatherLevel === "number" && state.gatherLevel >= 1) ? state.gatherLevel : 1;
               const oldXp = (typeof state.gatherXp === "number") ? state.gatherXp : 0;
@@ -3696,7 +3909,21 @@
             ["combat", "stats", "equip", "hero", "life", "trivia", "exam"].forEach(k => {
               if (typeof state.tutorialSteps[k] !== "boolean") state.tutorialSteps[k] = false;
             });
+            // Compute real elapsed offline gathering hours from lastSaveAt (capped at 12h)
+            if (typeof d.lastSaveAt === "number" && d.lastSaveAt > 0) {
+              const elapsedHrs = Math.floor(Math.max(0, Date.now() - d.lastSaveAt) / 3600000);
+              if (elapsedHrs > 0) {
+                state.gatherHours = Math.min(12, (state.gatherHours || 0) + elapsedHrs);
+              }
+            }
+            // Unequip any invalid class/stat gear on migrated saves & clamp HP/MP
+            if (state.equippedWeapon && (!EQUIPMENT_DB[state.equippedWeapon] || !canEquipGear(EQUIPMENT_DB[state.equippedWeapon], state.classId).ok)) state.equippedWeapon = null;
+            if (state.equippedArmor && (!EQUIPMENT_DB[state.equippedArmor] || !canEquipGear(EQUIPMENT_DB[state.equippedArmor], state.classId).ok)) state.equippedArmor = null;
+            if (state.equippedAccessory && (!EQUIPMENT_DB[state.equippedAccessory] || !canEquipGear(EQUIPMENT_DB[state.equippedAccessory], state.classId).ok)) state.equippedAccessory = null;
             syncActiveHeroesToMercs();
+            const dLoaded = getDerivedStats();
+            state.hp = Math.max(1, Math.min(dLoaded.maxHp, typeof state.hp === "number" ? state.hp : dLoaded.maxHp));
+            state.mp = Math.max(0, Math.min(dLoaded.maxMp, typeof state.mp === "number" ? state.mp : dLoaded.maxMp));
             return true;
           }
         }
@@ -3755,7 +3982,8 @@
                 oninput="const v=Number(this.value); document.getElementById('audio-sfx-pct').textContent=v+'%'; SoundEngine.setSfxVolume(v/100);"
                 onchange="SoundEngine.playSFX('skill_cast');"
                 class="w-full accent-[#60a5fa] cursor-pointer" />
-              <div class="flex justify-end pt-0.5">
+              <div class="flex items-center justify-between pt-0.5 gap-1.5">
+                <button onclick="SoundEngine.previewTrack('dungeon_violin'); openAudioSettingsModal();" class="text-[11px] px-2.5 py-1 rounded bg-[#261f10] border border-[#cfa654]/70 text-[#fde047] hover:border-[#fde047]">🎻 試聽《霜原奔行》</button>
                 <button onclick="SoundEngine.playSFX('player_attack');" class="text-[11px] px-2.5 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#93c5fd] hover:border-[#93c5fd]">⚔️ 試聽戰鬥特效</button>
               </div>
             </div>
@@ -3823,11 +4051,13 @@
     function xpToNext(lv) { return lv < 10 ? (45 + lv * 10) : (80 + (lv - 10) * 45); }
 
     function getCodexEffects() {
-      const fx = { stamina: 0, maxWeight: 0, marketBonus: 0, goldBonus: 0, atk: 0, def: 0, maxHp: 0, crit: 0, skillPower: 0 };
+      const fx = { stamina: 0, marketBonus: 0, goldBonus: 0, atk: 0, def: 0, maxHp: 0, crit: 0, skillPower: 0 };
       for (const c of state.codex) {
         if (!c.effect) continue;
         for (const [k, v] of Object.entries(c.effect)) {
-          fx[k] = (fx[k] || 0) + v;
+          const key = k === "skillMult" ? "skillPower" : k;
+          if (key === "maxWeight") continue;
+          fx[key] = (fx[key] || 0) + v;
         }
       }
       return fx;
@@ -3842,7 +4072,7 @@
       const slots = [state.equippedWeapon, state.equippedArmor, state.equippedAccessory];
       slots.forEach(id => {
         const g = id && EQUIPMENT_DB[id];
-        if (!g) return;
+        if (!g || !canEquipGear(g, state.classId).ok) return;
         atk += g.atk || 0;
         def += g.def || 0;
         hp += g.hp || 0;
@@ -3858,39 +4088,45 @@
       const h = HISTORICAL_HEROES[heroId];
       if (!h) return null;
       if (!state.heroProgress) state.heroProgress = {};
-      if (!state.heroProgress[heroId]) state.heroProgress[heroId] = { level: 1, xp: 0 };
+      if (!state.heroProgress[heroId]) state.heroProgress[heroId] = { level: 1, xp: 0, stars: 1 };
       const prog = state.heroProgress[heroId];
       const lv = Math.max(1, Math.min(40, prog.level || 1));
+      const stars = Math.max(1, Math.min(5, prog.stars || 1));
+      const starMult = 1 + (stars - 1) * 0.06;
       const g = h.growth || { hp: 18, atk: 5, def: 3 };
       return {
         level: lv,
+        stars,
+        starMult,
         xp: prog.xp || 0,
         xpNeed: heroXpToNext(lv),
-        maxHp: h.maxHp + (lv - 1) * g.hp,
-        atk: h.atk + (lv - 1) * g.atk,
-        def: h.def + (lv - 1) * g.def
+        maxHp: Math.round((h.maxHp + (lv - 1) * g.hp) * starMult),
+        atk: Math.round((h.atk + (lv - 1) * g.atk) * starMult),
+        def: Math.round((h.def + (lv - 1) * g.def) * starMult)
       };
     }
 
     function getActiveHeroPassives() {
       const out = { atkPct: 0, defPct: 0, maxHp: 0, mpRegen: 0, skillMult: 0, goldMult: 0, startShield: 0 };
       const ids = Array.isArray(state.activeHeroIds) ? state.activeHeroIds : [];
-      const inCombat = !!state.combat;
+      const checkDowned = !!(state.combat || state.dungeon);
       ids.forEach(id => {
-        if (inCombat && Array.isArray(state.mercs)) {
-          const mercObj = state.mercs.find(m => m.id === id);
+        if (checkDowned && Array.isArray(state.mercs)) {
+          const mercObj = state.mercs.find(m => (m.heroId || m.id) === id);
           if (mercObj && mercObj.hp <= 0) return; // Downed hero cannot provide passive aura!
         }
         const h = HISTORICAL_HEROES[id];
+        const hs = getHeroStats(id);
+        const starMult = hs ? (1 + ((hs.stars || 1) - 1) * 0.06) : 1;
         const eff = h && h.passive && h.passive.effect;
         if (!eff) return;
-        out.atkPct += (eff.atkPct || 0) * 0.72;
-        out.defPct += (eff.defPct || 0) * 0.72;
-        out.maxHp += Math.round((eff.maxHp || 0) * 0.75);
+        out.atkPct += Number(((eff.atkPct || 0) * starMult).toFixed(4));
+        out.defPct += Number(((eff.defPct || 0) * starMult).toFixed(4));
+        out.maxHp += Math.round((eff.maxHp || 0) * starMult);
         out.mpRegen += eff.mpRegen || 0;
-        out.skillMult += (eff.skillMult || 0) * 0.75;
-        out.goldMult += eff.goldMult || 0;
-        out.startShield += Math.round((eff.startShield || 0) * 0.65);
+        out.skillMult += Number(((eff.skillMult || 0) * starMult).toFixed(4));
+        out.goldMult += Number(((eff.goldMult || 0) * starMult).toFixed(4));
+        out.startShield += Math.round((eff.startShield || 0) * starMult);
       });
       return out;
     }
@@ -3904,7 +4140,7 @@
       ids.forEach(id => {
         const h = HISTORICAL_HEROES[id];
         if (!h) return;
-        if (!state.heroProgress[id]) state.heroProgress[id] = { level: 1, xp: 0 };
+        if (!state.heroProgress[id]) state.heroProgress[id] = { level: 1, xp: 0, stars: 1 };
         const prog = state.heroProgress[id];
         if (prog.level >= 40) { prog.xp = 0; return; }
         prog.xp += amount;
@@ -3920,7 +4156,7 @@
           addLog(`🌟 【英靈升級】上陣英靈【${h.name}】升至 Lv.${prog.level}（固有屬性自動成長）！`);
         }
       });
-      if (anyLeveled) syncActiveHeroesToMercs();
+      if (anyLeveled) syncActiveHeroesToMercs(!!(state.dungeon || state.combat));
     }
 
     function getDerivedStats(cid = state.classId, extraStats = null) {
@@ -3947,10 +4183,13 @@
       const agi = cls.baseAgi + st.agi * 3;
       const skillMult = Number((1 + Math.max(0, st.int - 4) * 0.045 + fx.skillPower + hpv.skillMult).toFixed(3));
       const dodgePct = Number(Math.min(32, Math.max(0, st.agi - 4) * 1.4).toFixed(1));
-      const critPct = Number(Math.min(75, (cid === "rogue" ? 15 : 5 + st.luk * 1.5) + fx.crit + (eq.crit || 0)).toFixed(1));
+      const bonusGearCrit = fx.crit + (eq.crit || 0);
+      const critPct = cid === "rogue" ? 15 : Number(Math.min(75, 5 + st.luk * 1.5 + bonusGearCrit).toFixed(1));
+      const rogueVarChargeBonus = cid === "rogue" ? Number((bonusGearCrit * 0.03).toFixed(2)) : 0;
+      const rogueCritDmgMult = cid === "rogue" ? Number((1 + bonusGearCrit * 0.015).toFixed(3)) : 1;
       const goldMult = Number((1 + st.luk * 0.03 + fx.goldBonus + hpv.goldMult).toFixed(2));
       const craftBonusPct = Number((st.luk * 1.5).toFixed(1));
-      return { maxHp, maxMp, mpRegen, atk, def, agi, skillMult, dodgePct, critPct, goldMult, craftBonusPct, startShield: hpv.startShield };
+      return { maxHp, maxMp, mpRegen, atk, def, agi, skillMult, dodgePct, critPct, bonusGearCrit, rogueVarChargeBonus, rogueCritDmgMult, goldMult, craftBonusPct, startShield: hpv.startShield };
     }
 
     function getKnightInertia() {
@@ -4001,7 +4240,7 @@
       SoundEngine.playSFX("equip_gear");
       addLog(`🛡️ 已穿戴【${eq.rarity}・${eq.name}】！`, true);
       if (state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.equip) {
-        completeTutorialStep("equip", 140, "🎓 完成【裝備穿戴教學】！獎勵 +140 XP！");
+        completeTutorialStep("equip", 105, "🎓 完成【裝備穿戴教學】！獎勵 +105 XP！");
       }
       saveGame();
       renderAll();
@@ -4029,6 +4268,10 @@
         showToast("🔒 進入地下城／戰鬥中無法分解裝備！");
         return;
       }
+      if (equipId === "wpn_novice_blade") {
+        showToast("🔒 新手初始紀念木劍不可分解！");
+        return;
+      }
       const eq = EQUIPMENT_DB[equipId];
       if (!eq || !(state.ownedEquip || []).includes(equipId)) return;
       if (state.equippedWeapon === equipId || state.equippedArmor === equipId || state.equippedAccessory === equipId) {
@@ -4040,6 +4283,79 @@
       state.gold += goldVal;
       SoundEngine.playSFX("ui_click");
       addLog(`🔨 已分解【${eq.name}】，回收 +${goldVal}G！`, true);
+      saveGame();
+      renderAll();
+    }
+
+    function getRecastTargetEquip(eq, cid = state.classId) {
+      if (!eq || !cid || cid === "novice") return null;
+      if (!eq.allowedClasses || eq.allowedClasses.includes(cid)) return null;
+      return Object.values(EQUIPMENT_DB).find(cand =>
+        cand.slot === eq.slot &&
+        cand.rarity === eq.rarity &&
+        Array.isArray(cand.allowedClasses) &&
+        cand.allowedClasses.includes(cid)
+      ) || null;
+    }
+
+    function recastOffClassEquip(equipId) {
+      if (state.dungeon || state.combat) {
+        showToast("🔒 地下城／戰鬥中無法重鑄裝備！");
+        return;
+      }
+      if (state.classId === "novice") {
+        showToast("⚠️ 請先完成 Lv.10 授職轉職，方可將異職裝備重鑄為本職專屬裝備！");
+        return;
+      }
+      const eq = EQUIPMENT_DB[equipId];
+      if (!eq || !(state.ownedEquip || []).includes(equipId)) return;
+      const target = getRecastTargetEquip(eq, state.classId);
+      if (!target) {
+        showToast("⚠️ 此裝備無對應的本職同階重鑄目標！");
+        return;
+      }
+      if ((state.ownedEquip || []).includes(target.id)) {
+        showToast(`⚠️ 你已擁有本職同階【${target.name}】！建議前往自由交易所高價拍賣此異職裝備。`);
+        return;
+      }
+      const fee = Math.max(35, Math.round((eq.price || 200) * 0.20));
+      if (state.gold < fee) {
+        showToast(`⚠️ 重鑄工資不足！需要 ${fee}G（現有 ${state.gold}G）。`);
+        return;
+      }
+      state.gold -= fee;
+      state.ownedEquip = state.ownedEquip.filter(id => id !== equipId);
+      state.ownedEquip.push(target.id);
+      SoundEngine.playSFX("equip_gear");
+      addLog(`🔄 【鐵匠重鑄】消耗 ${fee}G 將異職【${eq.name}】重鑄為本職專屬【${target.rarity}・${target.name}】！`, true);
+      saveGame();
+      renderAll();
+    }
+
+    function getEquipMarketNetPrice(eq) {
+      if (!eq) return 0;
+      const fx = getCodexEffects();
+      const gross = Math.round((eq.price || 120) * 0.65 * (1 + fx.marketBonus));
+      return Math.max(25, gross - Math.round(gross * 0.05));
+    }
+
+    function sellEquipOnMarket(equipId) {
+      if (state.dungeon || state.combat) return;
+      if (equipId === "wpn_novice_blade") {
+        showToast("🔒 新手紀念木劍不可拍賣！");
+        return;
+      }
+      const eq = EQUIPMENT_DB[equipId];
+      if (!eq || !(state.ownedEquip || []).includes(equipId)) return;
+      if (state.equippedWeapon === equipId || state.equippedArmor === equipId || state.equippedAccessory === equipId) {
+        showToast("⚠️ 請先卸下裝備再掛牌拍賣！");
+        return;
+      }
+      const net = getEquipMarketNetPrice(eq);
+      state.ownedEquip = state.ownedEquip.filter(id => id !== equipId);
+      state.gold += net;
+      SoundEngine.playSFX("level_up");
+      addLog(`⚖️ 【交易所成交】成功拍賣【${eq.rarity}・${eq.name}】，稅後實收 +${net}G！`, true);
       saveGame();
       renderAll();
     }
@@ -4145,11 +4461,12 @@
       const cp = getCP();
       const used = getPendingTotal();
       if (delta > 0) {
-        if (used >= cp.statPoints) return;
-        pendingStats[statKey] += 1;
+        const avail = cp.statPoints - used;
+        if (avail <= 0) return;
+        pendingStats[statKey] += Math.min(delta, avail);
       } else if (delta < 0) {
         if (pendingStats[statKey] <= 0) return;
-        pendingStats[statKey] -= 1;
+        pendingStats[statKey] = Math.max(0, pendingStats[statKey] + delta);
       }
       SoundEngine.playSFX("ui_click");
       renderAll();
@@ -4178,7 +4495,7 @@
       if (state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.stats) {
         const spent = Object.values(cp.stats).reduce((a, b) => a + b, 0) - 15;
         if (spent >= 2) {
-          completeTutorialStep("stats", 150, "🎓 完成【屬性配點教學】！獎勵 +150 XP！");
+          completeTutorialStep("stats", 105, "🎓 完成【屬性配點教學】！獎勵 +105 XP！");
         }
       }
       saveGame();
@@ -4255,16 +4572,19 @@
       const root = document.getElementById("modal-root");
       root.classList.remove("hidden");
       const mpVal = bk.mpBase || 16;
-      const cdVal = bk.cdMax || 0;
-      const nodeList = ["t1", "t2a", "t2b"].filter(k => bk.nodes && bk.nodes[k]).map(k => {
+      const cdVal = typeof bk.cdMax === "number" ? bk.cdMax : 3;
+      const allKeys = ["t1", "t2a", "t3a", "t4a", "t5a", "t2b", "t3b", "t4b", "t5b"];
+      const nodeList = allKeys.filter(k => bk.nodes && bk.nodes[k]).map(k => {
         const n = bk.nodes[k];
-        const tag = k === "t1" ? "起始技" : (k.endsWith("a") ? "進階分岐" : "奧秘分岐");
-        const nodeMp = k === "t1" ? mpVal : mpVal + 4;
+        const tNum = k.startsWith("t5") ? 5 : (k.startsWith("t4") ? 4 : (k.startsWith("t3") ? 3 : (k.startsWith("t2") ? 2 : 1)));
+        const tag = k === "t1" ? "起始技" : (k.endsWith("a") ? "支線 A" : "支線 B");
+        const nodeMp = mpVal + (tNum - 1) * 4;
+        const tSty = getSkillTierStyle(k);
         return `
-          <div class="bg-[#121722] border border-[#2a3448] rounded-lg p-2.5 space-y-1">
+          <div class="${tSty.bg} border ${tSty.border} rounded-lg p-2.5 space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs text-[#f0cf85]">${tag}：${n.name}</span>
-              <span class="text-[10px] font-mono text-[#7cc2ff]">${nodeMp} MP ｜ CD ${cdVal}</span>
+              <span class="font-bold text-xs ${tSty.text} flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full ${tSty.dot}"></span>【${tag}】${n.name}</span>
+              <span class="text-[10px] font-mono text-[#7cc2ff]">${nodeMp} MP${cdVal > 0 ? ` ｜ CD ${cdVal}` : ' ｜ 無冷卻'}</span>
             </div>
             <p class="text-[11px] text-[#cfd7e6] leading-snug">${n.desc}</p>
             <div class="text-[10px] text-[#a7b3c7]">解鎖需求：${formatSkillNodeReq(n)}</div>
@@ -4317,14 +4637,17 @@
           if ((sk.cdMax || 0) === 0) zeroCdCountAfter++;
         }
       }
-      const renderBookMini = (bk, accentClass, isNew, slotIndex) => ["t1", "t2a", "t2b"].filter(k => bk.nodes && bk.nodes[k]).map(k => {
+      const allCompareKeys = ["t1", "t2a", "t3a", "t4a", "t5a", "t2b", "t3b", "t4b", "t5b"];
+      const renderBookMini = (bk, _accentClass, isNew, slotIndex) => allCompareKeys.filter(k => bk.nodes && bk.nodes[k]).map(k => {
         const n = bk.nodes[k];
-        const mp = isNew ? ((bk.mpBase || 16) + (k === "t1" ? 0 : 4)) : getSkillCostAndCD(slotIndex, k, state.classId).mpCost;
-        const cd = isNew ? (bk.cdMax || 0) : getSkillCostAndCD(slotIndex, k, state.classId).cdMax;
+        const tNum = k.startsWith("t5") ? 5 : (k.startsWith("t4") ? 4 : (k.startsWith("t3") ? 3 : (k.startsWith("t2") ? 2 : 1)));
+        const mp = isNew ? ((bk.mpBase || 16) + (tNum - 1) * 4) : getSkillCostAndCD(slotIndex, k, state.classId).mpCost;
+        const cd = isNew ? (typeof bk.cdMax === "number" ? bk.cdMax : 3) : getSkillCostAndCD(slotIndex, k, state.classId).cdMax;
+        const tSty = getSkillTierStyle(k);
         return `<div class="border-t border-[#252e3f] pt-1 mt-1">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="font-bold ${accentClass}">${k.toUpperCase()} ${n.name}</span>
-            <span class="font-mono text-[#7cc2ff]">${mp}MP/CD${cd}</span>
+          <div class="flex items-center justify-between text-[10px] gap-1">
+            <span class="font-bold ${tSty.text} flex items-center gap-1 truncate"><span class="inline-block w-1.5 h-1.5 rounded-full ${tSty.dot} shrink-0"></span>${n.name}</span>
+            <span class="font-mono text-[#7cc2ff] shrink-0">${mp}MP${cd > 0 ? `/CD${cd}` : ''}</span>
           </div>
           <div class="text-[10px] text-[#cfd7e6] leading-snug">${n.desc}</div>
         </div>`;
@@ -4453,6 +4776,13 @@
       if (!node) return { ok: false, reason: "無此節點" };
       const unlocked = getBookUnlockedNodes(cid, bookIdx);
       if (unlocked.includes(nodeKey)) return { ok: false, reason: "已習得" };
+      const isBranchA = nodeKey !== "t1" && nodeKey.endsWith("a");
+      const isBranchB = nodeKey !== "t1" && nodeKey.endsWith("b");
+      if ((node.exclusive && unlocked.includes(node.exclusive)) ||
+          (isBranchA && unlocked.some(k => k !== "t1" && k.endsWith("b"))) ||
+          (isBranchB && unlocked.some(k => k !== "t1" && k.endsWith("a")))) {
+        return { ok: false, exclusiveLocked: true, reason: "已選擇另一分岐路線（重置配點可重選）" };
+      }
       if (node.parent && !unlocked.includes(node.parent)) return { ok: false, reason: `需先習得【${book.nodes[node.parent].name}】` };
       if (cp.level < node.reqLv) return { ok: false, reason: `等級需達 Lv.${node.reqLv}` };
       for (const [sk, sv] of Object.entries(node.reqStats || {})) {
@@ -4691,7 +5021,7 @@
       closeModal();
       if (correct) {
         SoundEngine.playSFX("level_up");
-        completeTutorialStep("trivia", 170, "🎓 答對中世紀知識！板甲重量均勻分佈於全身，獎勵 +170 XP 與 30G！");
+        completeTutorialStep("trivia", 115, "🎓 答對中世紀知識！板甲重量均勻分佈於全身，獎勵 +115 XP 與 30G！");
         state.gold += 30;
       } else {
         SoundEngine.playSFX("enemy_attack");
@@ -4760,22 +5090,37 @@
 
     function advanceToClass(chosenCid) {
       if (!CLASSES[chosenCid] || chosenCid === "novice") return;
+      const novCp = state.classProgress && state.classProgress.novice;
+      const carryPts = novCp ? Math.min(6, Math.max(0, (novCp.statPoints || 0) - 2)) : 0;
+      if (carryPts > 0 && state.classProgress[chosenCid]) {
+        state.classProgress[chosenCid].statPoints += carryPts;
+      }
       state.noviceDone = true;
       state.gold += 120;
       selectClass(chosenCid, true);
       SoundEngine.playSFX("level_up");
       closeModal();
-      addLog(`👑 【授職成功】你正式轉職為 Lv.10【${CLASSES[chosenCid].icon} ${CLASSES[chosenCid].archetype}】！領主贈予啟程盤纏 +120G，六大地下城（至 Lv.40）與稀有怪狩獵全面解鎖！`, true);
+      addLog(`👑 【授職成功】你正式轉職為【${CLASSES[chosenCid].icon} ${CLASSES[chosenCid].archetype}】！領主贈予啟程盤纏 +120G${carryPts > 0 ? `（保留見習屬性點 +${carryPts}）` : ''}，北境各大地下城與稀有怪狩獵全面解鎖！`, true);
       saveGame();
       renderAll();
     }
 
-    function syncActiveHeroesToMercs() {
+    function syncActiveHeroesToMercs(preserveHp = false) {
       if (!Array.isArray(state.activeHeroIds)) state.activeHeroIds = [];
       state.activeHeroIds = state.activeHeroIds.filter(id => HISTORICAL_HEROES[id] && (state.ownedHeroIds || []).includes(id)).slice(0, 2);
+      const prevMap = {};
+      if ((preserveHp || state.dungeon || state.combat) && Array.isArray(state.mercs)) {
+        state.mercs.forEach(m => { if (m && (m.heroId || m.id)) prevMap[m.heroId || m.id] = m; });
+      }
       state.mercs = state.activeHeroIds.map(id => {
         const h = HISTORICAL_HEROES[id];
         const hs = getHeroStats(id);
+        const prev = prevMap[h.id];
+        let nextHp = hs.maxHp;
+        if (prev) {
+          if (prev.hp <= 0) nextHp = 0; // Stay downed until revived by potion/spring/campfire!
+          else nextHp = Math.min(hs.maxHp, prev.hp + Math.max(0, hs.maxHp - (prev.maxHp || hs.maxHp)));
+        }
         return {
           heroId: h.id,
           rarity: h.rarity,
@@ -4783,7 +5128,8 @@
           role: h.role,
           name: h.name,
           level: hs.level,
-          hp: hs.maxHp,
+          stars: hs.stars || 1,
+          hp: nextHp,
           maxHp: hs.maxHp,
           atk: hs.atk,
           def: hs.def,
@@ -4818,6 +5164,7 @@
         state.gold -= goldCost;
       }
       if (!Array.isArray(state.ownedHeroIds)) state.ownedHeroIds = [];
+      if (!state.heroProgress || typeof state.heroProgress !== "object") state.heroProgress = {};
       const rPool = Object.values(HISTORICAL_HEROES).filter(h => h.rarity === "R");
       const srPool = Object.values(HISTORICAL_HEROES).filter(h => h.rarity === "SR");
       const ssrPool = Object.values(HISTORICAL_HEROES).filter(h => h.rarity === "SSR");
@@ -4825,35 +5172,57 @@
       let bestRarity = "R";
       for (let i = 0; i < count; i++) {
         state.gachaPity = (state.gachaPity || 0) + 1;
+        state.gachaSsrPity = (state.gachaSsrPity || 0) + 1;
+        const hitHardSsr = state.gachaSsrPity >= 80;
         let rarity = "R";
         const roll = Math.random();
-        if (roll < 0.004) rarity = "SSR";
+        if (roll < 0.004 || hitHardSsr) rarity = "SSR";
         else if (roll < 0.070 || state.gachaPity >= 10) rarity = "SR";
-        if (rarity === "SR" || rarity === "SSR") state.gachaPity = 0;
+        if (rarity === "SSR") {
+          state.gachaSsrPity = 0;
+          state.gachaPity = 0;
+        } else if (rarity === "SR") {
+          state.gachaPity = 0;
+        }
         if (rarity === "SSR") bestRarity = "SSR";
         else if (rarity === "SR" && bestRarity === "R") bestRarity = "SR";
-        const pool = rarity === "SSR" ? ssrPool : (rarity === "SR" ? srPool : rPool);
+        let pool = rarity === "SSR" ? ssrPool : (rarity === "SR" ? srPool : rPool);
+        if (rarity === "SSR") {
+          const unownedSsr = ssrPool.filter(h => !state.ownedHeroIds.includes(h.id));
+          if (unownedSsr.length > 0 && (hitHardSsr || Math.random() < 0.65)) pool = unownedSsr;
+        }
         const picked = pool[Math.floor(Math.random() * pool.length)];
         const isNew = !state.ownedHeroIds.includes(picked.id);
         let dupGold = 0;
+        let starUpTo = 0;
+        if (!state.heroProgress[picked.id]) state.heroProgress[picked.id] = { level: 1, xp: 0, stars: 1 };
         if (isNew) {
+          state.heroProgress[picked.id].stars = 1;
           state.ownedHeroIds.push(picked.id);
           if ((state.activeHeroIds || []).length < 2) {
             state.activeHeroIds.push(picked.id);
           }
         } else {
-          dupGold = rarity === "SSR" ? 450 : (rarity === "SR" ? 160 : 60);
-          state.gold += dupGold;
+          const curStars = state.heroProgress[picked.id].stars || 1;
+          if (curStars < 5) {
+            state.heroProgress[picked.id].stars = curStars + 1;
+            starUpTo = curStars + 1;
+            dupGold = rarity === "SSR" ? 220 : (rarity === "SR" ? 80 : 25);
+            state.gold += dupGold;
+          } else {
+            dupGold = rarity === "SSR" ? 520 : (rarity === "SR" ? 180 : 65);
+            state.gold += dupGold;
+          }
         }
-        results.push({ hero: picked, isNew, dupGold });
+        results.push({ hero: picked, isNew, dupGold, starUpTo, hitHardSsr });
       }
       syncActiveHeroesToMercs();
       if (results.length > 0) state.selectedHeroId = results[0].hero.id;
       if (state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.hero && (state.ownedHeroIds || []).length > 0) {
-        completeTutorialStep("hero", 150, "🎓 完成【歷史英靈召喚教學】！獎勵 +150 XP！");
+        completeTutorialStep("hero", 105, "🎓 完成【歷史英靈召喚教學】！獎勵 +105 XP！");
       }
       SoundEngine.playSFX(bestRarity === "SSR" ? "level_up" : "rare_encounter");
-      addLog(`🎴 英靈酒館 ${count} 連抽：獲得 ${results.map(r => `[${r.hero.rarity}]${r.hero.name}`).join("、")}！`);
+      addLog(`🎴 英靈酒館 ${count} 連抽：獲得 ${results.map(r => `[${r.hero.rarity}]${r.hero.name}${r.starUpTo ? `(★${r.starUpTo})` : ''}`).join("、")}！`);
       saveGame();
       renderAll();
       openGachaResultModal(results);
@@ -4865,11 +5234,15 @@
       root.innerHTML = `
         <div class="gilded-frame rounded-xl w-full max-w-[440px] max-h-[85dvh] overflow-y-auto p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-[rgba(207,166,84,0.35)] pb-2">
-            <h2 class="text-base font-bold text-[#f0cf85]">🎴 歷史英靈召喚結果</h2>
+            <div>
+              <h2 class="text-base font-bold text-[#f0cf85]">🎴 歷史英靈召喚結果</h2>
+              <p class="text-[10px] text-[#9fa7b5]">SR保底 ${state.gachaPity||0}/10 ｜ SSR硬保底 ${state.gachaSsrPity||0}/80</p>
+            </div>
             <button onclick="closeModal()" class="text-[#9fa7b5] hover:text-white px-2">✕</button>
           </div>
           <div class="space-y-2">
-            ${results.map(({ hero, isNew, dupGold }) => {
+            ${results.map(({ hero, isNew, dupGold, starUpTo, hitHardSsr }) => {
+              const hs = getHeroStats(hero.id);
               const borderCls = hero.rarity === "SSR"
                 ? "border-[#fde047] bg-[#2a210c] shadow-[0_0_16px_rgba(250,204,21,0.35)]"
                 : hero.rarity === "SR"
@@ -4887,12 +5260,13 @@
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="text-[10px] px-1.5 py-0.5 rounded font-black ${tagCls}">${hero.rarity}</span>
                       <span class="text-xs font-bold text-white truncate">${hero.name}</span>
+                      <span class="text-[10px] text-[#fde047] font-mono">★${hs ? hs.stars : 1}</span>
                       <span class="text-[10px] text-[#9fa7b5]">${hero.era}・${hero.role}</span>
                     </div>
-                    <div class="text-[10px] font-mono text-[#cfd7e6]">固定基礎：HP ${hero.maxHp} ｜ ATK ${hero.atk} ｜ DEF ${hero.def}</div>
+                    <div class="text-[10px] font-mono text-[#cfd7e6]">當前戰力：HP ${hs.maxHp} ｜ ATK ${hs.atk} ｜ DEF ${hs.def}</div>
                     <div class="text-[10px] text-[#f0cf85]">主動①《${hero.activeSkills[0].name}》· 主動②《${hero.activeSkills[1].name}》</div>
                     <div class="text-[10px] text-[#93c5fd]">被動《${hero.passive.name}》：${hero.passive.desc}</div>
-                    <div class="text-[10px] font-bold ${isNew ? 'text-[#86efac]' : 'text-[#e6c473]'}">${isNew ? '✨ 新英靈加入名冊！（隨上陣一同獲得經驗升級）' : `🪙 重複英靈轉化為 +${dupGold}G`}</div>
+                    <div class="text-[10px] font-bold ${isNew ? 'text-[#86efac]' : starUpTo ? 'text-[#fde047]' : 'text-[#e6c473]'}">${isNew ? `✨ 新英靈加入名冊！${hitHardSsr ? '（觸發 80 抽 SSR 保底降臨！）' : '（隨上陣同步獲得經驗升級）'}` : starUpTo ? `⬆️ 重複召喚突破至 ★${starUpTo}（全屬性與光環 +${(starUpTo-1)*6}%）＋賞金 ${dupGold}G！` : `🪙 已達 ★5 滿星上限，轉化為 +${dupGold}G`}</div>
                   </div>
                 </div>
               `;
@@ -5007,6 +5381,26 @@
         return;
       }
       state.classId = newClassId;
+      if (state.equippedWeapon && (!EQUIPMENT_DB[state.equippedWeapon] || !canEquipGear(EQUIPMENT_DB[state.equippedWeapon], newClassId).ok)) {
+        state.equippedWeapon = null;
+      }
+      if (state.equippedArmor && (!EQUIPMENT_DB[state.equippedArmor] || !canEquipGear(EQUIPMENT_DB[state.equippedArmor], newClassId).ok)) {
+        state.equippedArmor = null;
+      }
+      if (state.equippedAccessory && (!EQUIPMENT_DB[state.equippedAccessory] || !canEquipGear(EQUIPMENT_DB[state.equippedAccessory], newClassId).ok)) {
+        state.equippedAccessory = null;
+      }
+      // Auto-equip highest valid owned weapon/armor if slot is empty
+      if (Array.isArray(state.ownedEquip)) {
+        if (!state.equippedWeapon) {
+          const validWpns = state.ownedEquip.map(id => EQUIPMENT_DB[id]).filter(g => g && g.slot === "weapon" && canEquipGear(g, newClassId).ok).sort((a, b) => (b.price || 0) - (a.price || 0));
+          if (validWpns[0]) state.equippedWeapon = validWpns[0].id;
+        }
+        if (!state.equippedArmor) {
+          const validArms = state.ownedEquip.map(id => EQUIPMENT_DB[id]).filter(g => g && g.slot === "armor" && canEquipGear(g, newClassId).ok).sort((a, b) => (b.price || 0) - (a.price || 0));
+          if (validArms[0]) state.equippedArmor = validArms[0].id;
+        }
+      }
       const dNew = getDerivedStats(newClassId);
       state.hp = dNew.maxHp;
       state.mp = dNew.maxMp;
@@ -5233,11 +5627,17 @@
       state.mercs.forEach(m => m.hp = m.maxHp);
       const maxStep = dg.maxStep || 9;
       const plan = generateDungeonPlan(dg);
+      const eventQueue = [...dg.eventIds];
+      for (let i = eventQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [eventQueue[i], eventQueue[j]] = [eventQueue[j], eventQueue[i]];
+      }
       state.dungeon = {
         id: dungeonId,
         step: jumpToBoss ? maxStep : 1,
         maxStep,
         plan,
+        eventQueue,
         revealed: jumpToBoss ? [maxStep] : [1],
         eventCursor: 0,
         combatCursor: 0,
@@ -5253,11 +5653,11 @@
       state.dungeonTab = "main";
       if (jumpToBoss) {
         const bossKey = dg.enemies[dg.enemies.length - 1];
-        addLog(`⚡ 直闖【${dg.name}・第 ${maxStep} 步】首領【${ENEMIES[bossKey].name}】決戰！`);
+        addLog(`⚡ 直闖【${dg.name}】深處首領【${ENEMIES[bossKey].name}】決戰！`);
         startCombat(bossKey, false, false, dg.bg);
       } else {
         state.subView = "dungeon";
-        addLog(`🗺️ 踏入【${dg.name}】（共 ${maxStep} 步，消耗 5 體力）。前方路線未知，謹慎推進！`);
+        addLog(`🗺️ 踏入【${dg.name}】（消耗 5 體力）。濃霧籠罩未知前路，謹慎推進！`);
         triggerStepEncounter();
         renderAll();
       }
@@ -5284,7 +5684,7 @@
 
       if (state.dungeon.step >= maxStep) {
         const bossKey = dg.enemies[dg.enemies.length - 1];
-        addLog(`🔥 抵達第 ${maxStep} 步【${dg.zones[2]}】！首領【${ENEMIES[bossKey].name}】現身！`);
+        addLog(`🔥 抵達【${dg.zones[2]}】最深處！首領【${ENEMIES[bossKey].name}】現身！`);
         startCombat(bossKey, false, false, dg.bg);
         return;
       }
@@ -5310,16 +5710,17 @@
         return;
       }
       if (stepType === "event") {
-        const evId = dg.eventIds[(d.eventCursor || 0) % dg.eventIds.length];
+        const pool = (Array.isArray(d.eventQueue) && d.eventQueue.length) ? d.eventQueue : dg.eventIds;
+        const evId = pool[(d.eventCursor || 0) % pool.length];
         d.eventCursor = (d.eventCursor || 0) + 1;
         d.currentEvent = DUNGEON_EVENTS[evId];
-        addLog(`❓ 第 ${s} 步：迷霧中觸發了未知事件！`);
+        addLog(`❓ 第 ${s} 程：迷霧中觸發了未知事件！`);
         triggerStageTransition(`📜 第 ${s} 程・未知遭遇`, d.currentEvent ? d.currentEvent.title : dg.name, "event");
         return;
       }
       if (stepType === "chest") {
         d.lockedChest = true;
-        addLog(`🔒 第 ${s} 步：陰影處發現一只【上鎖的鐵鑄密箱】！`);
+        addLog(`🔒 第 ${s} 程：陰影處發現一只【上鎖的鐵鑄密箱】！`);
         triggerStageTransition(`🔒 探索第 ${s} 程・上鎖密箱`, "陰影處閃爍著金屬微光…", "chest");
         return;
       }
@@ -5327,7 +5728,7 @@
       const rareChance = Math.min(0.45, 0.22 + getCP().stats.luk * 0.008);
       if (dg.rareEnemy && Math.random() < rareChance) {
         SoundEngine.playSFX("rare_encounter");
-        addLog(`✨ 【稀有怪警報】第 ${s} 步遭遇極罕見變異種【${ENEMIES[dg.rareEnemy].name}】！擊敗必掉異端漏洞技能書！`, true);
+        addLog(`✨ 【稀有怪警報】探索途中遭遇極罕見變異種【${ENEMIES[dg.rareEnemy].name}】！擊敗必掉異端漏洞技能書！`, true);
         startCombat(dg.rareEnemy, false, false, dg.bg);
         return;
       }
@@ -5342,11 +5743,16 @@
       if (!ev) return;
       const ch = ev.choices[idx];
       const dStats = getDerivedStats();
-      if (ch.costGold && state.gold < ch.costGold) {
-        showToast(`🪙 金幣不足（需要 ${ch.costGold}G，目前 ${state.gold}G）！`);
+      const totalAvailGold = state.gold + (state.dungeon.lootGold || 0);
+      if (ch.costGold && totalAvailGold < ch.costGold) {
+        showToast(`🪙 金幣不足（需要 ${ch.costGold}G，隨身＋戰利品共 ${totalAvailGold}G）！`);
         return;
       }
-      if (ch.costGold) state.gold -= ch.costGold;
+      if (ch.costGold) {
+        const fromLoot = Math.min(state.dungeon.lootGold || 0, ch.costGold);
+        state.dungeon.lootGold = (state.dungeon.lootGold || 0) - fromLoot;
+        state.gold -= (ch.costGold - fromLoot);
+      }
       if (ch.costHpPct) {
         const hpCost = Math.max(15, Math.round(dStats.maxHp * ch.costHpPct));
         state.hp = Math.max(1, state.hp - hpCost);
@@ -5551,6 +5957,15 @@
             </svg>`;
         } else if (type === "holy") {
           wrap.innerHTML = `<div class="w-28 h-full bg-gradient-to-b from-[#fef08a]/85 via-[#f59e0b]/45 to-transparent fx-holy" style="box-shadow: 0 0 40px rgba(254,240,138,0.7);"></div>`;
+        } else if (type === "shield") {
+          wrap.innerHTML = `<div class="w-32 h-32 rounded-xl border-4 border-[#93c5fd] bg-[#3b82f6]/25 fx-shock" style="box-shadow: 0 0 34px rgba(96,165,250,0.85);"></div>`;
+        } else if (type === "poison") {
+          wrap.innerHTML = `
+            <svg viewBox="0 0 220 180" class="w-full h-full fx-anim">
+              <circle cx="120" cy="86" r="36" stroke="#4ade80" stroke-width="5" fill="rgba(22,163,74,0.30)"/>
+              <circle cx="95" cy="66" r="14" fill="rgba(168,85,247,0.50)"/>
+              <circle cx="145" cy="102" r="18" fill="rgba(74,222,128,0.45)"/>
+            </svg>`;
         }
       }
       layer.appendChild(wrap);
@@ -5701,7 +6116,7 @@
         victory: false,
         deathAnimPending: false
       };
-      const stepPrefix = state.dungeon ? `第 ${state.dungeon.step} / ${state.dungeon.maxStep} 步・` : "";
+      const stepPrefix = state.dungeon ? `探索第 ${state.dungeon.step} 程・` : "";
       const stageTitle = tpl.isBoss
         ? `👑 ${stepPrefix}首領降臨！`
         : tpl.isRare
@@ -5710,7 +6125,7 @@
             ? `🎯 演武場試煉開始`
             : `⚔️ ${stepPrefix}遭遇敵人！`;
       const stageTone = tpl.isBoss ? "boss" : (tpl.isRare ? "rare" : "combat");
-      triggerStageTransition(stageTitle, `${tpl.name}（HP ${tpl.maxHp}）`, stageTone);
+      triggerStageTransition(stageTitle, `${tpl.name}（HP ${state.combat.enemy.maxHp}）`, stageTone);
       SoundEngine.syncSceneBGM();
       renderAll();
     }
@@ -5723,6 +6138,10 @@
 
     function isSessionStale(sid) {
       return !state.combat || state.combat.sessionId !== sid || state.combat.finished;
+    }
+
+    function getProtagonistPotionHeal(dStats = getDerivedStats()) {
+      return Math.round((110 + dStats.maxHp * 0.28) * Math.min(1.35, Math.max(1, dStats.skillMult * 0.92)));
     }
 
     function openPotionTargetModal(inCombat = false) {
@@ -5754,7 +6173,7 @@
               <div class="min-w-0 flex-1">
                 <div class="text-xs font-bold text-[#f0cf85]">主角・${cls.name}</div>
                 <div class="text-[10px] font-mono text-[#cfd7e6]">HP ${state.hp}/${dStats.maxHp} ｜ MP ${state.mp}/${dStats.maxMp}</div>
-                <div class="text-[10px] text-[#86efac]">回復 +${Math.round(180 * dStats.skillMult)} HP 與 +40 MP</div>
+                <div class="text-[10px] text-[#86efac]">回復 +${getProtagonistPotionHeal(dStats)} HP 與 +40 MP</div>
               </div>
               <span class="text-xs px-2 py-1 rounded gilded-btn-primary shrink-0">施用</span>
             </button>
@@ -5790,7 +6209,7 @@
         SoundEngine.playSFX("heal_holy");
         showToast(wasDown ? `✨ 已用藥水救起【${m.name}】（HP ${m.hp}/${m.maxHp}）！` : `🧪 【${m.name}】回復生命至 ${m.hp}/${m.maxHp}！`);
       } else {
-        const heal = Math.round(180 * dStats.skillMult);
+        const heal = getProtagonistPotionHeal(dStats);
         state.hp = Math.min(dStats.maxHp, state.hp + heal);
         state.mp = Math.min(dStats.maxMp, state.mp + 40);
         SoundEngine.playSFX("heal_holy");
@@ -5828,10 +6247,16 @@
       const cp = getCP();
       const en = cb.enemy;
       const enemyDef = en.debuffs["破甲"] ? Math.round(en.def * 0.5) : en.def;
-      const dmgMit = (raw) => Math.max(10, Math.round(raw * (100 / (100 + enemyDef))));
+      const turnAtkBuff = cb.nextAtkBuff || 1.0;
+      if (actionId !== "basic_guard" && actionId !== "use_potion") cb.nextAtkBuff = 1.0;
+      const dmgMit = (raw, ignoreDefPct = 0) => {
+        const effEDef = Math.max(0, enemyDef * (1 - ignoreDefPct));
+        return Math.max(10, Math.round(raw * turnAtkBuff * (100 / (100 + effEDef))));
+      };
       const rollCrit = (bonusPct = 0) => Math.random() * 100 < (dStats.critPct + bonusPct);
 
       cb.counterStance = false;
+      cb.counterDefMult = 1.0;
       cb.convertAtkToDef = false;
       cb.evadeChance = 0;
 
@@ -5881,7 +6306,7 @@
             ? `🧪 對倒地英靈【${m.name}】灌注【治療藥水】，緊急復甦至 ${m.hp}/${m.maxHp} HP！`
             : `🧪 對英靈【${m.name}】使用【治療藥水】，回復至 ${m.hp}/${m.maxHp} HP！`);
         } else {
-          const heal = Math.round(180 * dStats.skillMult);
+          const heal = getProtagonistPotionHeal(dStats);
           const before = state.hp;
           state.hp = Math.min(dStats.maxHp, state.hp + heal);
           const gained = state.hp - before;
@@ -5933,7 +6358,8 @@
         } else if (id.startsWith("k2_")) {
           en.taunted = true;
           const atkScale = id === "k2_t3a" ? 1.35 : (id === "k2_t2a" ? 1.1 : 0.95);
-          const chip = dmgMit(dStats.atk * atkScale * dStats.skillMult);
+          const isCr = rollCrit();
+          const chip = dmgMit(dStats.atk * atkScale * dStats.skillMult * (isCr ? 1.55 : 1.0));
           en.hp = Math.max(0, en.hp - chip);
           if (id === "k2_t2a" || id === "k2_t3a") en.debuffs["緩速"] = 2;
           if (id === "k2_t3a" || id === "k2_t3b") en.debuffs["破甲"] = 3;
@@ -5952,7 +6378,8 @@
           if (id === "k3_t2a" || id === "k3_t3a") {
             // Conventional active shield bash
             const raw = id === "k3_t3a" ? (dStats.def * 2.1 + dStats.atk * 1.5) * 1.25 : (dStats.def + dStats.atk) * 1.65;
-            const dmg = dmgMit(raw * dStats.skillMult);
+            const isCr = rollCrit();
+            const dmg = dmgMit(raw * dStats.skillMult * (isCr ? 1.55 : 1.0));
             en.hp = Math.max(0, en.hp - dmg);
             if (id === "k3_t3a") en.debuffs["破甲"] = 3;
             showCutIn(`《${sk.name}》`, `重甲衝撞！造成 ${dmg} 點粉碎傷害！`, cls.portrait);
@@ -5965,6 +6392,7 @@
           } else {
             // Heretic counter reflection
             cb.counterStance = true;
+            cb.counterDefMult = id === "k3_t3b" ? 1.65 : (id === "k3_t2b" ? 1.50 : 1.0);
             cb.counterMultBonus = id === "k3_t3b" ? 0.6 : (id === "k3_t1" ? -0.25 * inertia.mult : 0);
             cb.convertAtkToDef = id === "k3_t3b";
             cb.shield += Math.round(dStats.def * 1.35);
@@ -6009,11 +6437,12 @@
             pushBattleLog(`🔥 《${sk.name}》啟動！DEF 歸零 2 回合，ATK +${id==='s2_t3b'?55:35}%（現 ${cb.comboCount} 層）！`);
           } else {
             cb.comboCount += (id === "s2_t3a" ? 3 : (id === "s2_t2a" ? 2 : 1));
+            if (id === "s2_t1") cb.nextAtkBuff = 1.25;
             if (id === "s2_t2a" || id === "s2_t3a") en.debuffs["破甲"] = 3;
             if (id === "s2_t3a") en.debuffs["標記"] = 3;
             animEl("hero-combat-portrait", "hero-aura", 500);
             spawnFloatText(`⚔️ 連擊 ${cb.comboCount}層`, "hero", "shield");
-            pushBattleLog(`⚔️ 《${sk.name}》洞悉破綻，連擊升至 ${cb.comboCount} 層！`);
+            pushBattleLog(`⚔️ 《${sk.name}》蓄勢待發，連擊升至 ${cb.comboCount} 層${id === "s2_t1" ? "（下回合攻擊力 +25%）" : ""}！`);
           }
         } else if (id.startsWith("s3_")) {
           const isBlood = id === "s3_t2b" || id === "s3_t3b";
@@ -6023,7 +6452,7 @@
           }
           const hits = (id === "s3_t3a" || id === "s3_t3b") ? 4 : 3;
           const step = cb.glassTurns > 0 ? 2 : 1;
-          const atkB = (cb.glassTurns > 0 ? cb.glassAtkBonus : 1.0) * (isBlood ? 1.35 : 1.0);
+          const atkB = (cb.glassTurns > 0 ? cb.glassAtkBonus : 1.0) * (isBlood ? 1.45 : 1.0);
           const lowHpMult = id === "s3_t3b" ? (1 + 0.6 * (1 - state.hp / dStats.maxHp)) : 1.0;
           let total = 0;
           for (let i = 0; i < hits; i++) {
@@ -6054,13 +6483,13 @@
           cb.lastCritChance = chance;
           const hits = id === "r1_t3a" ? 2 : 1;
           const cap = (id === "r1_t2b" || id === "r1_t3b") ? 10.5 : 8.5;
-          const gainPerMiss = (id === "r1_t3b" ? 1.45 : (id === "r1_t2b" ? 1.2 : 0.9)) + cp.stats.luk * 0.04;
+          const gainPerMiss = (id === "r1_t3b" ? 1.45 : (id === "r1_t2b" ? 1.2 : 0.9)) + cp.stats.luk * 0.04 + (dStats.rogueVarChargeBonus || 0);
           let total = 0;
           let critted = false;
           for (let h = 0; h < hits; h++) {
             if (Math.random() * 100 < chance) {
               critted = true;
-              total += dmgMit(dStats.atk * 1.15 * cb.varianceBonus * dStats.skillMult);
+              total += dmgMit(dStats.atk * 1.15 * cb.varianceBonus * (dStats.rogueCritDmgMult || 1) * dStats.skillMult);
               cb.varianceBonus = id === "r1_t3b" ? Number(Math.max(1.8, cb.varianceBonus * 0.5).toFixed(1)) : 1.8;
             } else {
               total += dmgMit(dStats.atk * 1.05 * dStats.skillMult);
@@ -6088,7 +6517,7 @@
           const goldBonus = Math.min(140, Math.round(state.gold * goldFactor));
           const dmg = dmgMit((dStats.atk * 0.95 + goldBonus) * dStats.skillMult);
           en.hp = Math.max(0, en.hp - dmg);
-          const vAdd = id === "r2_t3b" ? 1.8 : (id === "r2_t2b" ? 1.4 : 1.0);
+          const vAdd = (id === "r2_t3b" ? 1.8 : (id === "r2_t2b" ? 1.4 : 1.0)) + (dStats.rogueVarChargeBonus || 0);
           cb.varianceBonus = Math.min(10.5, Number((cb.varianceBonus + vAdd).toFixed(1)));
           if (id === "r2_t2a" || id === "r2_t3a") en.debuffs["緩速"] = 2;
           if (id === "r2_t3a") {
@@ -6104,9 +6533,10 @@
           spawnFloatText(`🪙 -${dmg} (+${stolen}G)`, "enemy", "dmg");
           pushBattleLog(`🪙 《${sk.name}》偷得 ${stolen}G 造成 ${dmg} 傷，方差池升至【${cb.varianceBonus.toFixed(1)}×】！`);
         } else if (id.startsWith("r3_")) {
-          cb.evadeChance = (id === "r3_t2a" || id === "r3_t3a") ? 85 : 75;
+          const evMap = { r3_t1: 65, r3_t2a: 85, r3_t3a: 90, r3_t2b: 75, r3_t3b: 80 };
+          cb.evadeChance = evMap[id] || 75;
           const multBonus = id === "r3_t3b" ? 1.45 : (id === "r3_t2b" ? 1.25 : 1.0);
-          const effMult = Number((cb.varianceBonus * multBonus).toFixed(2));
+          const effMult = Number((cb.varianceBonus * multBonus * (dStats.rogueCritDmgMult || 1)).toFixed(2));
           const dmg = dmgMit(dStats.atk * 1.35 * effMult * dStats.skillMult);
           en.hp = Math.max(0, en.hp - dmg);
           if (id === "r3_t2a") cb.shield += 60;
@@ -6129,12 +6559,13 @@
           if (id === "a1_t3b") en.debuffs["標記"] = 4;
           if (id === "a1_t2a") cb.shield += 35;
           const mult = id === "a1_t3a" ? 1.55 : (id === "a1_t2a" ? 1.3 : 1.0);
-          const dmg = dmgMit(dStats.atk * mult * dStats.skillMult);
+          const isCr = rollCrit();
+          const dmg = dmgMit(dStats.atk * mult * dStats.skillMult * (isCr ? 1.55 : 1.0));
           en.hp = Math.max(0, en.hp - dmg);
           animEl("hero-combat-portrait", "hero-lunge");
           animEl("enemy-art", "enemy-hit");
           playSkillFX("arrow");
-          spawnFloatText(`🏹 -${dmg}`, "enemy", "dmg");
+          spawnFloatText(`🏹 -${dmg}${isCr ? ' 暴擊!' : ''}`, "enemy", isCr ? "crit" : "dmg");
           pushBattleLog(`🏹 《${sk.name}》命中造成 ${dmg} 傷害並佈下多重負面狀態！`);
         } else if (id.startsWith("a2_")) {
           const hasBleed = !!en.debuffs["流血"];
@@ -6144,7 +6575,9 @@
           if (id === "a2_t3a") baseP = Math.round(baseP * 1.25);
           en.debuffs["中毒"] = { turns: 4, dmg: hasBleed ? Math.round(baseP * cb.poisonMult) : baseP };
           if (id === "a2_t2a") en.debuffs["緩速"] = 3;
-          const dmg = dmgMit(dStats.atk * (id === "a2_t3a" ? 1.35 : 0.95) * dStats.skillMult);
+          const isCr = rollCrit(id === "a2_t2a" ? 15 : 0);
+          const a2Scale = id === "a2_t3a" ? 1.35 : (id === "a2_t2a" ? 1.15 : 0.95);
+          const dmg = dmgMit(dStats.atk * a2Scale * dStats.skillMult * (isCr ? 1.55 : 1.0), id === "a2_t3a" ? 0.30 : 0);
           en.hp = Math.max(0, en.hp - dmg);
           animEl("hero-combat-portrait", "hero-lunge");
           animEl("enemy-art", "enemy-hit");
@@ -6166,11 +6599,12 @@
           const k = Object.keys(en.debuffs).length;
           const mult = Math.pow(cb.ecoRate, k);
           const baseScale = id === "a3_t3a" ? 1.95 : (id === "a3_t2a" ? 1.75 : 1.45);
-          const crit = (id === "a3_t3a" && Math.random() < 0.5) ? 1.7 : 1.0;
+          const isCr = rollCrit(id === "a3_t3a" ? dStats.critPct : 0);
+          const crit = isCr ? (id === "a3_t3a" ? 1.75 : 1.55) : 1.0;
           const poisonBurst = ((id === "a3_t2b" || id === "a3_t3b") && en.debuffs["中毒"])
             ? Math.round(en.debuffs["中毒"].dmg * (id === "a3_t3b" ? 1.8 : 1.4))
             : 0;
-          const dmg = dmgMit(dStats.atk * baseScale * mult * dStats.skillMult * crit) + poisonBurst;
+          const dmg = dmgMit(dStats.atk * baseScale * mult * dStats.skillMult * crit, id === "a3_t2a" || id === "a3_t3a" ? 0.28 : 0) + poisonBurst;
           en.hp = Math.max(0, en.hp - dmg);
           showCutIn(`《${sk.name}》`, `${k} 種負面狀態獨立乘算 ${mult.toFixed(2)}×！造成 ${dmg} 傷害！`, cls.portrait);
           animEl("hero-combat-portrait", "hero-lunge");
@@ -6446,42 +6880,49 @@
           spawnFloatText(`🎲 -${dmg} 灌鉛!`, "enemy", "crit");
           pushBattleLog(`🟣 【盜賊漏洞】《${sk.name}》強行必暴轟出 ${dmg} 傷害（保留方差 ${cb.varianceBonus.toFixed(1)}×）！`);
         } else if (id.startsWith("rb_kb_")) {
-          const shMult = id === "rb_kb_t3a" ? 3.0 : id === "rb_kb_t3b" ? 2.5 : id === "rb_kb_t2a" ? 2.2 : 1.8;
-          const shGain = Math.round(dStats.def * shMult);
+          const shMap = { rb_kb_t1: 1.8, rb_kb_t2a: 2.2, rb_kb_t2b: 1.8, rb_kb_t3a: 3.0, rb_kb_t3b: 2.5, rb_kb_t4a: 3.8, rb_kb_t4b: 3.2, rb_kb_t5b: 4.5 };
+          const shGain = Math.round(dStats.def * (shMap[id] || 1.8));
           cb.shield += shGain;
           en.taunted = true;
-          if (id === "rb_kb_t1" || id === "rb_kb_t2a" || id === "rb_kb_t3a") {
-            cb.wardPct = id === "rb_kb_t3a" ? 0.45 : id === "rb_kb_t2a" ? 0.35 : 0.25;
+          if (id === "rb_kb_t1" || id === "rb_kb_t2a" || id === "rb_kb_t3a" || id === "rb_kb_t4a") {
+            cb.wardPct = id === "rb_kb_t4a" ? 0.55 : id === "rb_kb_t3a" ? 0.45 : id === "rb_kb_t2a" ? 0.35 : 0.25;
             cb.wardTurns = id === "rb_kb_t1" ? 1 : 2;
           }
-          if (id === "rb_kb_t2a" || id === "rb_kb_t3a") {
-            const hAmt = id === "rb_kb_t3a" ? 220 : 90;
+          if (id === "rb_kb_t2a" || id === "rb_kb_t3a" || id === "rb_kb_t4a" || id === "rb_kb_t5b") {
+            const hAmt = id === "rb_kb_t4a" ? 360 : id === "rb_kb_t5b" ? 300 : id === "rb_kb_t3a" ? 220 : 90;
             state.hp = Math.min(dStats.maxHp, state.hp + hAmt);
             state.mercs.forEach(m => { if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + hAmt); });
             spawnFloatText(`+${hAmt} HP`, "hero", "heal");
           }
-          if (id === "rb_kb_t2b") { cb.counterStance = true; cb.counterMultBonus = 0.6; }
-          if (id === "rb_kb_t3b") {
+          if (id === "rb_kb_t2b") { cb.counterStance = true; cb.counterDefMult = 1.35; cb.counterMultBonus = 0.6; }
+          if (id === "rb_kb_t3b" || id === "rb_kb_t4b" || id === "rb_kb_t5b") {
             en.debuffs["破甲"] = 3;
-            const trueDmg = Math.round(dStats.def * 3.6 * dStats.skillMult);
+            if (id === "rb_kb_t4b" || id === "rb_kb_t5b") en.debuffs["緩速"] = 3;
+            const tMult = id === "rb_kb_t5b" ? 6.5 : id === "rb_kb_t4b" ? 4.8 : 3.6;
+            const trueDmg = Math.round(dStats.def * tMult * dStats.skillMult);
             en.hp = Math.max(0, en.hp - trueDmg);
             animEl("enemy-art", "enemy-hit");
             animEl("visual-stage", "heavy-shake", 460);
+            playSkillFX("heavy_reflect");
             spawnFloatText(`⚡ -${trueDmg} 逆震!`, "enemy", "crit");
             showCutIn(`🛡️ 《${sk.name}》`, `獲 ${shGain} 護盾並轟出 ${trueDmg} 反震真傷！`, cls.portrait);
-            pushBattleLog(`🛡️ 【騎士秘傳】《${sk.name}》獲 ${shGain} 護盾、施加【破甲】並砸出 ${trueDmg} 點反震真傷！`);
+            pushBattleLog(`🛡️ 【騎士秘傳】《${sk.name}》獲 ${shGain} 護盾並砸出 ${trueDmg} 點反震真傷！`);
           } else {
             animEl("hero-combat-portrait", "hero-aura");
             playSkillFX("shield");
             spawnFloatText(`🛡️ +${shGain}`, "hero", "shield");
-            if (isUltimate) showCutIn(`🛡️ 《${sk.name}》`, `築起 ${shGain} 巨盾守護全隊！`, cls.portrait);
+            if (isUltimate || id === "rb_kb_t4a") showCutIn(`🛡️ 《${sk.name}》`, `築起 ${shGain} 巨盾守護全隊！`, cls.portrait);
             pushBattleLog(`🛡️ 【騎士秘傳】《${sk.name}》築起 ${shGain} 護盾並強制嘲諷！`);
           }
         } else if (id.startsWith("rb_sd_")) {
-          if (id === "rb_sd_t3b") {
+          if (id === "rb_sd_t3b" || id === "rb_sd_t4b") {
             en.debuffs["破甲"] = 3;
-            const mult = Math.pow(1.28, Math.min(12, cb.comboCount));
-            const dmg = Math.max(45, Math.round(dStats.atk * 2.4 * mult * dStats.skillMult * (100 / (100 + enemyDef * 0.4))));
+            const rate = id === "rb_sd_t4b" ? 1.30 : 1.28;
+            const atkScale = id === "rb_sd_t4b" ? 3.3 : 2.4;
+            const pen = id === "rb_sd_t4b" ? 0.75 : 0.60;
+            const mult = Math.pow(rate, Math.min(12, cb.comboCount));
+            const isCr = rollCrit();
+            const dmg = dmgMit(dStats.atk * atkScale * mult * dStats.skillMult * (isCr ? 1.55 : 1.0), pen);
             en.hp = Math.max(0, en.hp - dmg);
             showCutIn(`⚔️ 《${sk.name}》`, `連擊 ${cb.comboCount} 層破空終式！-${dmg}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge");
@@ -6489,18 +6930,20 @@
             animEl("visual-stage", "heavy-shake", 460);
             playSkillFX("slash");
             spawnFloatText(`⚔️ -${dmg}!`, "enemy", "crit");
-            pushBattleLog(`⚔️ 【劍士秘傳】《${sk.name}》無視 60% 防禦轟出 ${dmg} 毀滅傷害！`);
+            pushBattleLog(`⚔️ 【劍士秘傳】《${sk.name}》無視 ${Math.round(pen*100)}% 防禦轟出 ${dmg} 毀滅傷害！`);
           } else {
-            const hits = id === "rb_sd_t5a" ? 10 : id === "rb_sd_t4a" ? 7 : id === "rb_sd_t3a" ? 5 : id === "rb_sd_t2a" ? 3 : 2;
-            if (id === "rb_sd_t2b" || id === "rb_sd_t4b") { en.debuffs["破甲"] = 3; cb.comboRate = Math.min(1.42, (cb.comboRate || 1.25) + 0.06); }
+            const hits = id === "rb_sd_t5a" ? 9 : id === "rb_sd_t4a" ? 7 : id === "rb_sd_t3a" ? 5 : id === "rb_sd_t2a" ? 3 : 2;
+            if (id === "rb_sd_t2b" || id === "rb_sd_t5a") { en.debuffs["破甲"] = 3; }
+            if (id === "rb_sd_t2b") cb.comboRate = Math.min(1.42, (cb.comboRate || 1.25) + 0.06);
             let total = 0;
             for (let h = 0; h < hits; h++) {
               cb.comboCount += 1;
               const mult = Math.pow(cb.comboRate || 1.25, Math.min(10, cb.comboCount - 1));
-              total += dmgMit(dStats.atk * (id === "rb_sd_t5a" ? 0.78 : id === "rb_sd_t4a" ? 0.72 : 0.65) * mult * dStats.skillMult);
+              const isCr = rollCrit();
+              total += dmgMit(dStats.atk * (id === "rb_sd_t5a" ? 0.82 : id === "rb_sd_t4a" ? 0.72 : 0.65) * mult * dStats.skillMult * (isCr ? 1.45 : 1.0), id === "rb_sd_t5a" ? 0.50 : 0);
             }
             en.hp = Math.max(0, en.hp - total);
-            if (id === "rb_sd_t2a" || id === "rb_sd_t5a") state.mp = Math.min(dStats.maxMp, state.mp + (id === "rb_sd_t5a" ? 20 : 12));
+            if (id === "rb_sd_t2a" || id === "rb_sd_t4a") state.mp = Math.min(dStats.maxMp, state.mp + (id === "rb_sd_t4a" ? 20 : 12));
             if (isUltimate || hits >= 7) showCutIn(`⚔️ 《${sk.name}》`, `${hits} 連幻影千刃！連擊 ${cb.comboCount} 層 -${total}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge");
             animEl("enemy-art", "enemy-hit");
@@ -6509,18 +6952,20 @@
             pushBattleLog(`⚔️ 【劍士秘傳】《${sk.name}》${hits} 連斬（連擊 ${cb.comboCount} 層）造成 ${total} 傷害！`);
           }
         } else if (id.startsWith("rb_rp_")) {
+          const vChargeAdd = dStats.rogueVarChargeBonus || 0;
+          const vCritMult = dStats.rogueCritDmgMult || 1;
           if (id === "rb_rp_t1") {
             const dmg = dmgMit(dStats.atk * 1.6 * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
             en.debuffs["流血"] = 3;
-            cb.varianceBonus = Math.min(10.5, Number((cb.varianceBonus + 1.0).toFixed(1)));
+            cb.varianceBonus = Math.min(10.5, Number((cb.varianceBonus + 1.0 + vChargeAdd).toFixed(1)));
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); playSkillFX("slash");
             spawnFloatText(`🗡️ -${dmg}`, "enemy", "dmg");
             pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》造成 ${dmg} 傷害並掛【流血】，方差升至 ${cb.varianceBonus.toFixed(1)}×！`);
           } else if (id === "rb_rp_t2a") {
             cb.evadeChance = 75;
             state.gold += 45;
-            cb.varianceBonus = Math.min(10.5, Number((cb.varianceBonus + 1.4).toFixed(1)));
+            cb.varianceBonus = Math.min(10.5, Number((cb.varianceBonus + 1.4 + vChargeAdd).toFixed(1)));
             const dmg = dmgMit(dStats.atk * 1.4 * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
             animEl("hero-combat-portrait", "hero-evade"); animEl("enemy-art", "enemy-hit");
@@ -6536,19 +6981,21 @@
             spawnFloatText(`🪙 -${dmg}`, "enemy", "crit");
             pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》掠奪 65G、施加毒血並轟出 ${dmg} 傷害！`);
           } else if (id === "rb_rp_t3a" || id === "rb_rp_t4a" || id === "rb_rp_t5a") {
-            cb.evadeChance = id === "rb_rp_t5a" ? 95 : id === "rb_rp_t4a" ? 90 : 85;
-            const scale = id === "rb_rp_t5a" ? 2.15 : id === "rb_rp_t4a" ? 1.7 : 1.35;
-            const dmg = dmgMit(dStats.atk * scale * cb.varianceBonus * dStats.skillMult);
+            cb.evadeChance = id === "rb_rp_t5a" ? 95 : id === "rb_rp_t4a" ? 92 : 85;
+            if (id === "rb_rp_t5a") state.gold += 240;
+            const scale = id === "rb_rp_t5a" ? 2.4 : id === "rb_rp_t4a" ? 1.85 : 1.35;
+            const dmg = dmgMit(dStats.atk * scale * cb.varianceBonus * vCritMult * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
-            cb.varianceBonus = id === "rb_rp_t5a" ? 3.0 : 1.8;
+            cb.varianceBonus = id === "rb_rp_t5a" ? Number(Math.max(2.2, cb.varianceBonus * 0.5).toFixed(1)) : 1.8;
             showCutIn(`🗡️ 《${sk.name}》`, `幽冥必暴處決！-${dmg}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 460); playSkillFX("slash");
             spawnFloatText(`💥 -${dmg} 必暴!`, "enemy", "crit");
-            pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》獲 ${cb.evadeChance}% 閃避並 100% 必暴轟出 ${dmg} 傷害！`);
+            pushBattleLog(`🗡️ 【盜賊秘傳】《${sk.name}》獲 ${cb.evadeChance}% 閃避${id==='rb_rp_t5a'?'、掠奪 240G':''}並必暴轟出 ${dmg} 傷害！`);
           } else {
             const steal = id === "rb_rp_t4b" ? 180 : 120;
             state.gold += steal;
-            const dmg = dmgMit((dStats.atk * (id === "rb_rp_t4b" ? 2.8 : 2.2) + Math.min(2400, state.gold * 0.45)) * dStats.skillMult);
+            const gRatio = id === "rb_rp_t4b" ? 0.65 : 0.40;
+            const dmg = dmgMit((dStats.atk * (id === "rb_rp_t4b" ? 3.0 : 2.2) + Math.min(2800, state.gold * gRatio)) * vCritMult * dStats.skillMult);
             en.hp = Math.max(0, en.hp - dmg);
             showCutIn(`🪙 《${sk.name}》`, `黃金處刑必暴！掠奪 ${steal}G 並轟出 -${dmg}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 460); playSkillFX("slash");
@@ -6560,10 +7007,11 @@
             en.debuffs["破甲"] = 3;
             en.debuffs["中毒"] = { turns: 3, dmg: Math.round(55 * dStats.skillMult) };
             if (id === "rb_ap_t2a") { en.debuffs["流血"] = 3; en.debuffs["緩速"] = 3; }
-            const dmg = dmgMit(dStats.atk * (id === "rb_ap_t2a" ? 1.75 : 1.4) * dStats.skillMult) + (id === "rb_ap_t2a" ? 80 : 0);
+            const isCr = rollCrit();
+            const dmg = dmgMit(dStats.atk * (id === "rb_ap_t2a" ? 1.75 : 1.4) * dStats.skillMult * (isCr ? 1.55 : 1.0)) + (id === "rb_ap_t2a" ? 80 : 0);
             en.hp = Math.max(0, en.hp - dmg);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); playSkillFX("poison");
-            spawnFloatText(`🏹 -${dmg}`, "enemy", "dmg");
+            spawnFloatText(`🏹 -${dmg}`, "enemy", isCr ? "crit" : "dmg");
             pushBattleLog(`🏹 【弓手秘傳】《${sk.name}》佈下多重負面狀態並造成 ${dmg} 傷害！`);
           } else if (id === "rb_ap_t2b") {
             const pDmg = en.debuffs["中毒"] ? Math.round(en.debuffs["中毒"].dmg * 1.8) : Math.round(90 * dStats.skillMult);
@@ -6576,18 +7024,26 @@
             en.debuffs["流血"] = 3; en.debuffs["破甲"] = 3; en.debuffs["緩速"] = 3;
             if (!en.debuffs["中毒"]) en.debuffs["中毒"] = { turns: 3, dmg: Math.round(65 * dStats.skillMult) };
             const k = Object.keys(en.debuffs).length;
-            const mult = Math.pow(id === "rb_ap_t4a" ? 1.55 : 1.45, k);
-            const dmg = dmgMit(dStats.atk * (id === "rb_ap_t4a" ? 1.65 : 1.35) * mult * dStats.skillMult);
+            const mult = Math.pow(id === "rb_ap_t4a" ? 1.60 : 1.45, k);
+            const isCr = rollCrit();
+            const dmg = dmgMit(dStats.atk * (id === "rb_ap_t4a" ? 1.65 : 1.35) * mult * dStats.skillMult * (isCr ? 1.55 : 1.0));
             en.hp = Math.max(0, en.hp - dmg);
             showCutIn(`🏹 《${sk.name}》`, `${k} 種異常生態收割（${mult.toFixed(2)}×）！-${dmg}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 460); playSkillFX("poison");
             spawnFloatText(`🎯 -${dmg}!`, "enemy", "crit");
             pushBattleLog(`🏹 【弓手秘傳】《${sk.name}》以 ${k} 種異常收割轟出 ${dmg} 傷害！`);
           } else {
+            if (id === "rb_ap_t5b") {
+              en.debuffs["流血"] = 4; en.debuffs["破甲"] = 4; en.debuffs["緩速"] = 4;
+              if (!en.debuffs["中毒"]) en.debuffs["中毒"] = { turns: 4, dmg: Math.round(85 * dStats.skillMult) };
+            }
             const pBase = en.debuffs["中毒"] ? en.debuffs["中毒"].dmg : Math.round(80 * dStats.skillMult);
-            const detCnt = id === "rb_ap_t5b" ? 5 : id === "rb_ap_t4b" ? 4 : 3;
+            const detCnt = id === "rb_ap_t5b" ? 6 : id === "rb_ap_t4b" ? 5 : 3;
             const dotBurst = (pBase + 60) * detCnt;
-            const arrowDmg = dmgMit(dStats.atk * (id === "rb_ap_t5b" ? 3.4 : id === "rb_ap_t4b" ? 2.9 : 2.4) * dStats.skillMult);
+            const k = Object.keys(en.debuffs).length;
+            const ecoMult = id === "rb_ap_t5b" ? Math.pow(1.75, Math.min(4, k)) : 1;
+            const isCr = rollCrit();
+            const arrowDmg = dmgMit(dStats.atk * (id === "rb_ap_t5b" ? 1.45 * ecoMult : id === "rb_ap_t4b" ? 3.1 : 2.4) * dStats.skillMult * (isCr ? 1.55 : 1.0), 0.35);
             const total = dotBurst + arrowDmg;
             en.hp = Math.max(0, en.hp - total);
             showCutIn(`🏹 《${sk.name}》`, `極寒死神 ${detCnt} 重毒爆連射！-${total}！`, cls.portrait);
@@ -6598,17 +7054,30 @@
         } else if (id.startsWith("rb_cd_")) {
           if (id === "rb_cd_t2b" || id === "rb_cd_t3b" || id === "rb_cd_t4b" || id === "rb_cd_t5b") {
             if (id === "rb_cd_t2b") cb.chalicePool += 180;
+            if (id === "rb_cd_t5b") {
+              // Heal whole team 400 HP FIRST so overflow charges the chalice before detonation!
+              const hB = state.hp;
+              state.hp = Math.min(dStats.maxHp, state.hp + 400);
+              let over = Math.max(0, (hB + 400) - dStats.maxHp);
+              state.mercs.forEach(m => {
+                if (m.hp > 0) {
+                  const mb = m.hp;
+                  m.hp = Math.min(m.maxHp, m.hp + 400);
+                  over += Math.max(0, (mb + 400) - m.maxHp);
+                }
+              });
+              cb.chalicePool += over;
+            }
             const intStat = cp.stats.int || 10;
             const trueDmg = id === "rb_cd_t5b"
-              ? Math.round((cb.chalicePool * 4.2 + intStat * 30 + 360) * dStats.skillMult)
+              ? Math.round((cb.chalicePool * 4.0 + intStat * 36) * dStats.skillMult)
               : id === "rb_cd_t4b"
-                ? Math.round((cb.chalicePool * 3.1 + intStat * 24 + 240) * dStats.skillMult)
+                ? Math.round((cb.chalicePool * 3.0 + intStat * 26) * dStats.skillMult)
                 : id === "rb_cd_t3b"
                   ? Math.round((cb.chalicePool * 2.2 + intStat * 18) * dStats.skillMult)
                   : Math.round((cb.chalicePool * 1.1 + 120) * dStats.skillMult);
             en.hp = Math.max(0, en.hp - trueDmg);
             if (id !== "rb_cd_t2b") { cb.chalicePool = 0; cb.shield += Math.round(dStats.def * (id === "rb_cd_t5b" ? 2.6 : 1.8)); }
-            if (id === "rb_cd_t5b") { state.hp = Math.min(dStats.maxHp, state.hp + 450); }
             if (isUltimate || id === "rb_cd_t4b" || id === "rb_cd_t5b") showCutIn(`✝️ 《${sk.name}》`, `永晝聖光真傷審判！-${trueDmg}！`, cls.portrait);
             animEl("enemy-art", "enemy-hit"); animEl("visual-stage", "heavy-shake", 440); playSkillFX("holy");
             spawnFloatText(`⚖️ -${trueDmg} 真傷!`, "enemy", "crit");
@@ -6617,13 +7086,17 @@
             const healAmt = id === "rb_cd_t4a" ? 720 : id === "rb_cd_t3a" ? 450 : id === "rb_cd_t2a" ? 280 : 160;
             const before = state.hp;
             state.hp = Math.min(dStats.maxHp, state.hp + healAmt);
-            const over = Math.max(0, (before + healAmt) - dStats.maxHp);
-            cb.chalicePool += (id === "rb_cd_t3a" || id === "rb_cd_t4a") ? over * 2 : over;
+            let over = Math.max(0, (before + healAmt) - dStats.maxHp);
             state.mercs.forEach(m => {
               if ((id === "rb_cd_t3a" || id === "rb_cd_t4a") && m.hp <= 0) m.hp = Math.round(m.maxHp * (id === "rb_cd_t4a" ? 0.85 : 0.6));
-              else if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + healAmt);
+              else if (m.hp > 0) {
+                const mb = m.hp;
+                m.hp = Math.min(m.maxHp, m.hp + healAmt);
+                over += Math.max(0, (mb + healAmt) - m.maxHp);
+              }
             });
-            if (id === "rb_cd_t1" || id === "rb_cd_t4a") cb.shield += Math.round(dStats.def * (id === "rb_cd_t4a" ? 2.2 : 1.2));
+            cb.chalicePool += (id === "rb_cd_t3a" || id === "rb_cd_t4a") ? over * 2 : over;
+            if (id === "rb_cd_t1" || id === "rb_cd_t4a") cb.shield += Math.round(dStats.def * (id === "rb_cd_t4a" ? 2.6 : 1.2));
             if (id === "rb_cd_t2a" || id === "rb_cd_t4a") { state.mp = Math.min(dStats.maxMp, state.mp + 24); cb.wardPct = 0.25; cb.wardTurns = 2; }
             if (isUltimate || id === "rb_cd_t4a") showCutIn(`✝️ 《${sk.name}》`, `奇蹟復甦全隊 +${healAmt} HP！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-aura"); playSkillFX("holy");
@@ -6631,19 +7104,20 @@
             pushBattleLog(`✝️ 【僧侶秘傳】《${sk.name}》全隊回復 ${healAmt} HP（聖杯現 ${cb.chalicePool}）！`);
           }
         } else if (id.startsWith("rb_tb_")) {
-          if (id === "rb_tb_t2b" || id === "rb_tb_t3b" || id === "rb_tb_t4b" || id === "rb_tb_t5b") {
+          if (id === "rb_tb_t2b" || id === "rb_tb_t3b" || id === "rb_tb_t4b") {
             const missing = Math.max(0, dStats.maxHp - state.hp);
-            const mMult = id === "rb_tb_t5b" ? 2.8 : id === "rb_tb_t4b" ? 2.2 : id === "rb_tb_t3b" ? 1.8 : 1.2;
+            const mMult = id === "rb_tb_t4b" ? 2.6 : id === "rb_tb_t3b" ? 1.8 : 1.2;
             const trueDmg = Math.round(missing * mMult);
-            const baseDmg = dmgMit(dStats.atk * (id === "rb_tb_t5b" ? 3.2 : id === "rb_tb_t4b" ? 2.7 : id === "rb_tb_t3b" ? 2.4 : 1.5) * dStats.skillMult);
+            const isCr = rollCrit();
+            const baseDmg = dmgMit(dStats.atk * (id === "rb_tb_t4b" ? 3.2 : id === "rb_tb_t3b" ? 2.4 : 1.5) * dStats.skillMult * (isCr ? 1.55 : 1.0));
             const total = baseDmg + trueDmg;
             en.hp = Math.max(0, en.hp - total);
             if (id !== "rb_tb_t2b") {
-              const leach = Math.round(total * (id === "rb_tb_t5b" ? 0.35 : 0.25));
+              const leach = Math.round(total * (id === "rb_tb_t4b" ? 0.35 : 0.25));
               state.hp = Math.min(dStats.maxHp, state.hp + leach);
               spawnFloatText(`+${leach} HP`, "hero", "heal");
             }
-            if (isUltimate || id === "rb_tb_t4b" || id === "rb_tb_t5b") showCutIn(`📘 《${sk.name}》`, `絕境逆轉！-${total}！`, cls.portrait);
+            if (isUltimate || id === "rb_tb_t4b") showCutIn(`📘 《${sk.name}》`, `絕境逆轉！-${total}！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); playSkillFX("slash");
             spawnFloatText(`💥 -${total}`, "enemy", "crit");
             pushBattleLog(`📘 【通用兵法】《${sk.name}》造成 ${total} 傷害（含 ${trueDmg} 血債真傷）！`);
@@ -6651,14 +7125,16 @@
             en.debuffs["破甲"] = 3;
             if (id !== "rb_tb_t1") en.debuffs["緩速"] = 3;
             if (id === "rb_tb_t3a" || id === "rb_tb_t4a") en.debuffs["流血"] = 3;
-            const mpBack = id === "rb_tb_t4a" ? 42 : id === "rb_tb_t3a" ? 32 : id === "rb_tb_t2a" ? 24 : 16;
+            if (id === "rb_tb_t4a") en.debuffs["標記"] = 3;
+            const mpBack = id === "rb_tb_t4a" ? 45 : id === "rb_tb_t3a" ? 32 : id === "rb_tb_t2a" ? 24 : 16;
             state.mp = Math.min(dStats.maxMp, state.mp + mpBack);
-            if (id !== "rb_tb_t1") cb.shield += Math.round(dStats.def * (id === "rb_tb_t4a" ? 2.4 : id === "rb_tb_t3a" ? 1.8 : 1.2));
-            const dmg = dmgMit(dStats.atk * (id === "rb_tb_t4a" ? 2.4 : id === "rb_tb_t3a" ? 1.9 : 1.5) * dStats.skillMult);
+            if (id !== "rb_tb_t1") cb.shield += Math.round(dStats.def * (id === "rb_tb_t4a" ? 2.5 : id === "rb_tb_t3a" ? 1.8 : 1.2));
+            const isCr = rollCrit();
+            const dmg = dmgMit(dStats.atk * (id === "rb_tb_t4a" ? 2.6 : id === "rb_tb_t3a" ? 1.9 : 1.5) * dStats.skillMult * (isCr ? 1.55 : 1.0));
             en.hp = Math.max(0, en.hp - dmg);
             if (isUltimate || id === "rb_tb_t4a") showCutIn(`📘 《${sk.name}》`, `總攻破甲指令！-${dmg} 並回 +${mpBack} MP！`, cls.portrait);
             animEl("hero-combat-portrait", "hero-lunge"); animEl("enemy-art", "enemy-hit"); playSkillFX("slash");
-            spawnFloatText(`📘 -${dmg}`, "enemy", "dmg");
+            spawnFloatText(`📘 -${dmg}`, "enemy", isCr ? "crit" : "dmg");
             pushBattleLog(`📘 【通用兵法】《${sk.name}》施加【破甲】造成 ${dmg} 傷害並回復 +${mpBack} MP！`);
           }
         } else if (id.startsWith("rb_adv_")) {
@@ -6720,9 +7196,15 @@
               const hAmt = id === "rb_adv_c3a" ? 400 : id === "rb_adv_c2a" ? 310 : 210;
               const before = state.hp;
               state.hp = Math.min(dStats.maxHp, state.hp + hAmt);
-              const over = Math.max(0, (before + hAmt) - dStats.maxHp);
+              let over = Math.max(0, (before + hAmt) - dStats.maxHp);
+              state.mercs.forEach(m => {
+                if (m.hp > 0) {
+                  const mb = m.hp;
+                  m.hp = Math.min(m.maxHp, m.hp + hAmt);
+                  over += Math.max(0, (mb + hAmt) - m.maxHp);
+                }
+              });
               cb.chalicePool += id === "rb_adv_c3a" ? Math.round(over * 1.5) : over;
-              state.mercs.forEach(m => { if (m.hp > 0) m.hp = Math.min(m.maxHp, m.hp + hAmt); });
               cb.shield += Math.round(dStats.def * (id === "rb_adv_c2a" ? 1.5 : 1.1));
               if (id === "rb_adv_c2a") state.mp = Math.min(dStats.maxMp, state.mp + 12);
               animEl("hero-combat-portrait", "hero-aura"); playSkillFX("holy");
@@ -6763,26 +7245,53 @@
         const skName = activeSk.name;
         const rTag = m.rarity === "SSR" ? "👑" : (m.rarity === "SR" ? "🟣" : "🔵");
 
-        if (st === "minor_heal" || st === "joan_banner" || st === "ssr_richard_2") {
-          const baseHeal = st === "ssr_richard_2" ? 95 : (st === "joan_banner" ? 80 : 55);
-          const heal = Math.round(baseHeal * (state.aiStance === "保守支援" ? 1.15 : 1.0));
-          const sh = st === "ssr_richard_2" ? 90 : (st === "joan_banner" ? 55 : 18);
-          const before = state.hp;
-          state.hp = Math.min(dStats.maxHp, state.hp + heal);
-          const gained = state.hp - before;
-          if (state.classId === "cleric") cb.chalicePool += Math.max(0, (before + heal) - dStats.maxHp);
+        const hid = m.heroId || m.id;
+        const starBonus = 1 + ((m.stars || 1) - 1) * 0.06;
+        const healTeam = (amt) => {
+          const hVal = Math.round(amt * starBonus * (state.aiStance === "保守支援" ? 1.12 : 1.0));
+          const b0 = state.hp;
+          state.hp = Math.min(dStats.maxHp, state.hp + hVal);
+          let over = Math.max(0, (b0 + hVal) - dStats.maxHp);
+          state.mercs.forEach(tm => {
+            if (tm.hp > 0) {
+              const mb = tm.hp;
+              tm.hp = Math.min(tm.maxHp, tm.hp + hVal);
+              over += Math.max(0, (mb + hVal) - tm.maxHp);
+            }
+          });
+          if (state.classId === "cleric") cb.chalicePool += over;
+          return hVal;
+        };
+        const healHeroOnly = (amt) => {
+          const hVal = Math.round(amt * starBonus * (state.aiStance === "保守支援" ? 1.12 : 1.0));
+          const b0 = state.hp;
+          state.hp = Math.min(dStats.maxHp, state.hp + hVal);
+          if (state.classId === "cleric") cb.chalicePool += Math.max(0, (b0 + hVal) - dStats.maxHp);
+          return hVal;
+        };
+
+        if (st === "minor_heal") {
+          const hVal = healHeroOnly(hid === "h_clara" ? 88 : 85);
+          const sh = Math.round((hid === "h_clara" ? 28 : 25) * starBonus);
+          cb.shield += sh;
+          SoundEngine.playSFX("heal_holy");
+          spawnFloatText(`+${hVal} HP`, "hero", "heal");
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：回復主角 ${hVal} HP 並提供 +${sh} 護盾！`);
+        } else if (st === "joan_banner" || st === "ssr_richard_2") {
+          const hVal = healTeam(st === "ssr_richard_2" ? 160 : 125);
+          const baseSh = st === "ssr_richard_2" ? 175 : (hid === "h_yuefei" ? 90 : 85);
+          const sh = Math.round(baseSh * starBonus);
           cb.shield += sh;
           if (st === "ssr_richard_2") en.debuffs["緩速"] = 3;
           SoundEngine.playSFX("heal_holy");
-          if (gained > 0) spawnFloatText(`+${gained} HP`, "hero", "heal");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：回復 ${gained} HP 並提供 +${sh} 護盾！`);
+          spawnFloatText(`+${hVal} 全隊HP`, "hero", "heal");
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：全隊回復 ${hVal} HP 並提供 +${sh} 護盾！`);
         } else if (st === "heal_mp" || st === "archi_ward" || st === "ssr_davinci_2") {
-          const mpAdd = st === "ssr_davinci_2" ? 22 : 10;
-          const shAdd = st === "ssr_davinci_2" ? 70 : (st === "archi_ward" ? 58 : 0);
-          const hAdd = st === "heal_mp" ? 45 : 0;
+          const mpAdd = st === "ssr_davinci_2" ? 28 : (st === "archi_ward" ? (hid === "h_cleopatra" ? 16 : 12) : (hid === "h_clara" ? 14 : 12));
+          const shAdd = st === "ssr_davinci_2" ? Math.round(115 * starBonus) : (st === "archi_ward" ? Math.round(95 * starBonus) : 0);
+          const hAdd = st === "heal_mp" ? healHeroOnly(hid === "h_clara" ? 65 : 60) : 0;
           state.mp = Math.min(dStats.maxMp, state.mp + mpAdd);
           if (shAdd) cb.shield += shAdd;
-          if (hAdd) state.hp = Math.min(dStats.maxHp, state.hp + hAdd);
           if (st === "ssr_davinci_2") { en.debuffs["破甲"] = 3; en.debuffs["緩速"] = 3; }
           SoundEngine.playSFX("heal_holy");
           spawnFloatText(`💧 +${mpAdd} MP`, "hero", "shield");
@@ -6791,28 +7300,27 @@
           en.debuffs["破甲"] = 3; en.debuffs["緩速"] = 3;
           const dmg = dmgMit(m.atk * 1.1 * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          state.mp = Math.min(dStats.maxMp, state.mp + 14);
+          state.mp = Math.min(dStats.maxMp, state.mp + 16);
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`-${dmg}`, "enemy", "dmg");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷、施加【破甲】【緩速】並回主角 +14 MP！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷、施加【破甲】【緩速】並回主角 +16 MP！`);
         } else if (st === "ssr_davinci") {
           const trueDmg = Math.round((m.atk * 1.35 + 65) * stanceMult);
           en.hp = Math.max(0, en.hp - trueDmg);
-          const before = state.hp;
-          state.hp = Math.min(dStats.maxHp, state.hp + 85);
-          state.mp = Math.min(dStats.maxMp, state.mp + 18);
-          if (state.classId === "cleric") cb.chalicePool += Math.max(0, (before + 85) - dStats.maxHp);
+          const hVal = healHeroOnly(135);
+          state.mp = Math.min(dStats.maxMp, state.mp + 24);
           SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`⚙️ -${trueDmg} 真傷`, "enemy", "crit");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：火砲轟出 ${trueDmg} 真傷，回主角 +85 HP、+18 MP！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：火砲轟出 ${trueDmg} 真傷，回主角 +${hVal} HP、+24 MP！`);
         } else if (st === "ssr_richard") {
           en.debuffs["破甲"] = 2;
           const dmg = dmgMit((m.atk * 1.2 + m.def * 0.95) * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          cb.shield += 85;
+          const sh = Math.round(145 * starBonus);
+          cb.shield += sh;
           SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`🛡️ -${dmg}`, "enemy", "crit");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：破甲重擊 ${dmg} 傷害並提供 +85 護盾！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：破甲重擊 ${dmg} 傷害並提供 +${sh} 護盾！`);
         } else if (st === "ssr_saladin" || st === "mulan_slash") {
           const hits = st === "ssr_saladin" ? 3 : 2;
           const dmg = dmgMit(m.atk * (st === "ssr_saladin" ? 1.55 : 1.25) * stanceMult);
@@ -6823,50 +7331,54 @@
           spawnFloatText(`⚔️ -${dmg}`, "enemy", st === "ssr_saladin" ? "crit" : "dmg");
           pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：${hits} 連斬造成 ${dmg} 傷害${state.classId==='swordsman'?`（連擊 +${hits}）`:''}！`);
         } else if (st === "ssr_saladin_2" || st === "joan_charge") {
-          const dmg = Math.max(30, Math.round(m.atk * (st === "ssr_saladin_2" ? 1.5 : 1.2) * stanceMult * (100 / (100 + enemyDef * 0.5))));
-          const hAdd = st === "ssr_saladin_2" ? 75 : 50;
+          const dmg = dmgMit(m.atk * (st === "ssr_saladin_2" ? 1.55 : 1.25) * stanceMult, 0.50);
+          const hVal = healHeroOnly(st === "ssr_saladin_2" ? 110 : 75);
           en.hp = Math.max(0, en.hp - dmg);
-          state.hp = Math.min(dStats.maxHp, state.hp + hAdd);
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`⚔️ -${dmg}`, "enemy", "crit");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：破防造成 ${dmg} 傷害並回復主角 +${hAdd} HP！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：破防造成 ${dmg} 傷害並回復主角 +${hVal} HP！`);
         } else if (st === "ssr_zhuge" || st === "ssr_zhuge_2") {
           if (st === "ssr_zhuge") {
             en.debuffs["破甲"] = 3; en.debuffs["緩速"] = 3;
             const dmg = Math.round(m.atk * 1.45 * stanceMult);
             en.hp = Math.max(0, en.hp - dmg);
             state.mp = Math.min(dStats.maxMp, state.mp + 28);
+            SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
             spawnFloatText(`-${dmg} 真傷`, "enemy", "crit");
             pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：八卦陣轟出 ${dmg} 真傷、破甲緩速並回 +28 MP！`);
           } else {
-            const heal = Math.round(145 + (m.level || 1) * 4);
-            state.hp = Math.min(dStats.maxHp, state.hp + heal);
+            const hVal = healTeam(185);
+            const sh = Math.round(140 * starBonus);
             state.mp = Math.min(dStats.maxMp, state.mp + 22);
-            cb.shield += 105;
-            spawnFloatText(`+${heal}`, "player", "heal");
-            pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：七星續命回復 ${heal} HP、+105 護盾、+22 MP！`);
+            cb.shield += sh;
+            SoundEngine.playSFX("heal_holy");
+            spawnFloatText(`+${hVal} 全隊HP`, "hero", "heal");
+            pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：七星續命全隊回復 ${hVal} HP、+${sh} 護盾、+22 MP！`);
           }
         } else if (st === "ssr_musashi" || st === "ssr_musashi_2") {
           if (st === "ssr_musashi") {
             en.debuffs["破甲"] = 2; en.debuffs["流血"] = 3;
             const dmg = dmgMit(m.atk * 1.75 * stanceMult);
             en.hp = Math.max(0, en.hp - dmg);
-            if (state.classId === "swordsman") cb.combo += 3;
+            if (state.classId === "swordsman") cb.comboCount += 3;
+            SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
             spawnFloatText(`-${dmg}`, "enemy", "crit");
             pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：二天一流三連斬轟出 ${dmg} 傷害${state.classId==='swordsman'?'（連擊 +3）':''}！`);
           } else {
-            const effDef = Math.max(0, en.def * 0.4);
-            const dmg = Math.max(12, Math.round(m.atk * 1.85 * stanceMult - effDef));
+            const dmg = dmgMit(m.atk * 1.85 * stanceMult, 0.60);
             en.hp = Math.max(0, en.hp - dmg);
-            state.hp = Math.min(dStats.maxHp, state.hp + 85);
+            const hVal = healHeroOnly(100);
+            SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
             spawnFloatText(`-${dmg}`, "enemy", "crit");
-            pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：居合一閃貫穿重甲造成 ${dmg} 傷害並回 +85 HP！`);
+            pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：居合一閃無視 60% 防禦造成 ${dmg} 傷害並回 +${hVal} HP！`);
           }
         } else if (st === "ssr_genghis" || st === "ssr_genghis_2") {
           if (st === "ssr_genghis") {
-            en.debuffs["破甲"] = 3; en.debuffs["流血"] = 3; en.debuffs["中毒"] = 3;
+            en.debuffs["破甲"] = 3; en.debuffs["流血"] = 3;
+            en.debuffs["中毒"] = { turns: 3, dmg: Math.round(m.atk * 0.55) };
             const dmg = dmgMit(m.atk * 1.70 * stanceMult);
             en.hp = Math.max(0, en.hp - dmg);
+            SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
             spawnFloatText(`-${dmg}`, "enemy", "crit");
             pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：萬箭齊發造成 ${dmg} 傷害並掛滿【破甲】【流血】【中毒】！`);
           } else {
@@ -6874,14 +7386,16 @@
             const dmg = dmgMit(m.atk * 1.55 * stanceMult);
             en.hp = Math.max(0, en.hp - dmg);
             state.gold += 65;
-            cb.shield += 85;
+            const sh = Math.round(110 * starBonus);
+            cb.shield += sh;
+            SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
             spawnFloatText(`-${dmg}`, "enemy", "crit");
-            pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：草原鐵騎轟出 ${dmg} 傷害、掠奪 +65G 並獲 +85 護盾！`);
+            pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：草原鐵騎轟出 ${dmg} 傷害、掠奪 +65G 並獲 +${sh} 護盾！`);
           }
         } else if (st === "ssr_hannibal" || st === "ssr_hannibal_2") {
           en.debuffs["破甲"] = 3; en.debuffs["流血"] = 3;
           if (st === "ssr_hannibal") { en.debuffs["緩速"] = 2; state.gold += 50; }
-          else { en.debuffs["中毒"] = { turns: 3, dmg: Math.round(m.atk * 0.45) }; }
+          else { en.debuffs["中毒"] = { turns: 3, dmg: Math.round(m.atk * 0.45) }; en.debuffs["標記"] = 2; }
           const dmg = dmgMit(m.atk * (st === "ssr_hannibal" ? 1.65 : 1.5) * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
           SoundEngine.playSFX("crit_reflect"); animEl("enemy-art", "enemy-hit");
@@ -6905,16 +7419,19 @@
         } else if (st === "steal_strike" || st === "break_strike" || st === "mulan_counter") {
           const dmg = dmgMit(m.atk * (st === "mulan_counter" ? 1.25 : 1.15) * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          if (st === "steal_strike") state.gold += 18;
+          const stGold = hid === "h_hattori" ? 24 : 18;
+          const mSh = Math.round((hid === "h_yuefei" ? 80 : 65) * starBonus);
+          if (st === "steal_strike") state.gold += stGold;
           if (st === "break_strike" || st === "mulan_counter") en.debuffs["破甲"] = 2;
-          if (st === "mulan_counter") cb.shield += 45;
+          if (st === "mulan_counter") cb.shield += mSh;
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
           spawnFloatText(`🗡️ -${dmg}`, "enemy", "dmg");
-          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷害${st==='steal_strike'?'並偷取 +18G':st==='mulan_counter'?'並 +45 護盾':'並施加【破甲】'}！`);
+          pushBattleLog(`${rTag} [${m.name} Lv.${m.level||1}] 《${skName}》：造成 ${dmg} 傷害${st==='steal_strike'?`並偷取 +${stGold}G`:st==='mulan_counter'?`並 +${mSh} 護盾`:'並施加【破甲】'}！`);
         } else {
           const dmg = dmgMit(m.atk * 1.05 * stanceMult);
           en.hp = Math.max(0, en.hp - dmg);
-          const sh = st === "guard_stun" ? 38 : 28;
+          const baseSh = st === "guard_stun" ? (hid === "h_viktor" ? 50 : 55) : (hid === "h_viktor" ? 45 : 40);
+          const sh = Math.round(baseSh * starBonus);
           cb.shield += sh;
           if (st === "guard_stun") en.debuffs["緩速"] = 2;
           SoundEngine.playSFX("player_attack"); animEl("enemy-art", "enemy-hit");
@@ -6947,7 +7464,7 @@
         pushBattleLog(`💨 敵方使出【${intent.name}】，被你靈巧閃避！`);
       } else {
         let effDef = cb.glassTurns > 0 ? 0 : dStats.def;
-        if (cb.counterStance) effDef = Math.round(effDef * 1.5);
+        if (cb.counterStance) effDef = Math.round(effDef * (cb.counterDefMult || 1.5));
         if (cb.convertAtkToDef) effDef += dStats.atk;
 
         let mitigated = Math.max(en.isNovice ? 8 : 30, Math.round(rawEnemyAtk * (100 / (100 + effDef))));
@@ -6965,10 +7482,12 @@
 
         // Deployed heroes take real cleave/splash damage and can fall to 0 HP (stopping actions & passives!)
         if (!en.isNovice && !cb.isDummy && Array.isArray(state.mercs) && state.mercs.length > 0) {
-          const splashRatio = en.isBoss ? 0.38 : 0.22;
+          let splashRatio = en.isBoss ? 0.38 : 0.22;
+          if (en.taunted) splashRatio *= 0.55; // Knight Taunt draws fire away from heroes!
+          if (cb.wardTurns > 0 && cb.wardPct > 0) splashRatio *= (1 - cb.wardPct); // Party Ward shields heroes too!
           state.mercs.forEach((m, idx) => {
             if (m.hp <= 0) return;
-            const mDmg = Math.max(12, Math.round(rawEnemyAtk * splashRatio * (100 / (100 + (m.def || 30)))));
+            const mDmg = Math.max(8, Math.round(rawEnemyAtk * splashRatio * (100 / (100 + (m.def || 30)))));
             m.hp = Math.max(0, m.hp - mDmg);
             animEl(`merc-card-${idx}`, "hero-hit", 320);
             if (m.hp <= 0) {
@@ -7086,7 +7605,7 @@
           pushBattleLog(`🏆 擊敗【${cb.enemy.name}】！獲得 ${g}G 與 ${xp} XP！`);
           grantXP(xp, "novice");
           if (cb.enemyType === "novice_slime" && !state.tutorialSteps.combat) {
-            completeTutorialStep("combat", 150, "🎓 完成【基礎戰鬥教學】！獎勵 +150 XP！");
+            completeTutorialStep("combat", 105, "🎓 完成【基礎戰鬥教學】！獎勵 +105 XP！");
           }
           if (cb.enemyType === "novice_instructor") {
             completeTutorialStep("exam", 260, "🎓 通過【見習教官試煉】！獎勵 +260 XP！");
@@ -7102,6 +7621,16 @@
             if (cb.enemy.isBoss) {
               const drop = DUNGEONS[state.dungeon.id].bossDropItem;
               state.inv[drop] = (state.inv[drop] || 0) + 1;
+              if (state.dungeon.id === "frost_graveyard" || state.dungeon.id === "eternal_throne") {
+                const mythRate = state.dungeon.id === "eternal_throne" ? 0.42 : 0.25;
+                if (Math.random() < mythRate) {
+                  const mythPool = ["北境星核結晶", "神代玄冰神木", "深淵利維坦之淚", "永生世界樹露"];
+                  const mythItem = mythPool[Math.floor(Math.random() * mythPool.length)];
+                  state.inv[mythItem] = (state.inv[mythItem] || 0) + 1;
+                  state.dungeon.lootItems.push(`☄️${mythItem} ×1`);
+                  pushBattleLog(`☄️ 【神話奇珍掉落】從首領遺骸中奪得傳說鍛造素材【${mythItem}】×1！`);
+                }
+              }
               unlockNextDungeonAfterClear(state.dungeon.id);
             } else {
               state.mp = Math.min(dStats.maxMp, state.mp + Math.round(dStats.maxMp * 0.25));
@@ -7334,7 +7863,7 @@
       if (state.gatherLogs.length > 28) state.gatherLogs.pop();
 
       if (onGatherPage && state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.life) {
-        completeTutorialStep("life", 150, "🎓 完成【生活採集教學】！獎勵 +150 XP！");
+        completeTutorialStep("life", 105, "🎓 完成【生活採集教學】！獎勵 +105 XP！");
       }
 
       window.__gatherTickSaveCounter = (window.__gatherTickSaveCounter || 0) + 1;
@@ -7471,7 +8000,7 @@
         (gotCurio ? `、🌟${job.curio}×1` : "") +
         (gotMythic ? `、☄️【神話】${flv.mythicItem}×1！！` : "。"), true);
       if (state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.life) {
-        completeTutorialStep("life", 150, "🎓 完成【生活採集教學】！獎勵 +150 XP！");
+        completeTutorialStep("life", 105, "🎓 完成【生活採集教學】！獎勵 +105 XP！");
       }
       closeModal();
       saveGame();
@@ -7540,15 +8069,17 @@
         SoundEngine.playSFX("level_up");
         if (r.type === "equip") {
           if (!state.ownedEquip) state.ownedEquip = [];
-          const eq = EQUIPMENT_DB[r.equipId];
-          if (!state.ownedEquip.includes(r.equipId)) {
-            state.ownedEquip.push(r.equipId);
-            if (eq.slot === "weapon" && !state.equippedWeapon && getCP().level >= (eq.reqLv||0)) state.equippedWeapon = r.equipId;
-            if (eq.slot === "armor" && !state.equippedArmor && getCP().level >= (eq.reqLv||0)) state.equippedArmor = r.equipId;
-            if (eq.slot === "accessory" && !state.equippedAccessory && getCP().level >= (eq.reqLv||0)) state.equippedAccessory = r.equipId;
-            addLog(`⚒️ 鍛造成功！製成精良裝備【${eq.name}】（已收入裝備庫，可於武器防具店或背包穿戴）！`, true);
+          const eqId = resolveRecipeEquipId(r, state.classId);
+          const eq = EQUIPMENT_DB[eqId];
+          if (eq && !state.ownedEquip.includes(eqId)) {
+            state.ownedEquip.push(eqId);
+            const canWear = canEquipGear(eq, state.classId).ok;
+            if (eq.slot === "weapon" && !state.equippedWeapon && canWear) state.equippedWeapon = eqId;
+            if (eq.slot === "armor" && !state.equippedArmor && canWear) state.equippedArmor = eqId;
+            if (eq.slot === "accessory" && !state.equippedAccessory && canWear) state.equippedAccessory = eqId;
+            addLog(`⚒️ 鍛造成功！製成裝備【${eq.rarity}・${eq.name}】（已收入裝備庫${canWear ? '' : '，符合職業與能力條件後可穿戴'}）！`, true);
             showToast(`⚒️ 製成【${eq.name}】！+${gainXp} 副職經驗`);
-          } else {
+          } else if (eq) {
             const refund = Math.round((eq.price || 150) * 0.65);
             state.gold += refund;
             addLog(`⚒️ 製成重複裝備【${eq.name}】，行會以 ${refund}G 回收！`, true);
@@ -7558,8 +8089,14 @@
           const great = roll < 22;
           const qty = (r.qty || 1) * (great ? 2 : 1);
           state.inv[r.item] = (state.inv[r.item] || 0) + qty;
-          addLog(great ? `✨ 匠心大成功！製成【${r.item}】×${qty}！` : `🔨 製造成功：【${r.item}】×${qty}。`, true);
-          showToast(`${great ? '✨ 大成功！' : '🔨 成功：'}${r.item} ×${qty} (+${gainXp} 經驗)`);
+          let bonusText = "";
+          if (r.bonusItem && r.bonusQty) {
+            const bQty = r.bonusQty * (great ? 2 : 1);
+            state.inv[r.bonusItem] = (state.inv[r.bonusItem] || 0) + bQty;
+            bonusText = `＋【${r.bonusItem}】×${bQty}`;
+          }
+          addLog(great ? `✨ 匠心大成功！製成【${r.item}】×${qty}${bonusText}！` : `🔨 製造成功：【${r.item}】×${qty}${bonusText}。`, true);
+          showToast(`${great ? '✨ 大成功！' : '🔨 成功：'}${r.item} ×${qty}${bonusText ? '＋副產物' : ''} (+${gainXp} 經驗)`);
         }
       } else {
         SoundEngine.playSFX("evade_miss");
@@ -7577,7 +8114,7 @@
       state.subProfs[r.prof] = sp;
 
       if (state.classId === "novice" && !state.noviceDone && !state.tutorialSteps.life) {
-        completeTutorialStep("life", 150, "🎓 完成【生活製造教學】！獎勵 +150 XP！");
+        completeTutorialStep("life", 105, "🎓 完成【生活製造教學】！獎勵 +105 XP！");
       }
       saveGame();
       renderAll();
@@ -7685,8 +8222,8 @@
             <button onclick="const cp=getCP(); if(state.classId!=='novice'){const prevLv=cp.level; cp.level=Math.min(40,cp.level+5); cp.statPoints+=(cp.level-prevLv)*2; const d=getDerivedStats(); state.hp=d.maxHp; state.mp=d.maxMp; saveGame(); closeModal(); showToast('⬆️ [測試] 當前職業直升至 Lv.'+cp.level+'！'); renderAll();}" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#93c5fd]">⬆️ 當前主職業直升 +5 級（最高 Lv.40）</button>
             <button onclick="fastForwardGather(); closeModal();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#86efac]">⏩ 離線採集快轉 +4 小時（現 ${state.gatherHours}/12h）</button>
             <button onclick="state.gachaTickets=(state.gachaTickets||0)+5; saveGame(); closeModal(); showToast('🎴 [測試] 獲得英靈招募券 +5 張！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#fde047]">🎴 測試英靈招募券 +5 張</button>
-            <button onclick="state.unlockedDungeons=[...DUNGEON_ORDER]; saveGame(); closeModal(); showToast('🔓 [測試] 已解鎖全部 6 座主線地下城！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left">🔓 解鎖全部 6 座主線地下城（至 Lv.40）</button>
-            <button onclick="addSkillBookToBag('gen_tactical_break',1); const ex=Object.keys(RARE_BOOKS).find(id=>RARE_BOOKS[id].allowedClasses&&RARE_BOOKS[id].allowedClasses.includes(state.classId)&&id.startsWith('cls_')); const adv=Object.keys(RARE_BOOKS).find(id=>RARE_BOOKS[id].allowedClasses&&RARE_BOOKS[id].allowedClasses.includes(state.classId)&&id.startsWith('adv_')); if(ex) addSkillBookToBag(ex,1); else addSkillBookToBag('bug_arbitrage',1); if(adv) addSkillBookToBag(adv,1); saveGame(); closeModal(); showToast('📖 [測試] 已發放進階通用＋高階基本＋本職秘傳技能書！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#e9d5ff]">📖 發放測試技能書（進階通用＋高階基本＋T4/T5秘傳）</button>
+            <button onclick="state.unlockedDungeons=[...DUNGEON_ORDER]; saveGame(); closeModal(); showToast('🔓 [測試] 已解鎖全部 6 座主線地下城！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left">🔓 解鎖全部 6 座主線地下城</button>
+            <button onclick="addSkillBookToBag('gen_tactical_break',1); const ex=Object.keys(RARE_BOOKS).find(id=>RARE_BOOKS[id].allowedClasses&&RARE_BOOKS[id].allowedClasses.includes(state.classId)&&id.startsWith('cls_')); const adv=Object.keys(RARE_BOOKS).find(id=>RARE_BOOKS[id].allowedClasses&&RARE_BOOKS[id].allowedClasses.includes(state.classId)&&id.startsWith('adv_')); if(ex) addSkillBookToBag(ex,1); else addSkillBookToBag('bug_arbitrage',1); if(adv) addSkillBookToBag(adv,1); saveGame(); closeModal(); showToast('📖 [測試] 已發放進階通用＋高階基本＋本職秘傳技能書！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#e9d5ff]">📖 發放測試技能書（進階通用＋高階基本＋本職傳說秘傳）</button>
             <button onclick="closeModal(); startCombat('${curDg.rareEnemy || 'rare_silver_wolf'}', false, true, '${curDg.bg}');" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left text-[#fde047]">✨ 立即遭遇稀有怪（測試稀有怪 BGM 與掉落）</button>
             <button onclick="closeModal(); startDungeon('${curDg.id}', true);" class="w-full py-2 px-3 rounded-lg gilded-btn-danger text-xs text-left">👑 立即測試當前地下城 Boss（${curDg.name}）</button>
             <button onclick="state.gold+=1000; saveGame(); closeModal(); showToast('🪙 [測試] 獲得 +1000G！'); renderAll();" class="w-full py-2 px-3 rounded-lg gilded-btn text-xs text-left">🪙 測試金幣 +1000G</button>
@@ -8047,7 +8584,7 @@
               <div class="relative z-10 space-y-2 max-w-[340px]">
                 <div class="text-3xl">🎴</div>
                 <div class="text-sm font-black text-[#f0cf85]">尚未召喚任何歷史英靈</div>
-                <p class="text-xs text-[#cfd7e6] leading-relaxed">使用下方招募券或金幣召喚英靈，與你並肩作戰並同步獲得經驗升級！全部 12 位英靈資料可至「📖 圖鑑」查閱。</p>
+                <p class="text-xs text-[#cfd7e6] leading-relaxed">使用下方招募券或金幣召喚英靈，與你並肩作戰並同步獲得經驗升級！全部 22 位英靈資料可至「📖 圖鑑」查閱。</p>
               </div>
             </div>
           `;
@@ -8068,15 +8605,16 @@
               <div class="relative shrink-0">
                 <img src="${h.portrait}" class="w-[138px] h-[178px] sm:w-[156px] sm:h-[200px] rounded-xl object-cover object-top border-2 ${h.rarity==='SSR'?'border-[#fde047] shadow-[0_0_22px_rgba(250,204,21,0.45)]':h.rarity==='SR'?'border-[#c084fc]':'border-[#cfa654]'} shadow-2xl" />
                 <span class="absolute top-1.5 left-1.5 text-[10px] px-1.5 py-0.5 rounded font-black ${rBadge}">${h.rarity}</span>
+                <span class="absolute top-1.5 right-1.5 text-[10px] px-1.5 py-0.5 rounded bg-black/85 border border-[#fde047]/70 text-[#fde047] font-mono font-bold">★${hs.stars || 1}</span>
                 ${isDeployed ? `<span class="absolute bottom-1.5 right-1.5 text-[10px] px-1.5 py-0.5 rounded bg-[#14532d]/95 border border-[#4ade80] text-[#86efac] font-bold">⚔️ 上陣中</span>` : ''}
               </div>
               <div class="min-w-0 flex-1 space-y-1.5">
                 <div>
                   <div class="text-sm sm:text-base font-black text-[#f0cf85] truncate">${h.name}</div>
-                  <div class="text-[11px] text-[#9fa7b5]">${h.era} ・ ${h.role}</div>
+                  <div class="text-[11px] text-[#9fa7b5]">${h.era} ・ ${h.role}${(hs.stars||1) > 1 ? ` ・ <span class="text-[#fde047]">突破 +${((hs.stars||1)-1)*6}%</span>` : ''}</div>
                 </div>
                 <div class="flex items-center justify-between text-[11px] font-mono">
-                  <span class="px-1.5 py-0.5 rounded bg-[#231d12] border border-[#cfa654] text-[#f0cf85]">Lv.${hs.level}/40</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#231d12] border border-[#cfa654] text-[#f0cf85]">Lv.${hs.level} ・ ★${hs.stars || 1}</span>
                   <span class="text-[#9fa7b5]">XP ${hs.level >= 40 ? 'MAX' : `${hs.xp}/${hs.xpNeed}`}</span>
                 </div>
                 <div class="w-full h-1.5 bg-[#1e2533] rounded-full overflow-hidden">
@@ -8209,7 +8747,7 @@
                   ? `<button onclick="equipSkillNode(${bIdx}, '${key}')" class="text-[10px] px-1.5 py-0.5 rounded gilded-btn text-[#93c5fd] shrink-0">切換裝備</button>`
                   : check.ok
                     ? `<button onclick="unlockSkillNode(${bIdx}, '${key}')" class="text-[10px] px-2 py-0.5 rounded gilded-btn-primary shrink-0">解鎖</button>`
-                    : `<span class="text-[10px] text-[#9fa7b5] shrink-0">未達標</span>`
+                    : `<span class="text-[10px] ${check.exclusiveLocked ? 'text-[#f87171]' : 'text-[#9fa7b5]'} shrink-0">${check.exclusiveLocked ? '支線互斥' : '未達標'}</span>`
               }
             </div>
             <div class="flex items-center justify-between gap-1 text-[10px] font-mono mt-0.5">
@@ -8290,6 +8828,16 @@
                 : `<span class="text-[11px] text-[#9fa7b5] shrink-0">剩餘升級點：${cp.statPoints}</span>`
               }
             </div>
+            <div class="flex items-center justify-between gap-1 bg-[#141923] border border-[#252e3d] rounded px-2 py-1 text-[10px]">
+              <span class="text-[#9fa7b5]">技能稀有度色標：</span>
+              <div class="flex items-center gap-2 font-bold">
+                <span class="text-[#e7dfd0] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#cbd5e1]"></span>基礎</span>
+                <span class="text-[#93c5fd] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>進階</span>
+                <span class="text-[#d8b4fe] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#c084fc]"></span>稀有</span>
+                <span class="text-[#fde047] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#fde047]"></span>秘傳</span>
+                <span class="text-[#fda4af] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#fb7185]"></span>神話</span>
+              </div>
+            </div>
 
             <!-- T1 Root -->
             ${renderNodeCard("t1", isRare ? "text-[#e9d5ff]" : "text-[#f0cf85]")}
@@ -8358,7 +8906,7 @@
               </div>
               <div class="space-y-1.5">
                 <div class="bg-[#161c27] border border-[#2c3545] rounded-lg p-2 flex items-center justify-between">
-                  <div><div class="text-xs font-bold">🧪 治療藥水 ×${potQty}</div><div class="text-[11px] text-[#9fa7b5]">回復 ${Math.round(180*dStats.skillMult)} HP 與 +40 MP</div></div>
+                  <div><div class="text-xs font-bold">🧪 治療藥水 ×${potQty}</div><div class="text-[11px] text-[#9fa7b5]">主角回復 ${getProtagonistPotionHeal(dStats)} HP 與 +40 MP（亦可救援英靈）</div></div>
                   ${state.combat ? `<span class="text-[11px] text-[#9fa7b5]">請於戰鬥介面飲用</span>` : `<button onclick="openPotionTargetModal(false)" ${potQty<=0?'disabled':''} class="px-2.5 py-1 rounded gilded-btn text-xs">選擇對象飲用</button>`}
                 </div>
                 <div class="bg-[#161c27] border border-[#2c3545] rounded-lg p-2 flex items-center justify-between">
@@ -8425,6 +8973,11 @@
         if (state.dungeonTab === "intel") {
           const bossEn = ENEMIES[dg.enemies[dg.enemies.length - 1]];
           const maxStep = d.maxStep || dg.maxStep || 9;
+          const zoneIdx = d.step <= Math.ceil(maxStep / 3) ? 0 : (d.step <= Math.ceil(maxStep * 2 / 3) ? 1 : 2);
+          const curZone = dg.zones[zoneIdx] || dg.zones[0];
+          const scaledBossHp = Math.round(bossEn.maxHp * 1.28);
+          const scaledBossAtk = Math.round(bossEn.atk * 1.28);
+          const scaledBossDef = Math.round(bossEn.def * 1.15);
           el.innerHTML = `
             <div class="space-y-2.5">
               <div class="flex items-center justify-between">
@@ -8433,12 +8986,12 @@
               </div>
               <div class="bg-[#161c27] border border-[rgba(207,166,84,0.4)] rounded-lg p-2.5 space-y-1.5 text-xs">
                 <div class="font-bold text-[#f0cf85]">${dg.name}（建議 Lv.${dg.recLv}）</div>
-                <div class="text-[#cfd7e6]">當前進度：第 <strong>${d.step} / ${maxStep}</strong> 步（前方路線隨機生成且不會連續 3 關遇怪，第 ${maxStep - 1} 步必設營火休整，第 ${maxStep} 步迎戰終點首領）。</div>
+                <div class="text-[#cfd7e6]">當前進度：<strong>探索第 ${d.step} 程</strong> ｜ 所處地段：<strong>${curZone}</strong>（迷霧深處潛伏著未知遭遇、密箱、營火與區域首領）。</div>
                 <div class="bg-[#0e1219] border border-[#2c3545] rounded p-2 flex items-center gap-2.5 mt-1">
                   <img src="${bossEn.art}" class="w-12 h-12 object-contain shrink-0" />
                   <div>
-                    <div class="font-bold text-[#fca5a5]">👑 終點首領：${bossEn.name}</div>
-                    <div class="text-[11px] text-[#9fa7b5] font-mono">HP ${bossEn.maxHp} ｜ ATK ${bossEn.atk} ｜ DEF ${bossEn.def}</div>
+                    <div class="font-bold text-[#fca5a5]">👑 區域首領：${bossEn.name}</div>
+                    <div class="text-[11px] text-[#9fa7b5] font-mono">HP ${scaledBossHp} ｜ ATK ${scaledBossAtk} ｜ DEF ${scaledBossDef}</div>
                   </div>
                 </div>
               </div>
@@ -8552,17 +9105,17 @@
             </div>
           ` : d.campfire ? `
             <div class="gilded-frame rounded-lg p-3 space-y-2.5">
-              <div class="text-sm font-bold text-[#f0cf85]">🔥 營火休整點（第 ${d.step} 步${d.step === (d.maxStep || 9) - 1 ? '・首領戰前最後整備' : ''}）</div>
-              <p class="text-xs text-[#cfd7e6]">${d.step === (d.maxStep || 9) - 1 ? '前方即為終點首領巢穴！強烈建議消耗【行軍口糧】回滿血魔，或見好就收帶走 100% 戰利品。' : '前方未知危險潛伏。可消耗 1 份【行軍口糧】回滿血魔繼續深入，或見好就收帶走 100% 戰利品。'}</p>
+              <div class="text-sm font-bold text-[#f0cf85]">🔥 營火休整點（探索第 ${d.step} 程${d.step === (d.maxStep || 9) - 1 ? '・首領戰前最後整備' : ''}）</div>
+              <p class="text-xs text-[#cfd7e6]">${d.step === (d.maxStep || 9) - 1 ? '前方傳來深淵首領的沉重威壓！強烈建議消耗【行軍口糧】回滿血魔，或見好就收帶走 100% 戰利品。' : '前方未知危險潛伏。可消耗 1 份【行軍口糧】回滿血魔繼續深入，或見好就收帶走 100% 戰利品。'}</p>
               <div class="grid grid-cols-2 gap-2">
                 <button onclick="campfireRest()" class="py-2 rounded-lg gilded-btn-primary text-xs">🍖 吃口糧回滿血 (${state.inv["行軍口糧"]||0})</button>
                 <button onclick="retreatFromDungeon(true)" class="py-2 rounded-lg gilded-btn text-xs">🏕️ 見好就收（全帶走）</button>
               </div>
-              <button onclick="advanceDungeonStep()" class="w-full py-2 rounded-lg gilded-btn text-xs">${d.step === (d.maxStep || 9) - 1 ? `⚔️ 迎戰第 ${d.maxStep || 9} 步終點首領（-5 體力）` : '直接推進下一步（-5 體力）'}</button>
+              <button onclick="advanceDungeonStep()" class="w-full py-2 rounded-lg gilded-btn text-xs">${d.step === (d.maxStep || 9) - 1 ? `⚔️ 踏入深處迎戰首領（-5 體力）` : '直接推進下一程（-5 體力）'}</button>
             </div>
           ` : `
             <div class="space-y-2">
-              <button onclick="advanceDungeonStep()" class="w-full py-3 rounded-lg gilded-btn-primary text-sm">推進第 ${d.step + 1} 步（消耗 5 體力）</button>
+              <button onclick="advanceDungeonStep()" class="w-full py-3 rounded-lg gilded-btn-primary text-sm">繼續深入探索（消耗 5 體力）</button>
               <button onclick="retreatFromDungeon(true)" class="w-full py-2 rounded-lg gilded-btn text-xs">安全返城（帶回 ${d.lootGold}G）</button>
             </div>
           `}
@@ -8622,7 +9175,7 @@
 
               ${hTab === "dungeons" ? `
                 <div class="space-y-2">
-                  <div class="text-[11px] text-[#9fa7b5]">共 6 座主線地下城（Lv.10 → Lv.40，步數 7–15 步不等；已解鎖 ${(state.unlockedDungeons||['frozen_road']).length}/6）。等級不足時可先至「📜 練等委託」重複刷等！</div>
+                  <div class="text-[11px] text-[#9fa7b5]">北境共 6 座險境迷宮（已解鎖 ${(state.unlockedDungeons||['frozen_road']).length}/6），每次踏入皆會遭遇不同路線與危機。戰力不足時可先至「📜 練等委託」磨練等級！</div>
                   ${DUNGEON_ORDER.map((dgId, idx) => {
                     const dg = DUNGEONS[dgId];
                     const unlocked = isDungeonUnlocked(dgId);
@@ -8637,9 +9190,9 @@
                             <span class="text-xs font-bold ${unlocked ? 'text-[#f0cf85]' : 'text-[#9fa7b5]'} truncate">${unlocked ? '' : '🔒 '}${dg.name}</span>
                             <span class="text-[10px] px-1.5 rounded ${cleared ? 'bg-[#14241c] text-[#86efac]' : underLeveled ? 'bg-[#3b1518] text-[#fca5a5]' : 'bg-[#0e1219] text-[#cfd7e6]'} shrink-0 font-mono">${cleared ? '✅ 已通關' : `建議 Lv.${dg.recLv}`}</span>
                           </div>
-                          <p class="text-[11px] text-[#9fa7b5] truncate mt-0.5">${unlocked ? `${dg.maxStep} 步遠征｜${dg.subtitle}` : `🔒 需先通關【${prevName}】首領後解鎖`}</p>
+                          <p class="text-[11px] text-[#9fa7b5] truncate mt-0.5">${unlocked ? dg.subtitle : `🔒 需先通關【${prevName}】首領後解鎖`}</p>
                           <div class="mt-1.5">
-                            <button onclick="startDungeon('${dg.id}', false)" ${!unlocked ? 'disabled' : ''} class="w-full py-1.5 rounded ${underLeveled ? 'gilded-btn-danger' : 'gilded-btn-primary'} text-xs font-bold">${unlocked ? `🧭 出發 ${dg.maxStep} 步未知遠征 (-5⚡)${underLeveled ? ' ⚠️越級' : ''}` : '🔒 尚未解鎖'}</button>
+                            <button onclick="startDungeon('${dg.id}', false)" ${!unlocked ? 'disabled' : ''} class="w-full py-1.5 rounded ${underLeveled ? 'gilded-btn-danger' : 'gilded-btn-primary'} text-xs font-bold">${unlocked ? `🧭 踏入未知遠征 (-5⚡)${underLeveled ? ' ⚠️越級' : ''}` : '🔒 尚未解鎖'}</button>
                           </div>
                         </div>
                       </div>
@@ -8693,15 +9246,16 @@
                   <div class="bg-[#1b1824] border border-[rgba(240,207,133,0.55)] rounded-lg p-2.5 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <div class="text-xs font-bold text-[#fde047]">🎴 歷史英靈酒館抽蛋（12 位歷史名將）</div>
-                        <div class="text-[10px] text-[#cfd7e6]">SSR 傳說人物 0.4% ｜ SR 6.6% ｜ R 93%（10 抽保底 SR+，現 ${state.gachaPity||0}/10）</div>
+                        <div class="text-xs font-bold text-[#fde047]">🎴 歷史英靈酒館抽蛋（22 位歷史名將）</div>
+                        <div class="text-[10px] text-[#cfd7e6]">SSR 0.4%（硬保底 ${state.gachaSsrPity||0}/80）｜ SR 6.6%（保底 ${state.gachaPity||0}/10）｜重複抽中自動升星突破！</div>
                       </div>
                       <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#0e1219] border border-[#f0cf85] text-[#f0cf85] shrink-0">🎴 ×${state.gachaTickets||0}</span>
                     </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                      <button onclick="pullHeroGacha(1, true)" ${(state.gachaTickets||0)<1?'disabled':''} class="py-1.5 rounded-lg gilded-btn-primary text-[11px] font-bold">🎴 券抽 1 次</button>
-                      <button onclick="pullHeroGacha(1, false)" class="py-1.5 rounded-lg gilded-btn text-[11px] font-bold">🪙 單抽 (200G)</button>
-                      <button onclick="pullHeroGacha(5, false)" class="py-1.5 rounded-lg gilded-btn text-[11px] font-bold text-[#fde047]">✨ 5 連抽 (900G)</button>
+                    <div class="grid grid-cols-4 gap-1.5">
+                      <button onclick="pullHeroGacha(1, true)" ${(state.gachaTickets||0)<1?'disabled':''} class="py-1.5 rounded-lg gilded-btn-primary text-[10px] font-bold">🎴 券抽×1</button>
+                      <button onclick="pullHeroGacha(5, true)" ${(state.gachaTickets||0)<5?'disabled':''} class="py-1.5 rounded-lg gilded-btn-primary text-[10px] font-bold">🎴 券抽×5</button>
+                      <button onclick="pullHeroGacha(1, false)" class="py-1.5 rounded-lg gilded-btn text-[10px] font-bold">🪙 單抽200G</button>
+                      <button onclick="pullHeroGacha(5, false)" class="py-1.5 rounded-lg gilded-btn text-[10px] font-bold text-[#fde047]">✨ 5連900G</button>
                     </div>
                     <div class="text-[10px] text-[#9fa7b5]">🔒 歷史英靈擁有各自固定職業、基本數據與專屬技能，玩家無法修改其數值或技能。</div>
                   </div>
@@ -8734,6 +9288,7 @@
                                 <div class="flex items-center gap-1">
                                   <span class="text-[9px] px-1 py-0.5 rounded font-black ${rBadge}">${h.rarity}</span>
                                   <span class="text-xs font-bold text-white truncate">${h.name}</span>
+                                  <span class="text-[10px] font-mono text-[#fde047] shrink-0">★${hs.stars||1}</span>
                                   <span class="text-[10px] font-mono text-[#f0cf85] shrink-0">Lv.${hs.level}</span>
                                 </div>
                                 <div class="text-[10px] font-mono text-[#9fa7b5]">🔒 HP ${hs.maxHp} · ATK ${hs.atk} · DEF ${hs.def}</div>
@@ -8764,7 +9319,7 @@
         if (state.subView === "blacksmith") {
           const owned = state.ownedEquip || [];
           const shopGear = Object.values(EQUIPMENT_DB).filter(e => e.buyable).sort((a, b) => (a.reqLv || 1) - (b.reqLv || 1));
-          const slotLabel = { weapon: "武器", armor: "防具", accessory: "飾品" };
+          const offClassOwned = owned.map(id => EQUIPMENT_DB[id]).filter(eq => eq && getRecastTargetEquip(eq, state.classId));
           el.innerHTML = `
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
@@ -8774,6 +9329,32 @@
                   <button onclick="state.lifeTab='craft'; safeNavSwitch('life');" class="px-2 py-1 rounded gilded-btn text-[11px] text-[#f0cf85]">🔥 副職鍛造</button>
                 </div>
               </div>
+
+              ${offClassOwned.length > 0 ? `
+                <div class="bg-[#1d1828] border border-[#c084fc]/60 rounded-lg p-2.5 space-y-1.5">
+                  <div class="text-xs font-bold text-[#e9d5ff]">🔄 異職戰利品重鑄台（將非本職掉落裝備改鑄為同階本職神兵／戰甲）</div>
+                  <div class="space-y-1.5">
+                    ${offClassOwned.map(eq => {
+                      const target = getRecastTargetEquip(eq, state.classId);
+                      const fee = Math.max(35, Math.round((eq.price || 200) * 0.20));
+                      const alreadyOwnTarget = target && owned.includes(target.id);
+                      const rm = EQUIP_RARITY_META[eq.rarity] || EQUIP_RARITY_META["普通"];
+                      return `
+                        <div class="flex items-center justify-between gap-2 bg-[#0e1219] border border-[#3a2e4f] rounded p-2 text-xs">
+                          <div class="min-w-0 flex-1">
+                            <div class="font-bold ${rm.color} truncate">${eq.rarity}・${eq.name} <span class="text-[#9fa7b5]">→</span> <span class="text-[#86efac]">${target ? target.name : ''}</span></div>
+                            <div class="text-[10px] text-[#9fa7b5]">${alreadyOwnTarget ? '已擁有對應本職裝備，可至交易所高價拍賣' : `工坊重鑄費：${fee}G`}</div>
+                          </div>
+                          ${alreadyOwnTarget
+                            ? `<button onclick="safeNavSwitch('market')" class="px-2 py-1 rounded gilded-btn text-[10px] text-[#fde047] shrink-0">⚖️ 去拍賣</button>`
+                            : `<button onclick="recastOffClassEquip('${eq.id}')" class="px-2.5 py-1 rounded gilded-btn-primary text-[11px] font-bold shrink-0">🔄 重鑄 ${fee}G</button>`
+                          }
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              ` : ''}
 
               <!-- Shop Buyable Gear (White/Blue/Purple across Weapon, Armor & Accessory) -->
               <div class="bg-[#161c27] border border-[#2c3545] rounded-lg p-2.5 space-y-2">
@@ -8831,7 +9412,7 @@
                   <button onclick="buyApothecary('行軍口糧', 25)" class="px-3 py-1.5 rounded gilded-btn text-xs">25G 購買</button>
                 </div>
                 <div class="bg-[#161c27] border border-[#2c3545] rounded-lg p-2.5 flex items-center justify-between">
-                  <div><div class="text-xs font-bold">🧪 治療藥水（戰鬥中回復 ${Math.round(180*dStats.skillMult)} HP）</div><div class="text-[11px] text-[#9fa7b5]">現有：${state.inv["治療藥水"]||0} 瓶</div></div>
+                  <div><div class="text-xs font-bold">🧪 治療藥水（主角回復 ${getProtagonistPotionHeal(dStats)} HP＋40 MP／可救英靈）</div><div class="text-[11px] text-[#9fa7b5]">現有：${state.inv["治療藥水"]||0} 瓶</div></div>
                   <button onclick="buyApothecary('治療藥水', 35)" class="px-3 py-1.5 rounded gilded-btn text-xs">35G 購買</button>
                 </div>
                 <div class="bg-[#161c27] border border-[rgba(207,166,84,0.4)] rounded-lg p-2.5 flex items-center justify-between">
@@ -9056,16 +9637,33 @@
                       const own = state.inv[k] || 0;
                       return `<span class="${own >= v ? 'text-[#86efac]' : 'text-[#fca5a5]'}">${k} ${own}/${v}</span>`;
                     }).join(" · ");
+                    const eqId = r.type === "equip" ? resolveRecipeEquipId(r, state.classId) : null;
+                    const eqObj = eqId ? EQUIPMENT_DB[eqId] : null;
+                    const eqRm = eqObj ? (EQUIP_RARITY_META[eqObj.rarity] || EQUIP_RARITY_META["普通"]) : null;
+                    const eqClsTag = eqObj ? (eqObj.allowedClasses ? eqObj.allowedClasses.map(c => CLASS_EQUIP_LABELS[c] || c).join("/") : "全職通用") : "";
+                    const eqStatStr = eqObj ? [
+                      eqObj.atk ? `ATK+${eqObj.atk}` : "",
+                      eqObj.def ? `DEF+${eqObj.def}` : "",
+                      eqObj.hp ? `HP+${eqObj.hp}` : "",
+                      eqObj.mp ? `MP+${eqObj.mp}` : "",
+                      eqObj.crit ? `暴+${eqObj.crit}%` : ""
+                    ].filter(Boolean).join(" · ") : "";
+                    const eqReqStr = eqObj ? [
+                      `Lv.${eqObj.reqLv || 1}`,
+                      ...Object.entries(eqObj.reqStats || {}).map(([sk, sv]) => `${STAT_META[sk].short}${sv}`)
+                    ].join(" ") : "";
+                    const alreadyOwned = eqObj && (state.ownedEquip || []).includes(eqId);
                     return `
                       <div class="bg-[#161c27] border ${unlocked ? 'border-[#2c3545]' : 'border-[#1f2633] opacity-65'} rounded-lg p-2 flex items-center justify-between gap-2">
                         <div class="min-w-0 flex-1">
-                          <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-white truncate">${r.name}</span>
-                            <span class="text-[9px] px-1 rounded ${unlocked ? 'bg-[#173325] text-[#86efac]' : 'bg-[#33171b] text-[#fca5a5]'} shrink-0">Lv.${r.reqLv}</span>
-                            ${r.type === 'equip' ? `<span class="text-[9px] px-1 rounded bg-[#2a2315] text-[#f0cf85] shrink-0">裝備</span>` : ''}
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs font-bold ${eqRm ? eqRm.color : 'text-white'} truncate">${eqObj ? `${eqObj.icon} ${eqObj.name}` : r.name}</span>
+                            <span class="text-[9px] px-1 rounded ${unlocked ? 'bg-[#173325] text-[#86efac]' : 'bg-[#33171b] text-[#fca5a5]'} shrink-0">副職Lv.${r.reqLv}</span>
+                            ${eqObj ? `<span class="text-[9px] px-1 rounded ${eqRm.badge} shrink-0">${eqObj.rarity}</span><span class="text-[9px] px-1 rounded bg-[#1a2736] text-[#93c5fd] shrink-0">${eqClsTag}</span>` : ''}
+                            ${alreadyOwned ? `<span class="text-[9px] px-1 rounded bg-[#14532d] text-[#bbf7d0] shrink-0">已持有</span>` : ''}
                           </div>
-                          ${r.equipId && EQUIPMENT_DB[r.equipId] ? `<div class="text-[10px] text-[#cfd7e6] truncate mt-0.5">${EQUIPMENT_DB[r.equipId].desc}</div>` : ''}
-                          <div class="text-[10px] font-mono mt-0.5">${costStr} <span class="text-[#9fa7b5]">｜ ${rate}%</span></div>
+                          ${eqObj ? `<div class="text-[10px] font-mono text-[#cfd7e6] mt-0.5">${eqStatStr} <span class="text-[#9fa7b5]">｜ 穿戴:${eqReqStr}</span></div>` : ''}
+                          <div class="text-[10px] font-mono mt-0.5">${costStr} <span class="text-[#9fa7b5]">｜ 成功率 ${rate}%</span></div>
                         </div>
                         <button onclick="craftRecipe('${r.id}')" ${!unlocked || !hasMats ? 'disabled' : ''} class="px-2.5 py-1.5 rounded ${unlocked && hasMats ? 'gilded-btn-primary' : 'gilded-btn'} text-xs shrink-0">${unlocked ? '製作' : `需Lv.${r.reqLv}`}</button>
                       </div>
@@ -9084,6 +9682,8 @@
         const owned = (state.ownedHeroIds || []).filter(id => !!HISTORICAL_HEROES[id]);
         const activeIds = state.activeHeroIds || [];
         const ownedHeroes = owned.map(id => HISTORICAL_HEROES[id]);
+        const rFlt = state.heroRarityFilter || "ALL";
+        const filteredHeroes = rFlt === "ALL" ? ownedHeroes : ownedHeroes.filter(x => x.rarity === rFlt);
         const selId = (state.selectedHeroId && owned.includes(state.selectedHeroId))
           ? state.selectedHeroId
           : (activeIds.find(id => owned.includes(id)) || owned[0] || null);
@@ -9098,8 +9698,8 @@
               <div class="bg-[#161c27] border ${h.rarity==='SSR'?'border-[#fde047]/70':h.rarity==='SR'?'border-[#c084fc]/60':'border-[rgba(207,166,84,0.4)]'} rounded-lg p-2.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="text-xs font-bold text-[#f0cf85] truncate">${h.name}（Lv.${hs.level}・${h.role}）</div>
-                    <div class="text-[10px] text-[#9fa7b5]">上陣陣容：${activeIds.length}/2 位 ｜ 與主角同步獲得經驗升級</div>
+                    <div class="text-xs font-bold text-[#f0cf85] truncate">${h.name}（Lv.${hs.level}・★${hs.stars||1}・${h.role}）</div>
+                    <div class="text-[10px] text-[#9fa7b5]">上陣陣容：${activeIds.length}/2 位${(hs.stars||1)>1 ? ` ｜ ★${hs.stars}突破加成 +${((hs.stars||1)-1)*6}%` : ' ｜ 重複召喚可升星突破'}</div>
                   </div>
                   <button onclick="toggleActiveHero('${h.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${isDeployed ? 'gilded-btn-danger' : 'gilded-btn-primary'}">${isDeployed ? '📤 卸下陣容' : '⚔️ 安排上陣'}</button>
                 </div>
@@ -9132,31 +9732,41 @@
 
             <!-- Quick Gacha Summon Bar -->
             <div class="bg-[#1b1824] border border-[rgba(240,207,133,0.45)] rounded-lg p-2 space-y-1.5">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-bold text-[#fde047]">🎴 英靈召喚（SSR 0.4% · 保底 ${state.gachaPity||0}/10）</span>
-                <span class="font-mono text-[#f0cf85]">🎴 ×${state.gachaTickets||0} ｜ 🪙 ${state.gold}G</span>
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-bold text-[#fde047]">🎴 英靈召喚（SSR保底 ${state.gachaSsrPity||0}/80 · SR保底 ${state.gachaPity||0}/10）</span>
+                <span class="font-mono text-[#f0cf85] shrink-0">🎴×${state.gachaTickets||0} ｜ 🪙${state.gold}G</span>
               </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button onclick="pullHeroGacha(1, true)" ${(state.gachaTickets||0)<1?'disabled':''} class="py-1.5 rounded gilded-btn-primary text-[11px] font-bold">🎴 券抽</button>
-                <button onclick="pullHeroGacha(1, false)" class="py-1.5 rounded gilded-btn text-[11px] font-bold">🪙 單抽 200G</button>
-                <button onclick="pullHeroGacha(5, false)" class="py-1.5 rounded gilded-btn text-[11px] font-bold text-[#fde047]">✨ 5連 900G</button>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="pullHeroGacha(1, true)" ${(state.gachaTickets||0)<1?'disabled':''} class="py-1.5 rounded gilded-btn-primary text-[10px] font-bold">🎴 券抽×1</button>
+                <button onclick="pullHeroGacha(5, true)" ${(state.gachaTickets||0)<5?'disabled':''} class="py-1.5 rounded gilded-btn-primary text-[10px] font-bold">🎴 券抽×5</button>
+                <button onclick="pullHeroGacha(1, false)" class="py-1.5 rounded gilded-btn text-[10px] font-bold">🪙 單抽200G</button>
+                <button onclick="pullHeroGacha(5, false)" class="py-1.5 rounded gilded-btn text-[10px] font-bold text-[#fde047]">✨ 5連900G</button>
               </div>
             </div>
 
-            <!-- Player's Owned Heroes Roster ONLY (Full 12-Hero Codex is in Archive) -->
+            <!-- Player's Owned Heroes Roster ONLY (Full 22-Hero Codex is in Archive) -->
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#f0cf85]">⚔️ 我的英靈陣容（已擁有 ${ownedHeroes.length} 位）</span>
-                <button onclick="state.archiveTab='heroes'; safeNavSwitch('archive');" class="text-[11px] text-[#93c5fd] underline">📖 前往英靈圖鑑 →</button>
+              <div class="flex items-center justify-between text-xs gap-1">
+                <span class="font-bold text-[#f0cf85]">⚔️ 我的英靈陣容（已擁有 ${ownedHeroes.length}/22 位）</span>
+                <button onclick="state.archiveTab='heroes'; safeNavSwitch('archive');" class="text-[11px] text-[#93c5fd] underline shrink-0">📖 英靈圖鑑 →</button>
               </div>
+              ${ownedHeroes.length > 0 ? `
+                <div class="grid grid-cols-4 gap-1">
+                  ${[["ALL","全部"],["SSR","SSR"],["SR","SR"],["R","R"]].map(([rk, rl]) => `
+                    <button onclick="state.heroRarityFilter='${rk}'; renderAll();" class="py-0.5 rounded text-[10px] font-bold border ${rFlt===rk ? 'bg-[#2a2315] border-[#f0cf85] text-[#f0cf85]' : 'bg-[#0e1219] border-[#2c3545] text-[#9fa7b5]'}">${rl}</button>
+                  `).join("")}
+                </div>
+              ` : ''}
               ${ownedHeroes.length === 0 ? `
                 <div class="bg-[#0e1219] border border-dashed border-[#3a465c] rounded-lg p-4 text-center space-y-1.5">
                   <div class="text-xs font-bold text-[#cfd7e6]">尚無已召募的英靈</div>
-                  <div class="text-[11px] text-[#9fa7b5]">點擊上方「🎴 券抽」即可免費召喚第一位歷史英靈加入小隊！</div>
+                  <div class="text-[11px] text-[#9fa7b5]">點擊上方「🎴 券抽×1」即可免費召喚第一位歷史英靈加入小隊！</div>
                 </div>
+              ` : filteredHeroes.length === 0 ? `
+                <div class="bg-[#0e1219] border border-[#2c3545] rounded-lg p-3 text-center text-xs text-[#9fa7b5]">目前尚未擁有 ${rFlt} 階英靈。</div>
               ` : `
                 <div class="grid grid-cols-4 gap-1.5">
-                  ${ownedHeroes.map(hero => {
+                  ${filteredHeroes.map(hero => {
                     const dep = activeIds.includes(hero.id);
                     const isSel = selId === hero.id;
                     const st = getHeroStats(hero.id);
@@ -9166,6 +9776,7 @@
                         <div class="relative">
                           <img src="${hero.portrait}" class="w-full aspect-square object-cover object-top rounded" />
                           <span class="absolute top-0.5 left-0.5 text-[8px] px-1 rounded font-black ${rCol}">${hero.rarity}</span>
+                          <span class="absolute top-0.5 right-0.5 text-[8px] px-1 rounded bg-black/80 text-[#fde047] font-mono font-bold">★${st.stars||1}</span>
                           ${dep ? `<span class="absolute bottom-0.5 right-0.5 text-[8px] px-1 rounded bg-[#14532d]/95 text-[#86efac] font-bold">上陣</span>` : ''}
                         </div>
                         <div class="text-[10px] font-bold text-white truncate mt-1">${hero.name.replace(/^👑\s*/, '')}</div>
@@ -9224,7 +9835,7 @@
                 </div>
                 <div class="bg-[#0e1219] border border-[#2c3545] rounded p-1.5">
                   <div class="text-[10px] text-[#9fa7b5]">暴擊機率</div>
-                  <div class="font-mono font-bold text-[#fca5a5]">${dStats.critPct}%${state.classId==='rogue' ? ' (鎖死)' : ''}</div>
+                  <div class="font-mono font-bold text-[#fca5a5] truncate" title="${state.classId==='rogue' ? `裝備/圖鑑暴擊 +${dStats.bonusGearCrit}% 已轉化為方差蓄能 +${Math.round(dStats.rogueVarChargeBonus*100)}% 與引爆倍率 ×${dStats.rogueCritDmgMult}` : ''}">${dStats.critPct}%${state.classId==='rogue' ? (dStats.bonusGearCrit > 0 ? ` (轉+${Math.round(dStats.rogueVarChargeBonus*100)}%蓄能)` : ' (鎖死)') : ''}</div>
                 </div>
                 <div class="bg-[#0e1219] border border-[#2c3545] rounded p-1.5">
                   <div class="text-[10px] text-[#9fa7b5]">閃避機率</div>
@@ -9337,7 +9948,7 @@
                           ? `<span class="text-[10px] text-[#86efac] font-bold">已習得</span>`
                           : chk.ok
                             ? `<span class="text-[10px] text-[#f0cf85] font-bold">可解鎖</span>`
-                            : `<span class="text-[10px] text-[#9fa7b5]">${nd.exclusive && unlocked.includes(nd.exclusive) ? '互斥' : '未達'}</span>`;
+                            : `<span class="text-[10px] text-[#9fa7b5]">${chk.exclusiveLocked ? '互斥' : '未達'}</span>`;
                         return `
                           <div class="flex items-center justify-between gap-2 text-[11px] border-t border-[#1c2330] pt-1">
                             <span class="truncate ${getSkillTierStyle(nk).text} font-medium">${nd.name}</span>
@@ -9485,7 +10096,13 @@
                           ? `<span class="text-[10px] px-2 py-1 rounded bg-[#14532d] text-[#bbf7d0] font-bold text-center">✅ 穿戴中</span>`
                           : `<button onclick="equipGearItem('${eq.id}')" ${canWear ? '' : 'disabled'} class="px-2.5 py-1 rounded ${canWear ? 'gilded-btn-primary' : 'gilded-btn opacity-50'} text-[11px] font-bold">${canWear ? '穿戴' : chk.reason}</button>`
                         }
-                        ${!isEq ? `<button onclick="salvageGearItem('${eq.id}')" class="px-2 py-0.5 rounded bg-[#1a1518] border border-[#4c2830] text-[9px] text-[#fca5a5]">分解+${Math.max(15, Math.round((eq.price||120)*0.35))}G</button>` : ''}
+                        ${(() => {
+                          const recastTgt = !isEq ? getRecastTargetEquip(eq, state.classId) : null;
+                          const canRecast = recastTgt && !(state.ownedEquip || []).includes(recastTgt.id);
+                          const recastFee = recastTgt ? Math.max(35, Math.round((eq.price || 200) * 0.20)) : 0;
+                          return canRecast ? `<button onclick="recastOffClassEquip('${eq.id}')" class="px-2 py-0.5 rounded bg-[#231934] border border-[#c084fc]/70 text-[9px] text-[#e9d5ff] font-bold">🔄 重鑄本職(${recastFee}G)</button>` : '';
+                        })()}
+                        ${(!isEq && eq.id !== "wpn_novice_blade") ? `<button onclick="salvageGearItem('${eq.id}')" class="px-2 py-0.5 rounded bg-[#1a1518] border border-[#4c2830] text-[9px] text-[#fca5a5]">分解+${Math.max(15, Math.round((eq.price||120)*0.35))}G</button>` : ''}
                       </div>
                     </div>
                   `;
@@ -9540,6 +10157,7 @@
                             <div class="flex items-center gap-1 shrink-0">
                               <button onclick="adjustPendingStat('${sk}', -1)" ${add <= 0 ? 'disabled' : ''} class="w-7 py-1 rounded gilded-btn text-xs font-bold">-</button>
                               <button onclick="adjustPendingStat('${sk}', 1)" ${remPts <= 0 ? 'disabled' : ''} class="w-7 py-1 rounded gilded-btn-primary text-xs font-bold">+</button>
+                              <button onclick="adjustPendingStat('${sk}', 5)" ${remPts <= 0 ? 'disabled' : ''} class="px-1.5 py-1 rounded gilded-btn text-[11px] font-bold text-[#fde047]">+5</button>
                             </div>
                           </div>
                         `;
@@ -9641,6 +10259,9 @@
         const gross = Math.round(220 * (1 + fx.marketBonus));
         const net = gross - Math.round(gross * 0.05);
         const bagBooks = Object.entries(getSkillBookBag()).filter(([id, qty]) => qty > 0 && RARE_BOOKS[id]);
+        const sellableGear = (state.ownedEquip || [])
+          .filter(id => id !== "wpn_novice_blade" && id !== state.equippedWeapon && id !== state.equippedArmor && id !== state.equippedAccessory && EQUIPMENT_DB[id])
+          .map(id => EQUIPMENT_DB[id]);
         el.innerHTML = `
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -9658,6 +10279,25 @@
               </div>
               <button onclick="sellRareBook()" ${(state.inv["稀有技能書(待售)"]||0)<=0?'disabled':''} class="px-3 py-1.5 rounded gilded-btn-primary text-xs shrink-0">即時成交</button>
             </div>
+
+            ${sellableGear.length > 0 ? `
+              <div class="bg-[#161f2a] border border-[#60a5fa]/45 rounded-lg p-2 space-y-1.5">
+                <div class="text-[11px] font-bold text-[#93c5fd]">📤 拍賣閒置／異職裝備（行會商隊高價收購，收益遠高於直接分解）</div>
+                <div class="space-y-1 max-h-[135px] overflow-y-auto">
+                  ${sellableGear.map(eq => {
+                    const rm = EQUIP_RARITY_META[eq.rarity] || EQUIP_RARITY_META["普通"];
+                    const clsTag = eq.allowedClasses ? eq.allowedClasses.map(c => CLASS_EQUIP_LABELS[c] || c).join("/") : "全職通用";
+                    const netG = getEquipMarketNetPrice(eq);
+                    return `
+                      <div class="flex items-center justify-between gap-1.5 bg-[#0e1219] border border-[#2c3545] rounded px-2 py-1 text-xs">
+                        <span class="truncate ${rm.color} flex-1">${eq.icon} ${eq.rarity}・${eq.name} <span class="text-[10px] text-[#9fa7b5]">(${clsTag})</span></span>
+                        <button onclick="sellEquipOnMarket('${eq.id}')" class="px-2 py-0.5 rounded gilded-btn text-[11px] text-[#fde047] shrink-0 font-mono">+${netG}G 拍賣</button>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            ` : ''}
 
             ${bagBooks.length > 0 ? `
               <div class="bg-[#171829] border border-[#a855f7]/50 rounded-lg p-2 space-y-1.5">
@@ -9725,7 +10365,7 @@
 
             ${aTab === "heroes" ? `
               <div class="space-y-2">
-                <p class="text-[11px] text-[#9fa7b5]">收錄全 12 位歷史英靈的專屬立繪、兩招主動技能與全隊被動光環。前往「🎴 英靈」分頁即可抽蛋召募並安排已持有英靈上陣！</p>
+                <p class="text-[11px] text-[#9fa7b5]">收錄全 22 位歷史英靈的專屬立繪、兩招主動技能與全隊被動光環。前往「🎴 英靈」分頁即可抽蛋召募並安排已持有英靈上陣！</p>
                 ${allHeroes.map(hero => {
                   const has = ownedHeroSet.has(hero.id);
                   const st = getHeroStats(hero.id);
