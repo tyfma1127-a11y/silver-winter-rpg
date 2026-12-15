@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v3.4</title>
+  <title>銀冬紀事：北境鐵壁領 — 暗黑鎏金漫畫風 RPG v3.5</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0f14'/%3E%3Cpath d='M32 8 L52 18 V34 C52 46 43 54 32 58 C21 54 12 46 12 34 V18 Z' fill='%231b222e' stroke='%23cfa654' stroke-width='4'/%3E%3Cpath d='M32 16 V48 M22 28 H42' stroke='%23f0cf85' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -489,7 +489,7 @@
         <span class="text-[11px] font-bold tracking-[0.2em] text-[#f0cf85] bg-[#0c1018]/75 border border-[rgba(207,166,84,0.5)] px-2.5 py-1 rounded-full backdrop-blur-sm">北境鐵壁領</span>
         <div class="flex items-center gap-1.5">
           <button id="cover-audio-btn" onclick="event.stopPropagation(); SoundEngine.playTitleBGM();" class="text-[11px] font-bold text-[#fde047] bg-[#0c1018]/80 border border-[rgba(240,207,133,0.55)] px-2.5 py-1 rounded-full backdrop-blur-sm hover:bg-[#2a2315]">🔊 開場配樂</button>
-          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v3.4</span>
+          <span class="text-[11px] font-mono font-bold text-[#e2e8f0] bg-[#0c1018]/75 border border-[#3a465c] px-2.5 py-1 rounded-full backdrop-blur-sm">v3.5</span>
         </div>
       </div>
 
@@ -563,7 +563,7 @@
               <span id="hdr-dungeon-step" class="text-[11px] px-1.5 py-1 rounded bg-[#2b1416] border border-[#e06363] text-[#fecaca] font-bold font-mono">⚔️ 探索中</span>
             </div>
           </div>
-          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v3.4</span>
+          <span id="game-version-tag" class="text-[9px] leading-none font-mono text-[#64748b] tracking-wider select-none">v3.5</span>
         </div>
       </header>
 
@@ -1072,9 +1072,9 @@
         heroes: "title",
         gather: "snow",
         dungeon_violin: "dungeon_violin",
-        dungeon_1: "dungeon_wuxia",
+        dungeon_1: "title",
         dungeon_2: "dungeon_wuxia",
-        dungeon_3: "dungeon_wuxia",
+        dungeon_3: "title",
         dungeon_high: "dungeon_high",
         boss: "boss"
       };
@@ -1100,14 +1100,19 @@
         const startVol = el.volume;
         const t0 = performance.now();
         const myToken = ++fadeToken;
+        el.__fadeToken = myToken;
+        el.__isFadingIn = !pauseAtZero && targetVol > startVol;
         function step(now) {
-          if (myToken !== fadeToken && !pauseAtZero) return;
+          if (el.__fadeToken !== myToken) return;
           const p = Math.min(1, (now - t0) / Math.max(1, ms));
           el.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * p));
           if (p < 1) {
             requestAnimationFrame(step);
-          } else if (pauseAtZero && targetVol <= 0.001) {
-            try { el.pause(); } catch (_) {}
+          } else {
+            el.__isFadingIn = false;
+            if (pauseAtZero && targetVol <= 0.001 && activeAudio !== el) {
+              try { el.pause(); } catch (_) {}
+            }
           }
         }
         requestAnimationFrame(step);
@@ -1116,12 +1121,13 @@
       // Gently duck BGM proportionally when major combat/skill SFX hit
       function duckBGM(ratio = 0.65, holdSec = 0.34) {
         if (muted || bgmVolume <= 0.01) return;
-        if (activeAudio && !activeAudio.paused) {
+        if (activeAudio && !activeAudio.paused && !activeAudio.__isFadingIn) {
           const base = getTargetMediaVol();
-          activeAudio.volume = Math.max(0.02, base * ratio);
+          const ducked = Math.max(0.02, base * ratio);
+          fadeMediaVol(activeAudio, ducked, 45, false);
           if (duckTimer) clearTimeout(duckTimer);
           duckTimer = setTimeout(() => {
-            if (activeAudio && !muted) activeAudio.volume = getTargetMediaVol();
+            if (activeAudio && !muted) fadeMediaVol(activeAudio, getTargetMediaVol(), 180, false);
           }, Math.round(holdSec * 1000));
         }
         if (!ctx || !bgmBus) return;
@@ -1875,6 +1881,7 @@
       function playSFX(name) {
         if (muted || sfxVolume <= 0.001) return;
         ensureCtx();
+        window.__lastAnySfxAt = performance.now();
         if (name !== "ui_click" && !name.startsWith("gather_")) {
           duckBGM(0.65, 0.36);
           window.__lastMajorSfxAt = performance.now();
@@ -2017,7 +2024,7 @@
       document.addEventListener("click", (e) => {
         const btn = e.target && e.target.closest ? e.target.closest("button") : null;
         if (!btn || btn.disabled) return;
-        if (performance.now() - (window.__lastMajorSfxAt || 0) < 80) return;
+        if (performance.now() - (window.__lastAnySfxAt || 0) < 90) return;
         playSFX("ui_click");
       });
 
@@ -4627,6 +4634,7 @@ ART.spr_h_clara = "data:image/webp;base64,UklGRqxdAABXRUJQVlA4WAoAAAAQAAAAfwEAfw
             if (state.subView === "combat" || state.subView === "dungeon") state.subView = "hub";
             state.inv = { ...def.inv, ...(d.inv || {}) };
             state.gatherProf = { ...def.gatherProf, ...(d.gatherProf || {}) };
+            state.subProfs = { ...def.subProfs, ...(d.subProfs || {}) };
             const mergedCP = createInitialClassProgress();
             Object.keys(mergedCP).forEach(cid => {
               if (d.classProgress && d.classProgress[cid]) {
@@ -4659,7 +4667,7 @@ ART.spr_h_clara = "data:image/webp;base64,UklGRqxdAABXRUJQVlA4WAoAAAAQAAAAfwEAfw
                 if (RARE_BOOKS[bid] && !state.skillBookBag[bid]) state.skillBookBag[bid] = 1;
               });
             }
-            if (!state.gatherLevels || typeof state.gatherLevels !== "object") {
+            if (!d.gatherLevels || typeof d.gatherLevels !== "object") {
               const oldLv = (typeof state.gatherLevel === "number" && state.gatherLevel >= 1) ? state.gatherLevel : 1;
               const oldXp = (typeof state.gatherXp === "number") ? state.gatherXp : 0;
               state.gatherLevels = {
@@ -4762,7 +4770,7 @@ ART.spr_h_clara = "data:image/webp;base64,UklGRqxdAABXRUJQVlA4WAoAAAAQAAAAfwEAfw
               <div class="grid grid-cols-2 gap-1.5 pt-1">
                 <button onclick="SoundEngine.previewTrack('dungeon_violin'); openAudioSettingsModal();" class="text-[11px] px-2 py-1 rounded bg-[#261f10] border border-[#cfa654]/70 text-[#fde047] hover:border-[#fde047]">🎻 試聽《霜原奔行》</button>
                 <button onclick="SoundEngine.previewTrack('dungeon_1'); openAudioSettingsModal();" class="text-[11px] px-2 py-1 rounded bg-[#261f10] border border-[#cfa654]/70 text-[#fde047] hover:border-[#fde047]">⚔️ 試聽《北境戰歌》</button>
-                <button onclick="SoundEngine.previewTrack('boss'); openAudioSettingsModal();" class="text-[11px] px-2 py-1 rounded bg-[#2b1519] border border-[#e06363]/70 text-[#fca5a5] hover:border-[#fca5a5]">👑 試聽《終局決戰》</button>
+                <button onclick="SoundEngine.previewTrack('boss'); openAudioSettingsModal();" class="text-[11px] px-2 py-1 rounded bg-[#2b1519] border border-[#e06363]/70 text-[#fca5a5] hover:border-[#fca5a5]">👑 試聽《終焉決戰》</button>
                 <button onclick="SoundEngine.playSFX('player_attack');" class="text-[11px] px-2 py-1 rounded bg-[#1a2230] border border-[#3a465c] text-[#93c5fd] hover:border-[#93c5fd]">🔊 試聽戰鬥特效</button>
               </div>
               <div class="text-[10px] text-[#64748b] text-right pt-0.5">BGM: PeriTune (CC BY 4.0) · SFX: CC0 Foley</div>
@@ -8809,6 +8817,7 @@ ART.spr_h_clara = "data:image/webp;base64,UklGRqxdAABXRUJQVlA4WAoAAAAQAAAAfwEAfw
       // ---- 4. END-OF-TURN DOT & COOLDOWNS ----
       let hadDot = false;
       if (en.hp > 0) {
+        const bledThisTurn = !!en.debuffs["流血"];
         if (en.debuffs["流血"]) {
           hadDot = true;
           en.hp = Math.max(0, en.hp - 40);
@@ -8822,8 +8831,12 @@ ART.spr_h_clara = "data:image/webp;base64,UklGRqxdAABXRUJQVlA4WAoAAAAQAAAAfwEAfw
           hadDot = true;
           const p = en.debuffs["中毒"];
           en.hp = Math.max(0, en.hp - p.dmg);
-          const stillBleeding = !!en.debuffs["流血"];
-          SoundEngine.playSFX("poison_debuff");
+          const stillBleeding = bledThisTurn || !!en.debuffs["流血"];
+          if (bledThisTurn) {
+            setTimeout(() => SoundEngine.playSFX("poison_debuff"), 140);
+          } else {
+            SoundEngine.playSFX("poison_debuff");
+          }
           spawnFloatText(`☠️ -${p.dmg} 毒`, "enemy", "poison");
           animEl("enemy-art", "enemy-hit");
           if (stillBleeding) {
